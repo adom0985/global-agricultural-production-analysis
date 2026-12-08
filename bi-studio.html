@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Interactive Power BI &amp; Tableau Studio | DEPI Team 139</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      /* Default: Exact Power BI FAO Emerald Dark Theme */
+      --bg: #0D1B17;
+      --surface: #13231E;
+      --surface-2: #172C25;
+      --border: #1E3A31;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #10B981;
+      --accent-2: #34D399;
+      --gold: #F59E0B;
+      --blue: #38BDF8;
+      --danger: #EF4444;
+      --shadow: 0 6px 20px rgba(5, 12, 10, 0.45);
+      --radius: 12px;
+    }
+    body.mode-tableau {
+      /* Clean Tableau Light Executive Theme */
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #1F77B4;
+      --accent-2: #047954;
+      --gold: #D7B119;
+      --blue: #2563EB;
+      --danger: #DC2626;
+      --shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    html[dir="rtl"] body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+
+    /* Top Studio Bar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px clamp(12px, 2vw, 24px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+    .studio-left, .studio-right, .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .mode-tabs {
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .mode-btn.active-pbi { background: #10B981; color: #052E16; }
+    .mode-btn.active-tab { background: #1F77B4; color: #FFFFFF; }
+
+    .btn-ghost {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .btn-lang { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    body:not(.mode-tableau) .btn-lang { color: #052E16; }
+
+    /* Shell */
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: clamp(12px, 1.8vw, 20px);
+    }
+
+    /* Dynamic Header + Global Slicers (Power BI / Tableau Ribbon) */
+    .ribbon {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ribbon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .dyn-title { font-size: clamp(16px, 2vw, 20px); font-weight: 800; color: var(--ink); }
+    .dyn-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .slicer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .slicer { flex: 1 1 170px; min-width: 155px; display: flex; flex-direction: column; gap: 4px; }
+    .slicer label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    select, input[type="text"] {
+      width: 100%;
+      min-height: 40px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-reset {
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--gold); color: #0F172A; }
+
+    /* Sub-page Tabs (Power BI Pages / Tableau Dashboards) */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-tab {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sub-tab:hover { border-color: var(--accent); color: var(--ink); }
+    .sub-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    body:not(.mode-tableau) .sub-tab.active { color: #052E16; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .kpi-card.gold { border-top-color: var(--gold); }
+    .kpi-card.blue { border-top-color: var(--blue); }
+    .kpi-card.danger { border-top-color: var(--danger); }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: clamp(20px, 2.2vw, 25px); font-weight: 800; margin-top: 4px; color: var(--ink); overflow-wrap: anywhere; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Visual Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+    .visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .v-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .v-title { font-size: 14px; font-weight: 800; color: var(--ink); }
+    .v-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .v-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .plot { width: 100%; min-width: 0; height: clamp(310px, 43vh, 430px); }
+    .plot.tall { height: clamp(350px, 48vh, 470px); }
+
+    .hint-bar {
+      background: var(--surface-2);
+      border: 1px dashed var(--accent);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 480px; }
+    th {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 9px 10px;
+      text-align: start;
+      font-weight: 800;
+    }
+    body:not(.mode-tableau) th { color: #052E16; }
+    td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    tr.hl td { background: rgba(245, 158, 11, 0.16); font-weight: 800; }
+
+    .loading {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="studio-left">
+      <div class="brand-chip"><span class="brand-dot"></span><span id="studioBrand">Live BI Studio · Team 139</span></div>
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active-pbi" id="btnModePBI">🟢 Power BI (Emerald Dark)</button>
+        <button class="mode-btn" id="btnModeTab">🔵 Tableau (Egypt Story)</button>
+      </div>
+    </div>
+    <div class="studio-right">
+      <a class="btn-ghost" id="backMainLink" href="index.html">← Main App</a>
+      <button class="btn-ghost btn-lang" id="langBtn">عربي بالكامل</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="loadingBox" class="loading">Loading Live Interactive BI Engine (4,209,110 Governed FAO Rows)...</div>
+
+    <div id="studioBody" style="display:none;">
+      <section class="ribbon">
+        <div class="ribbon-top">
+          <div>
+            <div class="dyn-title" id="dynTitle">Power BI · Overview &amp; Egypt</div>
+            <div class="dyn-sub" id="dynSub">Click any country bar to cross-filter live — exact FAO Emerald Dark Theme &amp; 79 DAX logic.</div>
+          </div>
+          <div class="filter-pill" id="crossFilterPill" style="display:none;"></div>
+        </div>
+        <div class="slicer-row">
+          <div class="slicer">
+            <label for="sCrop" id="lblCrop">Commodity</label>
+            <select id="sCrop"></select>
+          </div>
+          <div class="slicer">
+            <label for="sYear" id="lblYear">Benchmark Year</label>
+            <select id="sYear"></select>
+          </div>
+          <div class="slicer">
+            <label for="sFocus" id="lblFocus">Focus Country (Cross-Filter)</label>
+            <select id="sFocus"></select>
+          </div>
+          <button class="btn-reset" id="btnReset">↺ Reset Filters</button>
+        </div>
+      </section>
+
+      <div class="sub-tabs" id="subTabs"></div>
+      <div class="hint-bar" id="hintBar"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div id="canvasArea"></div>
+    </div>
+  </main>
+
+  <script>
+    const AR_ITEMS = {
+      "Wheat": "القمح", "Rice": "الأرز", "Maize (corn)": "الذرة الشامية", "Sugar cane": "قصب السكر",
+      "Soya beans": "فول الصويا", "Potatoes": "البطاطس", "Tomatoes": "الطماطم", "Sugar beet": "بنجر السكر",
+      "Barley": "الشعير", "Onions and shallots, dry (excluding dehydrated)": "البصل الجاف",
+      "Oranges": "البرتقال", "Apples": "التفاح", "Dates": "البلح والتمور", "Olives": "الزيتون",
+      "Grapes": "العنب", "Bananas": "الموز", "Raw milk of cattle": "حليب الأبقار الخام",
+      "Hen eggs in shell, fresh": "بيض الدجاج الطازج", "Meat of chickens, fresh or chilled": "لحوم الدواجن",
+      "Mangoes, guavas and mangosteens": "المانجو والجوافة", "Eggplants (aubergines)": "الباذنجان",
+      "Raw milk of buffalo": "حليب الجاموس", "Pumpkins, squash and gourds": "الكوسة والقرع",
+      "Tangerines, mandarins, clementines": "اليوسفي", "Strawberries": "الفراولة", "Watermelons": "البطيخ"
+    };
+    const AR_COUNTRIES = {
+      "World": "العالم بالكامل", "Egypt": "مصر", "China, mainland": "الصين", "China": "الصين",
+      "India": "الهند", "United States of America": "الولايات المتحدة", "USA": "الولايات المتحدة",
+      "Russian Federation": "روسيا", "Russia": "روسيا", "Brazil": "البرازيل", "Indonesia": "إندونيسيا",
+      "Pakistan": "باكستان", "France": "فرنسا", "Germany": "ألمانيا", "Ukraine": "أوكرانيا",
+      "Canada": "كندا", "Australia": "أستراليا", "Argentina": "الأرجنتين", "Mexico": "المكسيك",
+      "Morocco": "المغرب", "Algeria": "الجزائر", "Tunisia": "تونس", "Saudi Arabia": "السعودية",
+      "Israel": "إسرائيل", "Jordan": "الأردن", "Libya": "ليبيا", "Sudan": "السودان",
+      "Iran (Islamic Republic of)": "إيران", "Iraq": "العراق", "Spain": "إسبانيا", "Italy": "إيطاليا",
+      "Poland": "بولندا", "United Kingdom of Great Britain and Northern Ireland": "المملكة المتحدة",
+      "Netherlands (Kingdom of the)": "هولندا", "Kazakhstan": "كازاخستان", "Türkiye": "تركيا", "Turkey": "تركيا"
+    };
+
+    let DATA = null;
+    let mode = "pbi";       // "pbi" | "tableau"
+    let subPage = "pbi_1";  // active tab
+    const urlP = new URLSearchParams(window.location.search);
+    let lang = (urlP.get("lang") === "ar" || urlP.get("lang") === "en") ? urlP.get("lang") : (localStorage.getItem("fao_lang") || "en");
+    if (urlP.get("mode") === "tableau") mode = "tableau";
+
+    const PBI_PAGES = [
+      { id: "pbi_1", en: "1. Overview & Egypt", ar: "1. النظرة العالمية ومصر" },
+      { id: "pbi_2", en: "2. History & Shocks", ar: "2. التاريخ والصدمات" },
+      { id: "pbi_3", en: "3. Land & Yield", ar: "3. المساحة والإنتاجية" },
+      { id: "pbi_4", en: "4. Livestock", ar: "4. الثروة الحيوانية" },
+      { id: "pbi_5", en: "5. Regions & Blocs", ar: "5. القارات والتكتلات" },
+      { id: "pbi_6", en: "6. Data Quality", ar: "6. جودة البيانات" }
+    ];
+    const TAB_PAGES = [
+      { id: "tab_1", en: "Dashboard 1 · Egypt Spotlight", ar: "لوحة 1 · ملف مصر التنفيذي" },
+      { id: "tab_2", en: "Dashboard 2 · Yield & Trajectory", ar: "لوحة 2 · الإنتاجية والمسار" }
+    ];
+
+    function trItem(n) { return lang === "ar" ? (AR_ITEMS[n] || n) : n; }
+    function trCountry(n) {
+      if (lang !== "ar") {
+        if (n === "United States of America") return "USA";
+        if (n === "Russian Federation") return "Russia";
+        return n;
+      }
+      if (AR_COUNTRIES[n]) return AR_COUNTRIES[n];
+      if (n && n.includes("rkiye")) return "تركيا";
+      return n;
+    }
+    function fmt(n, unit = "") {
+      if (n === null || n === undefined || isNaN(n)) return lang === "ar" ? "غير متاح" : "N/A";
+      const a = Math.abs(n), ar = lang === "ar";
+      let s = a >= 1e9 ? (n / 1e9).toFixed(2) + (ar ? " مليار" : "B")
+            : a >= 1e6 ? (n / 1e6).toFixed(2) + (ar ? " مليون" : "M")
+            : a >= 1e3 ? (n / 1e3).toFixed(1) + (ar ? " ألف" : "K")
+            : Number(n).toLocaleString(undefined, { maximumFractionDigits: 1 });
+      const u = ar ? (unit === "t" ? "طن" : unit === "kg/ha" ? "كجم/هكتار" : unit) : unit;
+      return u ? `${s} ${u}` : s;
+    }
+    function isDark() { return mode === "pbi"; }
+    function baseLayout(extra = {}) {
+      const dark = isDark();
+      return Object.assign({
+        autosize: true,
+        font: { family: lang === "ar" ? "Cairo, sans-serif" : "Inter, sans-serif", color: dark ? "#E2E8F0" : "#0F172A", size: 12 },
+        paper_bgcolor: "rgba(0,0,0,0)",
+        plot_bgcolor: "rgba(0,0,0,0)",
+        margin: { l: 56, r: 22, t: 18, b: 44 },
+        hoverlabel: { bgcolor: dark ? "#050C0A" : "#0F172A", font: { color: "#FFFFFF", size: 12 } }
+      }, extra);
+    }
+    const CFG = { responsive: true, displayModeBar: false };
+
+    function syncThemeUI() {
+      document.body.classList.toggle("mode-tableau", mode === "tableau");
+      document.getElementById("btnModePBI").className = "mode-btn" + (mode === "pbi" ? " active-pbi" : "");
+      document.getElementById("btnModeTab").className = "mode-btn" + (mode === "tableau" ? " active-tab" : "");
+
+      const ar = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      localStorage.setItem("fao_lang", lang);
+
+      document.getElementById("studioBrand").textContent = ar ? "استوديو العرض الحي · فريق 139" : "Live BI Studio · Team 139";
+      document.getElementById("btnModePBI").textContent = ar ? "🟢 نسخة Power BI التفاعلية" : "🟢 Power BI (Emerald Dark)";
+      document.getElementById("btnModeTab").textContent = ar ? "🔵 نسخة Tableau التفاعلية" : "🔵 Tableau (Egypt Story)";
+      document.getElementById("backMainLink").textContent = ar ? "← التطبيق الرئيسي" : "← Main App";
+      document.getElementById("backMainLink").href = ar ? "index.html?lang=ar" : "index.html";
+      document.getElementById("langBtn").textContent = ar ? "English" : "عربي بالكامل";
+      document.getElementById("lblCrop").textContent = ar ? "المحصول (Slicer)" : "Commodity (Slicer)";
+      document.getElementById("lblYear").textContent = ar ? "السنة (Slicer)" : "Benchmark Year";
+      document.getElementById("lblFocus").textContent = ar ? "الدولة المختارة (تصفية تفاعلية)" : "Focus Country (Cross-Filter)";
+      document.getElementById("btnReset").textContent = ar ? "↺ إعادة ضبط الفلاتر" : "↺ Reset Filters";
+
+      const pages = mode === "pbi" ? PBI_PAGES : TAB_PAGES;
+      if (!pages.some(p => p.id === subPage)) subPage = pages[0].id;
+      document.getElementById("subTabs").innerHTML = pages.map(p =>
+        `<button class="sub-tab ${p.id === subPage ? "active" : ""}" data-sub="${p.id}">${ar ? p.ar : p.en}</button>`
+      ).join("");
+    }
+
+    function populateSlicers() {
+      const fill = (id, pairs, def) => {
+        const el = document.getElementById(id);
+        const prev = el.value || def;
+        el.innerHTML = pairs.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+        el.value = pairs.some(p => p[0] === prev) ? prev : def;
+      };
+      fill("sCrop", DATA.flagship_crops.map(c => [c, trItem(c)]), "Wheat");
+      fill("sYear", DATA.key_years.map(y => [y, y]), "2024");
+      fill("sFocus", DATA.hist_areas.map(a => [a, trCountry(a)]), "Egypt");
+    }
+
+    function bindBarCrossFilter(plotId, rawNames) {
+      const el = document.getElementById(plotId);
+      if (!el || !el.on) return;
+      el.on("plotly_click", (ev) => {
+        if (!ev.points || !ev.points.length) return;
+        const idx = ev.points[0].pointIndex;
+        const picked = rawNames[idx];
+        if (!picked) return;
+        const sel = document.getElementById("sFocus");
+        if (![...sel.options].some(o => o.value === picked)) {
+          const opt = document.createElement("option");
+          opt.value = picked; opt.textContent = trCountry(picked);
+          sel.appendChild(opt);
+        }
+        sel.value = picked;
+        renderStudio();
+      });
+    }
+
+    function renderStudio() {
+      const crop = document.getElementById("sCrop").value;
+      const year = document.getElementById("sYear").value;
+      const focus = document.getElementById("sFocus").value;
+      const ar = lang === "ar";
+      const dark = isDark();
+      const gridCol = dark ? "#1E3A31" : "#E2E8F0";
+
+      const pages = mode === "pbi" ? PBI_PAGES : TAB_PAGES;
+      const pageObj = pages.find(p => p.id === subPage) || pages[0];
+      const modeName = mode === "pbi" ? "Power BI" : "Tableau";
+      document.getElementById("dynTitle").textContent = `${modeName} · ${ar ? pageObj.ar : pageObj.en} — ${trItem(crop)} (${year})`;
+      document.getElementById("dynSub").textContent = mode === "pbi"
+        ? (ar ? "ثيم FAO Emerald Dark الأصلي · تصفية تفاعلية لحظية على كل الرسوم (اضغط على أي عمود دولة للتصفية!)." : "Authentic FAO Emerald Dark Theme · Live cross-filtering across all visuals (click any country bar to filter!).")
+        : (ar ? "نسخة تفاعلية من لوحات Tableau التنفيذية (final_1.twbx) — الـ 9 شاشات والـ 4 KPIs لمصر." : "Interactive live mirror of Tableau workbook (final_1.twbx) — 2 Executive Dashboards & 9 Egypt/Global Worksheets.");
+
+      const pill = document.getElementById("crossFilterPill");
+      pill.style.display = "inline-flex";
+      pill.textContent = (ar ? "التركيز الحالي: " : "Active Focus: ") + trCountry(focus);
+
+      document.getElementById("hintBar").innerHTML = mode === "pbi"
+        ? (ar ? "💡 <strong>ميزة التفاعل المباشر:</strong> غيّر المحصول أو السنة من الفلاتر فوق، أو <strong>اضغط بالماوس على أي عمود دولة</strong> في الرسمة عشان كل الكروت تتحدّث على الدولة دي فوراً!" : "💡 <strong>Interactive Cross-Filtering:</strong> Switch Commodity/Year slicers above or <strong>click any country bar</strong> to focus KPIs & charts immediately.")
+        : (ar ? "🔵 <strong>وضع Tableau التفاعلي:</strong> يعرض نفس الـ 4 كروت لمصر + خريطة المقارنة الإقليمية + مقارنة إنتاجية مصر بالمتوسط العالمي لحظياً مع أي محصول تختاره." : "🔵 <strong>Tableau Story Mode:</strong> Live interactive mirror of Egypt KPIs, Regional Comparison Map, Top Crops, and Egypt Yield vs. World Benchmark.");
+
+      const ov = DATA.overview[crop]?.[year] || DATA.overview["Wheat"]["2024"];
+      const focusRow = ov.countries.find(c => c[0] === focus);
+      const focusRank = ov.countries.findIndex(c => c[0] === focus) + 1;
+      const canvas = document.getElementById("canvasArea");
+
+      // ==================== POWER BI MODE ====================
+      if (mode === "pbi") {
+        if (subPage === "pbi_1") {
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "إجمالي إنتاج العالم" : "World Total Production"}</div><div class="kpi-val">${fmt(ov.world_total, "t")}</div><div class="kpi-sub">${trItem(crop)} · ${year}</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "أكبر منتج عالمي" : "Global #1 Leader"}</div><div class="kpi-val" style="font-size:19px;">${trCountry(ov.top1)}</div><div class="kpi-sub">${fmt(ov.top1_val, "t")}</div></div>
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "تركّز أكبر 5 دول (CR5)" : "CR5 Concentration"}</div><div class="kpi-val">${ov.cr5.toFixed(1)}%</div><div class="kpi-sub">${ar ? "مقياس خطر سلاسل الإمداد" : "Pareto supply risk"}</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? `تركيز: ${trCountry(focus)}` : `Focus: ${trCountry(focus)}`}</div><div class="kpi-val">${focusRow ? fmt(focusRow[1], "t") : fmt(ov.egypt_val, "t")}</div><div class="kpi-sub">${focusRank ? (ar ? `المركز #${focusRank} عالمياً` : `Global Rank #${focusRank}`) : (ar ? `مصر #${ov.egypt_rank}` : `Egypt #${ov.egypt_rank}`)}</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "الخريطة العالمية التفاعلية" : "Global Production Map"}</div><span class="v-badge">DAX: Total Production</span></div><div class="v-sub">${ar ? "مرّر الماوس على أي دولة لمعرفة الإنتاج والإنتاجية." : "Hover any nation for exact tonnage & yield."}</div><div id="v1" class="plot"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "أكبر 10 دول (اضغط على أي عمود للتصفية)" : "Top 10 Nations (Click Bar to Cross-Filter)"}</div><span class="v-badge">DAX: RANKX + TOPN</span></div><div class="v-sub">${ar ? "الدولة المختارة مميزة باللون الذهبي." : "Selected focus country highlighted in Gold."}</div><div id="v2" class="plot"></div></div>
+            </div>
+          `;
+          Plotly.newPlot("v1", [{
+            type: "choropleth", locationmode: "country names",
+            locations: ov.countries.map(c => c[0] === "China, mainland" ? "China" : c[0]),
+            z: ov.countries.map(c => c[1]),
+            text: ov.countries.map(c => `<b>${trCountry(c[0])}</b><br>${fmt(c[1], "t")}`),
+            hovertemplate: "%{text}<extra></extra>",
+            colorscale: [[0, "#13231E"], [0.3, "#059669"], [0.7, "#10B981"], [1, "#84CC16"]],
+            colorbar: { title: ar ? "طن" : "t", thickness: 10, len: 0.72, tickfont: { color: "#94A3B8" } }
+          }], baseLayout({ margin: { l: 0, r: 0, t: 6, b: 0 }, geo: { showframe: false, showcoastlines: true, coastlinecolor: "#1E3A31", landcolor: "#172C25", bgcolor: "rgba(0,0,0,0)", projection: { type: "natural earth" } } }), CFG);
+
+          let top10 = ov.countries.slice(0, 10);
+          if (focusRow && !top10.some(c => c[0] === focus)) top10 = [...top10, focusRow];
+          top10 = top10.slice().reverse();
+          const maxV = Math.max(...top10.map(c => c[1])) || 1;
+          const rawNames = top10.map(c => c[0]);
+          Plotly.newPlot("v2", [{
+            type: "bar", orientation: "h",
+            y: top10.map(c => trCountry(c[0])), x: top10.map(c => c[1]),
+            marker: { color: top10.map(c => c[0] === focus ? "#F59E0B" : (c[0] === "Egypt" ? "#38BDF8" : "#10B981")) },
+            text: top10.map(c => fmt(c[1], "t")), textposition: "outside", cliponaxis: false
+          }], baseLayout({ margin: { l: 120, r: 78, t: 10, b: 40 }, xaxis: { gridcolor: gridCol, range: [0, maxV * 1.3] }, yaxis: { automargin: true } }), CFG);
+          bindBarCrossFilter("v2", rawNames);
+        }
+
+        else if (subPage === "pbi_2") {
+          const histCrop = DATA.hist_items.includes(crop) ? crop : "Wheat";
+          const histArea = DATA.hist_series[histCrop]?.[focus] ? focus : "World";
+          const pts = DATA.hist_series[histCrop]?.[histArea] || [];
+          const ys = pts.map(p => p[0]), vs = pts.map(p => p[1]);
+          const mult = vs.length && vs[0] > 0 ? (vs[vs.length - 1] / vs[0]) : 0;
+          const yoyY = [], yoyP = [];
+          let worst = { y: "-", p: 0 };
+          for (let i = 1; i < pts.length; i++) {
+            if (vs[i - 1] > 0) {
+              const p = ((vs[i] - vs[i - 1]) / vs[i - 1]) * 100;
+              yoyY.push(ys[i]); yoyP.push(Number(p.toFixed(2)));
+              if (p < worst.p) worst = { y: ys[i], p };
+            }
+          }
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "بداية السلسلة (1961)" : "1961 Start"}</div><div class="kpi-val">${fmt(vs[0], "t")}</div><div class="kpi-sub">${trCountry(histArea)} · ${trItem(histCrop)}</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "نهاية السلسلة (2024)" : "2024 Latest"}</div><div class="kpi-val">${fmt(vs[vs.length - 1], "t")}</div><div class="kpi-sub">${ar ? "بيانات موثقة" : "Audited FAO"}</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? "مضاعف النمو" : "Growth Multiplier"}</div><div class="kpi-val">${mult.toFixed(2)}x</div><div class="kpi-sub">1961–2024</div></div>
+            <div class="kpi-card danger"><div class="kpi-lbl">${ar ? "أعنف صدمة سنوية" : "Worst YoY Shock"}</div><div class="kpi-val">${worst.p.toFixed(1)}%</div><div class="kpi-sub">${ar ? "سنة " : "Year "}${worst.y}</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? `مسار 64 سنة: ${trCountry(histArea)}` : `64-Year Trajectory: ${trCountry(histArea)}`}</div><span class="v-badge">Pillar 2</span></div><div id="v1" class="plot"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "كاشف الصدمات السنوية (YoY %)" : "YoY Shock Detector (%)"}</div><span class="v-badge">Red &le; -20%</span></div><div id="v2" class="plot"></div></div>
+            </div>
+          `;
+          Plotly.newPlot("v1", [{ type: "scatter", mode: "lines+markers", x: ys, y: vs, line: { color: "#10B981", width: 2.8 }, marker: { size: 4, color: "#84CC16" }, fill: "tozeroy", fillcolor: "rgba(16,185,129,0.16)" }], baseLayout({ xaxis: { gridcolor: gridCol }, yaxis: { gridcolor: gridCol } }), CFG);
+          Plotly.newPlot("v2", [{ type: "bar", x: yoyY, y: yoyP, marker: { color: yoyP.map(v => v <= -20 ? "#EF4444" : v < 0 ? "#F59E0B" : "#38BDF8") } }], baseLayout({ xaxis: { gridcolor: gridCol }, yaxis: { gridcolor: gridCol, zerolinecolor: "#475569" } }), CFG);
+        }
+
+        else if (subPage === "pbi_3") {
+          const valid = ov.countries.filter(c => c[2] >= 50000 && c[3] > 0);
+          const avgA = valid.reduce((s, c) => s + c[2], 0) / (valid.length || 1);
+          const avgY = valid.reduce((s, c) => s + c[3], 0) / (valid.length || 1);
+          const opp = valid.filter(c => c[2] >= avgA && c[3] < avgY);
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "متوسط الإنتاجية العالمي" : "Global Avg Yield"}</div><div class="kpi-val">${fmt(avgY, "kg/ha")}</div><div class="kpi-sub">${trItem(crop)} (${year})</div></div>
+            <div class="kpi-card danger"><div class="kpi-lbl">${ar ? "دول مربع الفرص" : "Opportunity Quadrant"}</div><div class="kpi-val">${opp.length}</div><div class="kpi-sub">${ar ? "مساحة ضخمة وإنتاجية منخفضة" : "High Area / Low Yield"}</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? `إنتاجية ${trCountry(focus)}` : `${trCountry(focus)} Yield`}</div><div class="kpi-val">${focusRow && focusRow[3] ? fmt(focusRow[3], "kg/ha") : "—"}</div><div class="kpi-sub">${focusRow && focusRow[2] ? fmt(focusRow[2], "ha") : ""}</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "نمو القمح العالمي" : "World Wheat Drivers"}</div><div class="kpi-val">+234%</div><div class="kpi-sub">${ar ? "إنتاجية مقابل +7.5% مساحة" : "Yield vs. +7.5% Area"}</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "مربع الفرص العالمي" : "Opportunity Quadrant Scatter"}</div><span class="v-badge">DAX: Calculated Yield</span></div><div id="v1" class="plot tall"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "أعلى 12 دولة إنتاجية (اضغط للتصفية)" : "Top 12 Yield Leaders (Click to Focus)"}</div><span class="v-badge">&ge; 50k ha</span></div><div id="v2" class="plot tall"></div></div>
+            </div>
+          `;
+          Plotly.newPlot("v1", [
+            { name: ar ? "باقي الدول" : "Producers", type: "scatter", mode: "markers", x: valid.map(c => c[2]), y: valid.map(c => c[3]), text: valid.map(c => trCountry(c[0])), marker: { size: 9, color: "#38BDF8", opacity: 0.7 } },
+            { name: ar ? "مربع الفرص" : "Opportunity", type: "scatter", mode: "markers+text", x: opp.map(c => c[2]), y: opp.map(c => c[3]), text: opp.map(c => trCountry(c[0])), textposition: "top center", textfont: { color: "#FCA5A5", size: 10 }, marker: { size: 12, color: "#EF4444" } },
+            ...(focusRow && focusRow[2] > 0 ? [{ name: trCountry(focus), type: "scatter", mode: "markers+text", x: [focusRow[2]], y: [focusRow[3]], text: [trCountry(focus)], textposition: "top center", textfont: { color: "#F59E0B", size: 11 }, marker: { size: 16, symbol: "star", color: "#F59E0B" } }] : [])
+          ], baseLayout({ legend: { orientation: "h", y: 1.1 }, xaxis: { type: "log", gridcolor: gridCol, title: ar ? "المساحة (هكتار)" : "Area (ha)" }, yaxis: { gridcolor: gridCol, title: ar ? "كجم/هكتار" : "kg/ha" }, shapes: [{ type: "line", x0: avgA, x1: avgA, y0: 0, y1: 1, yref: "paper", line: { color: "#94A3B8", dash: "dash" } }, { type: "line", y0: avgY, y1: avgY, x0: 0, x1: 1, xref: "paper", line: { color: "#94A3B8", dash: "dash" } }] }), CFG);
+
+          const sortedY = valid.slice().sort((a, b) => b[3] - a[3]);
+          let topY = sortedY.slice(0, 12);
+          if (focusRow && focusRow[3] > 0 && !topY.some(c => c[0] === focus)) topY = [...topY, focusRow];
+          topY = topY.slice().reverse();
+          const maxY = Math.max(...topY.map(c => c[3])) || 1;
+          Plotly.newPlot("v2", [{
+            type: "bar", orientation: "h", y: topY.map(c => trCountry(c[0])), x: topY.map(c => c[3]),
+            marker: { color: topY.map(c => c[0] === focus ? "#F59E0B" : "#10B981") },
+            text: topY.map(c => Math.round(c[3]).toLocaleString()), textposition: "outside", cliponaxis: false
+          }], baseLayout({ margin: { l: 120, r: 72, t: 10, b: 40 }, xaxis: { gridcolor: gridCol, range: [0, maxY * 1.26] }, yaxis: { automargin: true } }), CFG);
+          bindBarCrossFilter("v2", topY.map(c => c[0]));
+        }
+
+        else if (subPage === "pbi_4") {
+          const mk = DATA.livestock_2024.milk, eg = DATA.livestock_2024.eggs, ca = DATA.livestock_2024.carcass;
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "مصر في البيض" : "Egypt Eggs/Hen"}</div><div class="kpi-val">#${eg.egypt_rank}</div><div class="kpi-sub">${eg.egypt_val} ${ar ? "بيضة/دجاجة" : "eggs/hen"}</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "مصر في وزن الذبيحة" : "Egypt Carcass"}</div><div class="kpi-val">#${ca.egypt_rank}</div><div class="kpi-sub">${ca.egypt_val} kg</div></div>
+            <div class="kpi-card danger"><div class="kpi-lbl">${ar ? "مصر في لبن البقرة" : "Egypt Milk/Cow"}</div><div class="kpi-val">#${mk.egypt_rank}</div><div class="kpi-sub">${mk.egypt_val.toLocaleString()} kg</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? "السعودية (مقارنة إقليمية)" : "Saudi Benchmark"}</div><div class="kpi-val">12,934 kg</div><div class="kpi-sub">4.3x Egypt</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "إنتاج اللبن للبقرة (كجم/سنة)" : "Cow Milk Yield (kg/cow/yr)"}</div><span class="v-badge">Egypt #66 Gap</span></div><div id="v1" class="plot tall"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "إنتاجية البيض للدجاجة (بيضة/سنة)" : "Egg Laying Rate (eggs/hen/yr)"}</div><span class="v-badge">Egypt #6 Elite</span></div><div id="v2" class="plot tall"></div></div>
+            </div>
+          `;
+          const rM = mk.leaders_and_peers.slice().sort((a, b) => a.value - b.value);
+          const maxM = Math.max(...rM.map(r => r.value)) || 1;
+          Plotly.newPlot("v1", [{ type: "bar", orientation: "h", y: rM.map(r => `#${r.rank} ${trCountry(r.area)}`), x: rM.map(r => r.value), marker: { color: rM.map(r => r.area === "Egypt" ? "#F59E0B" : "#10B981") }, text: rM.map(r => r.value.toLocaleString()), textposition: "outside", cliponaxis: false }], baseLayout({ margin: { l: 145, r: 72, t: 10, b: 36 }, xaxis: { gridcolor: gridCol, range: [0, maxM * 1.24] }, yaxis: { automargin: true } }), CFG);
+
+          const rE = eg.leaders_and_peers.slice().sort((a, b) => a.value - b.value);
+          const maxE = Math.max(...rE.map(r => r.value)) || 1;
+          Plotly.newPlot("v2", [{ type: "bar", orientation: "h", y: rE.map(r => `#${r.rank} ${trCountry(r.area)}`), x: rE.map(r => r.value), marker: { color: rE.map(r => r.area === "Egypt" ? "#F59E0B" : "#38BDF8") }, text: rE.map(r => r.value.toLocaleString()), textposition: "outside", cliponaxis: false }], baseLayout({ margin: { l: 145, r: 65, t: 10, b: 36 }, xaxis: { gridcolor: gridCol, range: [0, maxE * 1.22] }, yaxis: { automargin: true } }), CFG);
+        }
+
+        else if (subPage === "pbi_5") {
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "حصة آسيا 2024" : "Asia 2024 Share"}</div><div class="kpi-val">50.1%</div><div class="kpi-sub">29.5% → 50.1%</div></div>
+            <div class="kpi-card danger"><div class="kpi-lbl">${ar ? "حصة أوروبا 2024" : "Europe 2024 Share"}</div><div class="kpi-val">12.0%</div><div class="kpi-sub">35.7% → 12.0%</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "فجوة الاتحاد الأوروبي" : "EU-27 vs LDCs Peak"}</div><div class="kpi-val">4.55x</div><div class="kpi-sub">${ar ? "في الطماطم" : "Tomatoes yield ratio"}</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? "إنتاج مصر الكلي" : "Egypt Total Output"}</div><div class="kpi-val">240.5M t</div><div class="kpi-sub">6.32x · Rank #21</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "تحوّل حصص القارات (1961 مقابل 2024)" : "Continental Share Shift (1961 vs 2024)"}</div><span class="v-badge">SQL Q5.1</span></div><div id="v1" class="plot"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "فجوة إنتاجية EU-27 مقابل LDCs" : "EU-27 vs LDCs Yield Gap"}</div><span class="v-badge">SQL Q5.2</span></div><div id="v2" class="plot"></div></div>
+            </div>
+          `;
+          const conts = ar ? ["آسيا", "الأمريكتين", "أوروبا", "أفريقيا", "أوقيانوسيا"] : ["Asia", "Americas", "Europe", "Africa", "Oceania"];
+          Plotly.newPlot("v1", [
+            { name: "1961", type: "bar", x: conts, y: [29.5, 26.2, 35.7, 6.7, 1.9], marker: { color: "#38BDF8" }, text: ["29.5%", "26.2%", "35.7%", "6.7%", "1.9%"], textposition: "outside", cliponaxis: false },
+            { name: "2024", type: "bar", x: conts, y: [50.1, 26.2, 12.0, 10.3, 1.4], marker: { color: "#10B981" }, text: ["50.1%", "26.2%", "12.0%", "10.3%", "1.4%"], textposition: "outside", cliponaxis: false }
+          ], baseLayout({ barmode: "group", legend: { orientation: "h", y: 1.12 }, yaxis: { range: [0, 60], gridcolor: gridCol } }), CFG);
+
+          const gc = ar ? ["الطماطم", "الذرة", "البطاطس", "القمح"] : ["Tomatoes", "Maize", "Potatoes", "Wheat"];
+          Plotly.newPlot("v2", [{ type: "bar", x: gc, y: [4.55, 3.50, 2.35, 2.02], marker: { color: ["#10B981", "#38BDF8", "#F59E0B", "#84CC16"] }, text: ["4.55x", "3.50x", "2.35x", "2.02x"], textposition: "outside", cliponaxis: false }], baseLayout({ yaxis: { range: [0, 5.4], gridcolor: gridCol } }), CFG);
+        }
+
+        else if (subPage === "pbi_6") {
+          const ft = DATA.quality.flag_totals, tot = DATA.quality.total_records;
+          const pct = k => ((ft[k] || 0) * 100 / tot).toFixed(2) + "%";
+          document.getElementById("kpiGrid").innerHTML = `
+            <div class="kpi-card"><div class="kpi-lbl">${ar ? "رسمي (Flag A)" : "Official (A)"}</div><div class="kpi-val">${pct("A")}</div><div class="kpi-sub">${ft.A.toLocaleString()}</div></div>
+            <div class="kpi-card gold"><div class="kpi-lbl">${ar ? "تقديري (Flag E)" : "Estimated (E)"}</div><div class="kpi-val">${pct("E")}</div><div class="kpi-sub">${ft.E.toLocaleString()}</div></div>
+            <div class="kpi-card blue"><div class="kpi-lbl">${ar ? "مستنتج + خارجي" : "Imputed + External"}</div><div class="kpi-val">${(((ft.I + ft.X) * 100) / tot).toFixed(2)}%</div><div class="kpi-sub">${(ft.I + ft.X).toLocaleString()}</div></div>
+            <div class="kpi-card danger"><div class="kpi-lbl">${ar ? "غير موجود (Flag M)" : "Missing / Null (M)"}</div><div class="kpi-val">${pct("M")}</div><div class="kpi-sub">${ft.M.toLocaleString()}</div></div>
+          `;
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "توزيع جودة 4.21 مليون صف" : "4.21M Row Quality Breakdown"}</div><span class="v-badge">DAX: Governance</span></div><div id="v1" class="plot"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "تطور الجودة عبر العقود" : "Quality Trend by Decade"}</div><span class="v-badge">1960s–2020s</span></div><div id="v2" class="plot"></div></div>
+            </div>
+          `;
+          Plotly.newPlot("v1", [{ type: "pie", hole: 0.55, labels: ar ? ["رسمي", "تقديري", "مستنتج", "خارجي", "مفقود"] : ["Official", "Estimated", "Imputed", "External", "Missing"], values: [ft.A, ft.E, ft.I, ft.X, ft.M], marker: { colors: ["#10B981", "#F59E0B", "#38BDF8", "#84CC16", "#EF4444"] } }], baseLayout({ margin: { l: 8, r: 8, t: 8, b: 8 }, legend: { orientation: "h", y: -0.06 } }), CFG);
+          const dk = Object.keys(DATA.quality.decades).sort();
+          Plotly.newPlot("v2", [["A", ar ? "رسمي" : "Official", "#10B981"], ["E", ar ? "تقديري" : "Estimated", "#F59E0B"], ["I", ar ? "مستنتج" : "Imputed", "#38BDF8"], ["M", ar ? "مفقود" : "Missing", "#EF4444"]].map(([c, n, col]) => ({
+            name: n, type: "bar", x: dk.map(d => d + "s"),
+            y: dk.map(d => { const r = DATA.quality.decades[d]; const sm = Object.values(r).reduce((a, b) => a + b, 0) || 1; return Number(((r[c] || 0) * 100 / sm).toFixed(2)); }),
+            marker: { color: col }
+          })), baseLayout({ barmode: "stack", legend: { orientation: "h", y: 1.12 }, yaxis: { range: [0, 100], gridcolor: gridCol } }), CFG);
+        }
+      }
+
+      // ==================== TABLEAU MODE (Exact 2 Dashboards & 9 Worksheets) ====================
+      else {
+        const egRow = ov.countries.find(c => c[0] === "Egypt");
+        const egShare = egRow && ov.world_total > 0 ? ((egRow[1] / ov.world_total) * 100).toFixed(2) + "%" : "N/A";
+        const validY = ov.countries.filter(c => c[3] > 0);
+        const worldAvgY = validY.reduce((s, c) => s + c[3], 0) / (validY.length || 1);
+        const yAdv = egRow && egRow[3] > 0 && worldAvgY > 0 ? (((egRow[3] - worldAvgY) / worldAvgY) * 100).toFixed(1) : null;
+
+        document.getElementById("kpiGrid").innerHTML = `
+          <div class="kpi-card"><div class="kpi-lbl">KPI_Egypt_Production</div><div class="kpi-val">${egRow ? fmt(egRow[1], "t") : "240.5M t"}</div><div class="kpi-sub">${trItem(crop)} · ${year}</div></div>
+          <div class="kpi-card blue"><div class="kpi-lbl">KPI_Egypt_Rank</div><div class="kpi-val">${ov.egypt_rank ? "#" + ov.egypt_rank : "#21"}</div><div class="kpi-sub">${ar ? "الترتيب العالمي لمصر" : "Egypt Global Rank"}</div></div>
+          <div class="kpi-card gold"><div class="kpi-lbl">KPI_Egypt_Share</div><div class="kpi-val">${egShare}</div><div class="kpi-sub">${ar ? "حصة مصر من إنتاج العالم" : "Share of World Output"}</div></div>
+          <div class="kpi-card"><div class="kpi-lbl">KPI_Yield_Advantage</div><div class="kpi-val">${yAdv !== null ? (Number(yAdv) >= 0 ? "+" : "") + yAdv + "%" : "N/A"}</div><div class="kpi-sub">${ar ? "تفوق إنتاجية مصر عن المتوسط العالمي" : "Egypt Yield vs. World Avg"}</div></div>
+        `;
+
+        if (subPage === "tab_1") {
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "خريطة المقارنة الإقليمية والعالمية" : "Regional & Global Comparison Map"}</div><span class="v-badge">Map_Regional_Comparison</span></div><div id="t1" class="plot tall"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "أكبر 12 محصولاً في مصر (2024)" : "Egypt Top 12 Crops (2024)"}</div><span class="v-badge">Chart_Top_Crops</span></div><div id="t2" class="plot tall"></div></div>
+            </div>
+          `;
+          Plotly.newPlot("t1", [{
+            type: "choropleth", locationmode: "country names",
+            locations: ov.countries.map(c => c[0] === "China, mainland" ? "China" : c[0]),
+            z: ov.countries.map(c => c[1]),
+            text: ov.countries.map(c => `<b>${trCountry(c[0])}</b><br>${fmt(c[1], "t")}`),
+            hovertemplate: "%{text}<extra></extra>",
+            colorscale: [[0, "#EFF6FF"], [0.4, "#60A5FA"], [0.75, "#1F77B4"], [1, "#1E3A8A"]],
+            colorbar: { title: ar ? "طن" : "t", thickness: 10, len: 0.72 }
+          }], baseLayout({ margin: { l: 0, r: 0, t: 6, b: 0 }, geo: { showframe: false, showcoastlines: true, coastlinecolor: "#CBD5E1", projection: { type: "natural earth" }, bgcolor: "rgba(0,0,0,0)" } }), CFG);
+
+          const topEg = DATA.egypt_top_crops_2024.slice(0, 12).reverse();
+          const maxEg = Math.max(...topEg.map(r => r[1])) || 1;
+          Plotly.newPlot("t2", [{
+            type: "bar", orientation: "h",
+            y: topEg.map(r => trItem(r[0])), x: topEg.map(r => r[1]),
+            marker: { color: topEg.map(r => r[0] === crop ? "#D7B119" : "#1F77B4") },
+            text: topEg.map(r => fmt(r[1], "t")), textposition: "outside", cliponaxis: false
+          }], baseLayout({ margin: { l: 140, r: 78, t: 10, b: 40 }, xaxis: { gridcolor: gridCol, range: [0, maxEg * 1.28] }, yaxis: { automargin: true } }), CFG);
+        }
+
+        else {
+          canvas.innerHTML = `
+            <div class="grid-2">
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? "إنتاجية مصر مقابل المتوسط العالمي (2024)" : "Egypt Yield vs. World Benchmark (2024)"}</div><span class="v-badge">Chart_Egypt_Yield_vs_World</span></div><div id="t1" class="plot"></div></div>
+              <div class="visual"><div class="v-head"><div class="v-title">${ar ? `المسار التاريخي لمصر: ${trItem(crop)}` : `Egypt Historical Trajectory: ${trItem(crop)}`}</div><span class="v-badge">Chart_Historical_Trajectory</span></div><div id="t2" class="plot"></div></div>
+            </div>
+            <div class="visual"><div class="v-head"><div class="v-title">${ar ? "المساحة مقابل الإنتاجية (مصر بالنجمة الذهبية)" : "Yield vs. Harvested Area (Egypt Highlighted)"}</div><span class="v-badge">Chart_Yield_vs_Area</span></div><div id="t3" class="plot"></div></div>
+          `;
+
+          const cmpCrops = ["Wheat", "Rice", "Maize (corn)", "Potatoes", "Tomatoes", "Sugar beet"];
+          const egYs = [], wYs = [];
+          cmpCrops.forEach(cName => {
+            const d24 = DATA.overview[cName]?.["2024"];
+            if (!d24) { egYs.push(0); wYs.push(0); return; }
+            const er = d24.countries.find(x => x[0] === "Egypt");
+            const vy = d24.countries.filter(x => x[3] > 0);
+            const avg = vy.reduce((s, x) => s + x[3], 0) / (vy.length || 1);
+            egYs.push(er ? Math.round(er[3]) : 0);
+            wYs.push(Math.round(avg));
+          });
+          Plotly.newPlot("t1", [
+            { name: ar ? "مصر" : "Egypt", type: "bar", x: cmpCrops.map(trItem), y: egYs, marker: { color: "#047954" } },
+            { name: ar ? "المتوسط العالمي" : "World Average", type: "bar", x: cmpCrops.map(trItem), y: wYs, marker: { color: "#94A3B8" } }
+          ], baseLayout({ barmode: "group", legend: { orientation: "h", y: 1.12 }, yaxis: { title: ar ? "كجم/هكتار" : "kg/ha", gridcolor: gridCol } }), CFG);
+
+          const egPts = DATA.egypt_series[crop]?.["Production"] || DATA.egypt_series["Wheat"]["Production"];
+          Plotly.newPlot("t2", [{ type: "scatter", mode: "lines+markers", x: egPts.map(p => p[0]), y: egPts.map(p => p[1]), line: { color: "#1F77B4", width: 2.8 }, marker: { size: 4, color: "#D7B119" }, fill: "tozeroy", fillcolor: "rgba(31,119,180,0.12)" }], baseLayout({ xaxis: { gridcolor: gridCol }, yaxis: { title: ar ? "الإنتاج (طن)" : "Production (t)", gridcolor: gridCol } }), CFG);
+
+          const v3 = ov.countries.filter(c => c[2] >= 50000 && c[3] > 0);
+          Plotly.newPlot("t3", [
+            { name: ar ? "دول العالم" : "Countries", type: "scatter", mode: "markers", x: v3.map(c => c[2]), y: v3.map(c => c[3]), text: v3.map(c => trCountry(c[0])), marker: { size: 9, color: "#1F77B4", opacity: 0.65 } },
+            ...(egRow && egRow[2] > 0 ? [{ name: ar ? "مصر" : "Egypt", type: "scatter", mode: "markers+text", x: [egRow[2]], y: [egRow[3]], text: [ar ? "مصر" : "Egypt"], textposition: "top center", marker: { size: 16, symbol: "star", color: "#D7B119", line: { color: "#0F172A", width: 1.2 } } }] : [])
+          ], baseLayout({ legend: { orientation: "h", y: 1.1 }, xaxis: { type: "log", title: ar ? "المساحة (هكتار)" : "Area (ha)", gridcolor: gridCol }, yaxis: { title: ar ? "كجم/هكتار" : "kg/ha", gridcolor: gridCol } }), CFG);
+        }
+      }
+    }
+
+    async function boot() {
+      const res = await fetch("data/app_data.json");
+      DATA = await res.json();
+      document.getElementById("loadingBox").style.display = "none";
+      document.getElementById("studioBody").style.display = "block";
+
+      syncThemeUI();
+      populateSlicers();
+      renderStudio();
+
+      document.getElementById("btnModePBI").addEventListener("click", () => { mode = "pbi"; subPage = "pbi_1"; syncThemeUI(); renderStudio(); });
+      document.getElementById("btnModeTab").addEventListener("click", () => { mode = "tableau"; subPage = "tab_1"; syncThemeUI(); renderStudio(); });
+      document.getElementById("langBtn").addEventListener("click", () => { lang = lang === "en" ? "ar" : "en"; syncThemeUI(); populateSlicers(); renderStudio(); });
+      document.getElementById("sCrop").addEventListener("change", renderStudio);
+      document.getElementById("sYear").addEventListener("change", renderStudio);
+      document.getElementById("sFocus").addEventListener("change", renderStudio);
+      document.getElementById("btnReset").addEventListener("click", () => {
+        document.getElementById("sCrop").value = "Wheat";
+        document.getElementById("sYear").value = "2024";
+        document.getElementById("sFocus").value = "Egypt";
+        renderStudio();
+      });
+      document.getElementById("subTabs").addEventListener("click", (e) => {
+        const b = e.target.closest(".sub-tab");
+        if (!b) return;
+        subPage = b.dataset.sub;
+        syncThemeUI();
+        renderStudio();
+      });
+      let tmr;
+      window.addEventListener("resize", () => {
+        clearTimeout(tmr);
+        tmr = setTimeout(() => {
+          document.querySelectorAll(".js-plotly-plot").forEach(el => { try { Plotly.Plots.resize(el); } catch (_) {} });
+        }, 160);
+      });
+    }
+    boot();
+  </script>
+</body>
+</html>
