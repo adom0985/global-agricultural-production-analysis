@@ -524,7 +524,6 @@
           <span class="topbar-crumb" data-i18n="topbarCrumb">DEPI Team 139 · FAO 1961–2030</span>
         </div>
         <div class="topbar-right">
-          <a class="icon-btn" id="biStudioLink" href="bi-studio.html" style="text-decoration:none;">📊 <span data-i18n="biStudioBtn">Power BI &amp; Tableau</span></a>
           <button class="icon-btn lang-btn" id="langToggle">عربي بالكامل</button>
         </div>
       </header>
@@ -1048,7 +1047,7 @@
         teamLine: "Team 139: Adham · Fares · Yahya · Omar",
         githubLink: "View Source on GitHub →",
         topbarCrumb: "DEPI Team 139 · FAO 1961–2030",
-        menuBtn: "Menu", biStudioBtn: "Power BI & Tableau Live", langToggle: "عربي بالكامل",
+        menuBtn: "Menu", langToggle: "عربي بالكامل",
         tag1: "Zero Double-Counting", tag2: "64 Years (1961–2024)", tag3: "2030 OLS Forecast",
         loading: "Loading governed UN FAO agricultural dataset (4.21M audited rows)...",
         lblCrop: "Commodity", lblYear: "Benchmark Year", lblArea: "Country / World", lblCrop24: "Commodity (2024)",
@@ -1104,7 +1103,7 @@
         teamLine: "فريق 139: أدهم · فارس · يحيى · عمر",
         githubLink: "عرض ملفات المشروع على جيت هب ←",
         topbarCrumb: "فريق 139 · بيانات الفاو الزراعية 1961–2030",
-        menuBtn: "القائمة", biStudioBtn: "Power BI و Tableau الحي", langToggle: "English",
+        menuBtn: "القائمة", langToggle: "English",
         tag1: "صفر تكرار حسابي", tag2: "64 سنة (1961–2024)", tag3: "توقعات حتى 2030",
         loading: "جاري تحميل بيانات منظمة الأغذية والزراعة (4.21 مليون سجل)...",
         lblCrop: "اختار المحصول", lblYear: "سنة المقارنة", lblArea: "اختار الدولة أو العالم", lblCrop24: "اختار المحصول (سنة 2024)",
@@ -1240,7 +1239,6 @@
         if (t[key]) el.innerHTML = t[key];
       });
       document.getElementById("langToggle").textContent = t.langToggle;
-      document.getElementById("biStudioLink").href = currentLang === "ar" ? "bi-studio.html?lang=ar" : "bi-studio.html";
       document.getElementById("p6Search").placeholder = t.searchPh;
       document.getElementById("pageTitle").textContent = t.pages[currentPage][0];
       document.getElementById("pageDesc").textContent = t.pages[currentPage][1];
