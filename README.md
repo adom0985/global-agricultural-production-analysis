@@ -2,8 +2,11 @@
 
 [![DEPI Graduation Project](https://img.shields.io/badge/DEPI-Team%20139-047954?style=for-the-badge)](https://github.com/adom0985/global-agricultural-production-analysis)
 [![Data Scale](https://img.shields.io/badge/FAO%20Records-4.21M%2B%20Rows-336EA8?style=for-the-badge)](#data-architecture)
-[![Streamlit App](https://img.shields.io/badge/Live%20App-Streamlit%20Ready-0FAB7D?style=for-the-badge)](#live-streamlit-web-application)
+[![Live Web App](https://img.shields.io/badge/Live%20Application-Open%20Interactive%20App-0FAB7D?style=for-the-badge)](https://adom0985.github.io/global-agricultural-production-analysis/)
 [![Forecast Horizon](https://img.shields.io/badge/Forecast-2025--2030%20(R%C2%B2%200.972)-D7B119?style=for-the-badge)](#2025-2030-predictive-analytics)
+
+> **🚀 Live Interactive Application (Open Instantly — No Login Required):**  
+> **https://adom0985.github.io/global-agricultural-production-analysis/**
 
 An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **7-page interactive Streamlit Web Application**.
 
@@ -79,7 +82,8 @@ streamlit run streamlit_app/app.py
 
 ```text
 global-agricultural-production-analysis/
-├── streamlit_app/        # 7-page live Streamlit web app + 2.11 MB governed FAO datasets
+├── web_app/              # Deployed 7-page live interactive Web App (GitHub Pages + Plotly.js)
+├── streamlit_app/        # 7-page Streamlit Python web app + 2.11 MB governed FAO datasets
 ├── sql/                  # 23 analytical SQL queries (FAO_Insights_Queries.sql) on SQL Server Star Schema
 ├── python_eda/           # Comprehensive Jupyter EDA notebook
 ├── prediction/           # NumPy OLS 2025-2030 forecasting script, notebook & CSV

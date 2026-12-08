@@ -2,7 +2,8 @@
 **Program:** Digital Egypt Pioneers Initiative (DEPI) — Data Analytics & Business Intelligence Track  
 **Team ID:** 139  
 **Team Members:** Adham Hagag (Team Leader) · Fares Alaa Wageeh · Yahya Reda Yahya · Omar Mohamed Ramadan  
-**GitHub Repository:** https://github.com/adom0985/global-agricultural-production-analysis
+**GitHub Repository:** https://github.com/adom0985/global-agricultural-production-analysis  
+**Live Application:** https://adom0985.github.io/global-agricultural-production-analysis/
 
 ---
 
