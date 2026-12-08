@@ -1,0 +1,182 @@
+table Dim_Area
+	lineageTag: 50ea624d-82de-403e-ba53-9352075127f9
+
+	column 'Area Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ca443a3-e069-412d-b4db-51603b6112b5
+		summarizeBy: none
+		sourceColumn: Area Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 8de2fa26-9183-4a3d-834d-df09e8bbeb0b
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Type'
+		dataType: string
+		lineageTag: f1942f7f-7716-4760-b14f-c2a86a86f311
+		summarizeBy: none
+		sourceColumn: Area Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column M49_Code
+		dataType: string
+		lineageTag: 9b4e4f3e-ceb5-4b50-9454-84cdab4f8f0d
+		summarizeBy: none
+		sourceColumn: M49_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent = ```
+			
+			VAR CodeNum = VALUE(SUBSTITUTE(Dim_Area[M49_Code], "'", ""))
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    -- Africa (UN M49 Codes)
+			    CodeNum IN {
+			        12, 24, 72, 108, 120, 132, 140, 148, 174, 175, 178, 180, 204, 226, 231, 
+			        232, 262, 266, 270, 288, 324, 384, 404, 426, 430, 434, 450, 454, 466, 
+			        478, 480, 504, 508, 516, 562, 566, 624, 638, 646, 654, 678, 686, 690, 
+			        694, 706, 710, 716, 728, 729, 732, 736, 748, 768, 788, 800, 818, 834, 854, 894
+			    }, "Africa",
+			
+			    -- Asia (UN M49 Codes)
+			    CodeNum IN {
+			        4, 31, 48, 50, 51, 64, 96, 104, 116, 144, 156, 158, 196, 268, 275, 
+			        344, 356, 360, 364, 368, 376, 392, 400, 398, 408, 410, 414, 417, 418, 
+			        422, 446, 458, 462, 496, 512, 524, 586, 608, 626, 634, 682, 702, 704, 
+			        760, 762, 764, 784, 792, 795, 860, 887
+			    }, "Asia",
+			
+			    -- Europe (UN M49 Codes)
+			    CodeNum IN {
+			        8, 20, 40, 56, 58, 70, 100, 112, 191, 200, 203, 208, 233, 234, 246, 
+			        250, 276, 292, 300, 336, 348, 352, 372, 380, 428, 438, 440, 442, 470, 
+			        492, 498, 499, 528, 578, 616, 620, 642, 643, 674, 688, 703, 705, 724, 
+			        744, 752, 756, 804, 807, 810, 826, 830, 831, 832, 833, 890, 891
+			    }, "Europe",
+			
+			    -- Americas (North, Central, South & Caribbean)
+			    CodeNum IN {
+			        28, 32, 44, 52, 60, 68, 74, 76, 84, 92, 124, 136, 152, 170, 188, 192, 
+			        212, 214, 218, 222, 238, 239, 254, 304, 308, 312, 320, 328, 332, 340, 
+			        388, 474, 484, 500, 530, 531, 533, 534, 535, 558, 591, 600, 604, 630, 
+			        652, 659, 660, 662, 663, 666, 670, 740, 780, 796, 840, 850, 858, 862
+			    }, "Americas",
+			
+			    -- Oceania (Australia, NZ, Pacific Islands)
+			    CodeNum IN {
+			        16, 36, 90, 184, 242, 258, 296, 316, 520, 540, 548, 554, 570, 574, 
+			        580, 581, 583, 584, 585, 598, 612, 772, 776, 798, 876, 882
+			    }, "Oceania",
+			
+			    "Other / Aggregate"
+			)
+			
+			```
+		lineageTag: 2be218a8-c5d3-4440-a2da-3009266d606f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Economic_Bloc = ```
+			
+			VAR CodeNum = VALUE(SUBSTITUTE(Dim_Area[M49_Code], "'", ""))
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    -- 1. European Union (EU-27)
+			    CodeNum IN {
+			        40, 56, 100, 191, 196, 203, 208, 233, 246, 250, 276, 300, 348, 
+			        372, 380, 428, 440, 442, 470, 528, 616, 620, 642, 703, 705, 724, 752
+			    }, "EU",
+			
+			    -- 2. Small Island Developing States (SIDS - FAO/UN List)
+			    CodeNum IN {
+			        28, 44, 48, 52, 84, 90, 132, 174, 192, 212, 214, 242, 296, 308, 
+			        328, 332, 388, 462, 480, 520, 548, 570, 583, 584, 585, 598, 624, 
+			        626, 659, 662, 670, 678, 690, 702, 740, 776, 780, 798, 882, 184
+			    }, "SIDS",
+			
+			    -- 3. Least Developed Countries (LDCs - Non-SIDS)
+			    CodeNum IN {
+			        4, 24, 50, 64, 108, 116, 140, 148, 180, 204, 231, 232, 262, 270, 
+			        324, 418, 426, 430, 450, 454, 466, 478, 508, 524, 562, 646, 686, 
+			        694, 706, 728, 729, 768, 800, 834, 854, 887, 894, 104
+			    }, "LDCs",
+			
+			    "Other Countries"
+			)
+			
+			```
+		lineageTag: bad9c351-2b38-4026-8a09-b5bd616fd241
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Area Classification' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    'Dim_Area'[Area Code] = 5000, "World",
+			    'Dim_Area'[Area Code] >= 5100, "Region / Bloc",
+			    'Dim_Area'[Area Code] IN {351, 96, 128, 214}, "China Aggregate / SAR",
+			    'Dim_Area'[Area Code] IN {228, 51, 248, 186, 206, 62, 15}, "Historical / Former Country",
+			    "Active Country"
+			)
+			
+			```
+		lineageTag: 5481e2b6-3de2-46c1-8ffb-0895cabad571
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clean Area Name' = ```
+			
+			VAR SemiPos = FIND(";", 'Dim_Area'[Area], 1, LEN('Dim_Area'[Area]) + 1)
+			VAR ParenPos = FIND("(", 'Dim_Area'[Area], 1, LEN('Dim_Area'[Area]) + 1)
+			VAR CutPos = MIN(SemiPos, ParenPos)
+			VAR BaseClean = TRIM(LEFT('Dim_Area'[Area], CutPos - 1))
+			RETURN
+			SWITCH(
+			    BaseClean,
+			    "United Kingdom of Great Britain and Northern Ireland", "United Kingdom",
+			    "United States of America", "USA",
+			    "Republic of Korea", "South Korea",
+			    "Democratic People's Republic of Korea", "North Korea",
+			    "Democratic Republic of the Congo", "DR Congo",
+			    "United Republic of Tanzania", "Tanzania",
+			    "Russian Federation", "Russia",
+			    "Lao People's Democratic Republic", "Laos",
+			    "Syrian Arab Republic", "Syria",
+			    BaseClean
+			)
+			
+			```
+		lineageTag: 43bce918-8698-4b24-a11f-c23dedc1df5a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Area = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Dim_Area"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

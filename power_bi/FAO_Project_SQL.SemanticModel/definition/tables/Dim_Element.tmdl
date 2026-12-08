@@ -1,0 +1,33 @@
+table Dim_Element
+	lineageTag: 75a809b7-575a-452e-9668-e6bd269098a7
+
+	column 'Element Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 31dfbff2-7755-4c50-b2db-d92fb2b281ce
+		summarizeBy: none
+		sourceColumn: Element Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		dataType: string
+		lineageTag: dfc1140d-f811-444e-b982-d23f8496e348
+		summarizeBy: none
+		sourceColumn: Element
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Element = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Dim_Element"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

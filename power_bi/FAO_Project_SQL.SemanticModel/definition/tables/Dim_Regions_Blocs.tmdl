@@ -1,0 +1,41 @@
+table Dim_Regions_Blocs
+	lineageTag: 2b6808d7-d47d-4bf8-b631-73a7f08daf68
+
+	column Region_Bloc
+		lineageTag: 96851cce-9431-462c-9203-69315bbae274
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Region_Bloc]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Code
+		formatString: 0
+		lineageTag: b659689c-e8fd-4981-8876-9e871a5bb976
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area_Code]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Regions_Blocs = calculated
+		mode: import
+		source = ```
+				
+				UNION(
+				    SELECTCOLUMNS(
+				        FILTER(Dim_Area, Dim_Area[Continent] <> "Other / Aggregate"),
+				        "Region_Bloc", Dim_Area[Continent],
+				        "Area_Code", Dim_Area[Area Code]
+				    ),
+				    SELECTCOLUMNS(
+				        FILTER(Dim_Area, Dim_Area[Economic_Bloc] <> "Other Countries"),
+				        "Region_Bloc", Dim_Area[Economic_Bloc],
+				        "Area_Code", Dim_Area[Area Code]
+				    )
+				)
+				
+				```
+
+	annotation PBI_Id = 9120d3ab38d84834807690b086568bdc
+

@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Fact_Production","Dim_Area","Dim_Element","Dim_Flag","Dim_Item","Dim_Year"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Production
+ref table Dim_Area
+ref table Dim_Element
+ref table Dim_Flag
+ref table Dim_Item
+ref table Dim_Year
+ref table _Measures
+ref table Dim_Regions_Blocs
+
+ref cultureInfo en-US
+

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU07",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "FAO_Harvest_Light44775645297208955.json",
+      "reportVersionAtImport": {
+        "visual": "2.11.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU07",
+          "path": "BaseThemes/CY26SU07.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "calendar49137677133711377.png",
+          "path": "calendar49137677133711377.png",
+          "type": "Image"
+        },
+        {
+          "name": "circle8097036525420844.png",
+          "path": "circle8097036525420844.png",
+          "type": "Image"
+        },
+        {
+          "name": "counterclockwise657025991171737.png",
+          "path": "counterclockwise657025991171737.png",
+          "type": "Image"
+        },
+        {
+          "name": "earth09206191194173441.png",
+          "path": "earth09206191194173441.png",
+          "type": "Image"
+        },
+        {
+          "name": "egypt210272622600003.png",
+          "path": "egypt210272622600003.png",
+          "type": "Image"
+        },
+        {
+          "name": "expand8207183769211825.png",
+          "path": "expand8207183769211825.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Cover_Page_v2_4650x270011970835904597787.png",
+          "path": "FAO_Cover_Page_v2_4650x270011970835904597787.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl08888280226433676.png",
+          "path": "FAO_Dashboard_Background_v3_Fl08888280226433676.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl20056389312922873.png",
+          "path": "FAO_Dashboard_Background_v3_Fl20056389312922873.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl23931843227877536.png",
+          "path": "FAO_Dashboard_Background_v3_Fl23931843227877536.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl33828725899795153.png",
+          "path": "FAO_Dashboard_Background_v3_Fl33828725899795153.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl5640611905143954.png",
+          "path": "FAO_Dashboard_Background_v3_Fl5640611905143954.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Dashboard_Background_v3_Fl9750636981938896.png",
+          "path": "FAO_Dashboard_Background_v3_Fl9750636981938896.png",
+          "type": "Image"
+        },
+        {
+          "name": "FAO_Harvest_Light44775645297208955.json",
+          "path": "FAO_Harvest_Light44775645297208955.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "filter_(1)5362311621119127.png",
+          "path": "filter_(1)5362311621119127.png",
+          "type": "Image"
+        },
+        {
+          "name": "growth03983028754835438.png",
+          "path": "growth03983028754835438.png",
+          "type": "Image"
+        },
+        {
+          "name": "statistic3207197875799216.png",
+          "path": "statistic3207197875799216.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

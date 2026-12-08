@@ -1,0 +1,61 @@
+table Dim_Item
+	lineageTag: 20f739ff-f5e4-4358-bc75-0f3b6fa02485
+
+	column 'Item Code'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6610f5c6-844a-4883-918b-a5c0a312f37c
+		summarizeBy: none
+		sourceColumn: Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: bc4ba5cf-8ef4-4d27-b309-c66d76310fae
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Type'
+		dataType: string
+		lineageTag: 7ab0ba5e-7eaf-4f99-9556-94b0cf760c11
+		summarizeBy: none
+		sourceColumn: Item Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column CPC_Code
+		dataType: string
+		lineageTag: c7b9cf57-7cfb-44aa-bb93-33cacee57bd3
+		summarizeBy: none
+		sourceColumn: CPC_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Clean Item Name' =
+			
+			VAR SemiPos = FIND(";", 'Dim_Item'[Item], 1, LEN('Dim_Item'[Item]) + 1)
+			VAR ParenPos = FIND("(", 'Dim_Item'[Item], 1, LEN('Dim_Item'[Item]) + 1)
+			VAR CutPos = MIN(SemiPos, ParenPos)
+			RETURN
+			TRIM(LEFT('Dim_Item'[Item], CutPos - 1))
+		lineageTag: 4b26a3ef-88af-4373-bf72-60aca226a625
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Item = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Dim_Item"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

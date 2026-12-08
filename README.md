@@ -1,2 +1,101 @@
-# Global Agricultural Production Dataset Analysis
-Global Agricultural Production Dataset Analysis
+# 🌾 Global Agricultural Production Analysis (1961–2030)
+
+[![DEPI Graduation Project](https://img.shields.io/badge/DEPI-Team%20139-047954?style=for-the-badge)](https://github.com/adom0985/global-agricultural-production-analysis)
+[![Data Scale](https://img.shields.io/badge/FAO%20Records-4.21M%2B%20Rows-336EA8?style=for-the-badge)](#data-architecture)
+[![Streamlit App](https://img.shields.io/badge/Live%20App-Streamlit%20Ready-0FAB7D?style=for-the-badge)](#live-streamlit-web-application)
+[![Forecast Horizon](https://img.shields.io/badge/Forecast-2025--2030%20(R%C2%B2%200.972)-D7B119?style=for-the-badge)](#2025-2030-predictive-analytics)
+
+An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **7-page interactive Streamlit Web Application**.
+
+---
+
+## 🎯 Project Highlights & Key Findings
+
+| Metric | Verified Result | Strategic Takeaway |
+|---|---|---|
+| **Governed Warehouse Scale** | `4,209,110` rows × `7` pruned cols (`0` duplicates) | 50% width reduction from 545 MB raw CSV via Star Schema |
+| **Global Wheat (2024)** | **`798.5M t`** (`3.59x` since 1961) | Driven by `+234%` vertical yield efficiency vs. `+7.5%` land |
+| **Pareto Supply Risk (CR5)** | **87.3%** Soybeans · **76.4%** Sugar Cane · **72.7%** Maize | Severe global supply concentration in Top-5 nations |
+| **Continental Power Shift** | Asia `29.5% → 50.1%` · Europe `35.7% → 12.0%` | Global production center shifted decisively to Asia |
+| **Egypt Crop Powerhouse** | `240.5M t` (`6.32x`) · Yield Ranks: **#3** Cane, **#4** Rice, **#9** Wheat | Egypt operates near the global crop yield frontier |
+| **Egypt Livestock Paradox** | **#6** Egg Laying Rate (`356/hen`) vs. **#66** Milk/Cow (`2,982 kg`) | Dairy genetics & feed modernization is Egypt's #1 ROI gap |
+| **Data Reliability Audit** | `43.65%` Official (`A`) · `42.26%` Estimated (`E`) · `2.24%` Missing (`M`) | 100% reconciliation of `94,355` nulls to `Flag = 'M'` |
+
+---
+
+## 🏗️ Data Architecture & ETL Pipeline
+
+### Kimball Star Schema (`FAO_Agriculture_DB`)
+![Star Schema Data Model](assets/data_model_diagram.png)
+
+### End-to-End Transformation Pipeline
+![ETL Pipeline Architecture](assets/etl_pipeline_architecture.png)
+
+---
+
+## 📊 Executive BI Dashboards (Power BI & Tableau)
+
+![Power BI Executive Overview](assets/powerbi_overview_preview.png)
+
+- **Power BI (`power_bi/`):** 7-page flagship PBIP report covering all 6 Analytical Pillars (`Overview & Egypt`, `History & Shocks`, `Land & Yield`, `Livestock`, `Regions & Blocs`, `Data Quality`) with **79–114 organized DAX measures**.
+- **Tableau (`tableau/final_1.twbx`):** Packaged workbook with Hyper Extract, 2 Executive Dashboards & 9 Egypt/Global worksheets.
+
+---
+
+## 🔮 2025–2030 Predictive Analytics (NumPy OLS + 95% CI)
+
+![2025-2030 Agricultural Forecasts](assets/forecast_2025_2030_chart.png)
+
+| Series | Annual Slope | R² | 2024 Actual | 2030 Forecast (95% CI) |
+|---|---|---|---|---|
+| **World Wheat Production** | +8.72M t/yr | **0.972** | 798.5M t | **861.4M t** (807.4M–915.4M) |
+| **Egypt Wheat Production** | +159.8K t/yr | **0.925** | 9.40M t | **10.89M t** (9.24M–12.53M) |
+| **Egypt Maize Production** | +109.6K t/yr | **0.922** | 7.21M t | **9.02M t** (7.86M–10.17M) |
+| **Egypt Rice Production** | +73.8K t/yr | 0.668* | 6.43M t | **6.66M t** (4.78M–8.55M) |
+| **Egypt Wheat Yield** | +81.8 kg/ha/yr | **0.913** | 6,778 kg/ha | **7,938 kg/ha** (7,024–8,852) |
+
+*\*Egypt Rice reflects post-2008 Nile water-conservation area caps, creating policy-driven oscillations transparently exposed by the model.*
+
+---
+
+## 🚀 Live Streamlit Web Application
+
+Our 7-page interactive Streamlit application (`streamlit_app/app.py`) runs on **2.11 MB** of compressed, governed FAO data (zero double-counting) and includes an interactive **2025–2030 What-If Agritech Scenario Simulator**.
+
+### Run Locally
+```bash
+pip install -r streamlit_app/requirements.txt
+streamlit run streamlit_app/app.py
+```
+
+### Deploy on Streamlit Community Cloud
+- **Repository:** `adom0985/global-agricultural-production-analysis`
+- **Branch:** `main`
+- **Main file path:** `streamlit_app/app.py`
+
+---
+
+## 📁 Repository Structure
+
+```text
+global-agricultural-production-analysis/
+├── streamlit_app/        # 7-page live Streamlit web app + 2.11 MB governed FAO datasets
+├── sql/                  # 11 production SQL Views (vw_P1..vw_P6) + 23 analytical queries
+├── python_eda/           # Comprehensive Jupyter EDA notebook
+├── prediction/           # NumPy OLS 2025-2030 forecasting script, notebook & CSV
+├── power_bi/             # Flagship PBIP report, Semantic Model, theme & page previews
+├── tableau/              # Packaged Tableau workbook (final_1.twbx)
+├── docs/                 # Unified Project Documentation PDF, Description & Defense Guides
+├── presentation/         # Official DEPI Final Presentation (13 slides)
+└── assets/               # Star Schema, ETL, Forecast & Dashboard visuals
+```
+
+---
+
+## 👥 DEPI Unified Project Team — Team ID: 139
+Built collaboratively using an **Agile Mob-Analytics & Live Pair-Programming** workflow with shared end-to-end ownership across all pipeline layers:
+
+- **Adham Hagag** — *Team Leader & Main Presenter*
+- **Fares Alaa Wageeh** — *Data Analytics & BI Team*
+- **Yahya Reda Yahya** — *Data Analytics & BI Team*
+- **Omar Mohamed Ramadan** — *Data Analytics & BI Team*

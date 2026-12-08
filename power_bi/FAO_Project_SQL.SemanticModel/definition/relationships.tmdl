@@ -1,0 +1,25 @@
+relationship AutoDetected_885655f1-8904-41f4-acff-ed4e9c03b0f2
+	fromColumn: Fact_Production.'Area Code'
+	toColumn: Dim_Area.'Area Code'
+
+relationship AutoDetected_354926bc-1ca8-4675-84b2-40e16feb5e29
+	fromColumn: Fact_Production.'Item Code'
+	toColumn: Dim_Item.'Item Code'
+
+relationship AutoDetected_9a12ed2d-8c04-466a-bb9a-22314507e919
+	fromColumn: Fact_Production.'Element Code'
+	toColumn: Dim_Element.'Element Code'
+
+relationship AutoDetected_b141e82c-4fde-4903-89d1-9ff87be0830f
+	fromColumn: Fact_Production.Year
+	toColumn: Dim_Year.Year
+
+relationship AutoDetected_9c39f399-b1f6-4acc-8d69-287eecfdb652
+	fromColumn: Fact_Production.Flag
+	toColumn: Dim_Flag.Flag
+
+relationship f5d89660-79dc-146a-ee16-27e6c3527fd6
+	crossFilteringBehavior: bothDirections
+	fromColumn: Dim_Regions_Blocs.Area_Code
+	toColumn: Dim_Area.'Area Code'
+

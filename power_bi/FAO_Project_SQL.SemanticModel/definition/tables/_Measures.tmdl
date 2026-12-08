@@ -1,0 +1,770 @@
+table _Measures
+	lineageTag: 173a9f56-6522-45b1-a729-30562050d320
+
+	/// Total agricultural and livestock production quantity in metric tonnes.
+	measure 'Total Production (Tonnes)' = CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Production")
+		formatString: #,##0
+		displayFolder: 00_Base Measures
+		lineageTag: fad4d596-246c-48e7-97e5-1e9f4f553851
+
+	/// Total harvested area in hectares.
+	measure 'Total Harvested Area (Ha)' = CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Area harvested")
+		formatString: #,##0
+		displayFolder: 00_Base Measures
+		lineageTag: bede9da8-e1b0-4a8b-8132-689535749435
+
+	/// Average crop yield in kilograms per hectare as directly reported by FAO.
+	measure 'Reported Crop Yield (Kg per Ha)' = CALCULATE(AVERAGE(Fact_Production[Value]), Dim_Element[Element] = "Yield", Fact_Production[Unit] = "kg/ha")
+		formatString: #,##0.0
+		displayFolder: 00_Base Measures
+		lineageTag: 2593676e-7c63-4a21-83e7-bd284564f933
+
+	/// True weighted crop yield in kg/ha (Total Production in Tonnes * 1000 / Harvested Area in Ha).
+	measure 'Calculated Crop Yield (Kg per Ha)' = DIVIDE([Total Production (Tonnes)] * 1000, [Total Harvested Area (Ha)], BLANK())
+		formatString: #,##0.0
+		displayFolder: 00_Base Measures
+		lineageTag: 598298dc-407a-45ac-a456-a450e6ee11f7
+
+	/// Total live animal stock inventory in heads.
+	measure 'Total Livestock Stocks (Heads)' = ```
+			
+			CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Stocks", Fact_Production[Unit] = "An") +
+			CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Stocks", Fact_Production[Unit] = "1000 An") * 1000
+			
+			```
+		formatString: #,##0
+		displayFolder: 00_Base Measures
+		lineageTag: 15486407-b75e-4435-bac2-6049b9eead53
+
+	/// Total producing and slaughtered animals in heads.
+	measure 'Total Producing Animals (Heads)' = ```
+			
+			CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Producing Animals/Slaughtered", Fact_Production[Unit] = "An") +
+			CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Producing Animals/Slaughtered", Fact_Production[Unit] = "1000 An") * 1000
+			
+			```
+		formatString: #,##0
+		displayFolder: 00_Base Measures
+		lineageTag: ef072540-e000-4865-b93d-d08f863be3f2
+
+	/// Total number of records in the fact table.
+	measure 'Total Records Count' = COUNTROWS(Fact_Production)
+		formatString: #,##0
+		displayFolder: 00_Base Measures
+		lineageTag: 023d9f2b-5114-474e-a328-2986effb5b34
+
+	/// Official worldwide production total based on the FAO 'World' benchmark.
+	measure 'World Total Production (Tonnes)' = CALCULATE([Total Production (Tonnes)], REMOVEFILTERS(Dim_Area), Dim_Area[Area] = "World")
+		formatString: #,##0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 3ec8f260-edff-48ea-88e9-ce1880fcb5eb
+
+	/// Production from individual sovereign countries excluding regional aggregates.
+	measure 'Country Production (Tonnes)' = ```
+			
+			CALCULATE(
+			    [Total Production (Tonnes)], 
+			    KEEPFILTERS(Dim_Area[Area Type] <> "Region/Group"), 
+			    KEEPFILTERS(Dim_Area[Area] <> "China")
+			)
+			
+			```
+		formatString: 0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: cd13c357-dc8b-473d-b9fa-ec9c60e4d928
+
+	/// Country percentage share of total global production for the selected crop.
+	measure 'Country Share of World %' = VAR W = [World Total Production (Tonnes)] RETURN DIVIDE([Total Production (Tonnes)], W, BLANK())
+		formatString: 0.00%
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 391973c4-e504-48d9-841f-0797bec8ffaf
+
+	/// Global ranking of the country by production volume.
+	measure 'Country Global Rank' = IF(ISBLANK([Total Production (Tonnes)]), BLANK(), RANKX(FILTER(ALLSELECTED(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China"), [Total Production (Tonnes)], , DESC, DENSE))
+		formatString: 0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 91a2b813-71e3-40ef-abb7-e00d11cf65af
+
+	/// Combined production volume of the top 5 producing nations.
+	measure 'Top 5 Countries Production (Tonnes)' = VAR Top5 = TOPN(5, FILTER(ALLSELECTED(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China"), [Total Production (Tonnes)], DESC) RETURN CALCULATE([Total Production (Tonnes)], KEEPFILTERS(Top5))
+		formatString: #,##0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 70783d6c-e61b-4e2e-93b9-f2c4dbee3022
+
+	/// Market concentration ratio (CR5): share of top 5 countries in global output.
+	measure 'Top 5 Share of World %' = DIVIDE([Top 5 Countries Production (Tonnes)], [World Total Production (Tonnes)], BLANK())
+		formatString: 0.00%
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 17c70f56-164d-49aa-b0a1-6a301daf9fa6
+
+	/// Supply chain geopolitical risk classification based on CR5 concentration.
+	measure 'Market Risk Index (CR5)' = VAR Cr5 = [Top 5 Share of World %] RETURN SWITCH(TRUE(), ISBLANK(Cr5), BLANK(), Cr5 >= 0.70, "🚨 Critical Risk (High Concentration)", Cr5 >= 0.50, "⚠️ Moderate Risk (Strategic Reliance)", "✅ Diversified Market")
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 05d9a72f-527e-4d31-b06f-3fc4ab52ca53
+
+	/// Production volume for the Arab Republic of Egypt.
+	measure 'Egypt Production (Tonnes)' = CALCULATE([Total Production (Tonnes)], REMOVEFILTERS(Dim_Area), Dim_Area[Area] = "Egypt")
+		formatString: #,##0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: 017140d5-92f0-4d0f-a0bb-5d97b1ba55f3
+
+	/// Egypt's percentage share of global agricultural production.
+	measure 'Egypt Share of World %' = DIVIDE([Egypt Production (Tonnes)], [World Total Production (Tonnes)], BLANK())
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: b6076e09-cdea-4332-85a6-4ea6c8e62b9e
+
+	/// Egypt's global ranking among all nations for the selected crop.
+	measure 'Egypt Global Rank' = VAR CountriesTable = CALCULATETABLE(ADDCOLUMNS(FILTER(ALL(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China"), "ProdVal", [Total Production (Tonnes)]), REMOVEFILTERS(Dim_Area)) VAR RankedTable = ADDCOLUMNS(CountriesTable, "Rnk", RANKX(CountriesTable, [ProdVal], , DESC, DENSE)) RETURN MAXX(FILTER(RankedTable, Dim_Area[Area] = "Egypt"), [Rnk])
+		formatString: 0
+		displayFolder: 01_Market Concentration & Geopolitics
+		lineageTag: cba541de-e8d5-432a-a480-bff349019a44
+
+	/// Production in the 1961 baseline year to track 6 decades of growth.
+	measure 'Production Base Year 1961' = CALCULATE([Total Production (Tonnes)], Dim_Year[Year] = 1961, ALL(Dim_Year))
+		formatString: #,##0
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: 8a4fe1f6-37f7-475f-a6e1-a1e7dbd32f50
+
+	/// Production volume in the most recent available year.
+	measure 'Production Latest Year' = VAR MaxY = CALCULATE(MAX(Dim_Year[Year]), ALLSELECTED(Dim_Year)) RETURN CALCULATE([Total Production (Tonnes)], Dim_Year[Year] = MaxY, ALL(Dim_Year))
+		formatString: #,##0
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: c7cca16b-6469-4867-9201-72b5e3006887
+
+	/// Long-term production expansion multiplier from 1961 to latest year.
+	measure 'Production Multiplier (1961 to Latest)' = DIVIDE([Production Latest Year], [Production Base Year 1961], BLANK())
+		formatString: 0.0"x"
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: e7aa9809-8ed6-4eed-9515-201cccad6894
+
+	/// Production in the previous year (LY) for Year-over-Year comparison.
+	measure 'Production LY (Previous Year)' = VAR CurrentYear = MAX(Dim_Year[Year]) RETURN IF(NOT(ISBLANK(CurrentYear)), CALCULATE([Total Production (Tonnes)], Dim_Year[Year] = CurrentYear - 1, ALL(Dim_Year)))
+		formatString: #,##0
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: e2ad7fcf-5508-4b43-a178-3e798b127634
+
+	/// Year-over-Year (YoY) production growth rate percentage.
+	measure 'Production YoY Growth %' = VAR LY = [Production LY (Previous Year)] VAR Curr = [Total Production (Tonnes)] RETURN IF(NOT(ISBLANK(LY)) && LY > 0, DIVIDE(Curr - LY, LY, BLANK()), BLANK())
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: a12c35f6-1ec1-48f3-90fb-14200a1a3910
+
+	/// Compound Annual Growth Rate (CAGR) across the selected timeframe.
+	measure 'Production CAGR %' = VAR MinY = CALCULATE(MIN(Dim_Year[Year]), ALLSELECTED(Dim_Year)) VAR MaxY = CALCULATE(MAX(Dim_Year[Year]), ALLSELECTED(Dim_Year)) VAR NumYears = MaxY - MinY VAR StartVal = CALCULATE([Total Production (Tonnes)], Dim_Year[Year] = MinY, ALL(Dim_Year)) VAR EndVal = CALCULATE([Total Production (Tonnes)], Dim_Year[Year] = MaxY, ALL(Dim_Year)) RETURN IF(NumYears > 0 && StartVal > 0 && EndVal > 0, (EndVal / StartVal) ^ (1 / NumYears) - 1, BLANK())
+		formatString: 0.00%
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: e1ca1901-3be4-42d9-9a25-db2f962061a0
+
+	/// Detection and categorization of historical agricultural shocks and booms.
+	measure 'Agricultural Shock Flag' = VAR YoY = [Production YoY Growth %] RETURN SWITCH(TRUE(), ISBLANK(YoY), BLANK(), YoY <= -0.30, "🚨 Severe Collapse (Crisis / Drought)", YoY <= -0.15, "⚠️ Noticeable Decline", YoY >= 0.40, "🚀 Major Production Boom", YoY >= 0.20, "📈 Exceptional Growth", "Normal")
+		displayFolder: 02_Historical Dynamics & Shocks
+		lineageTag: 21330dfd-2814-4951-b56f-46974c86e27e
+
+	/// Harvested area in the previous year (LY).
+	measure 'Area Harvested LY (Previous Year)' = VAR CurrentYear = MAX(Dim_Year[Year]) RETURN IF(NOT(ISBLANK(CurrentYear)), CALCULATE([Total Harvested Area (Ha)], Dim_Year[Year] = CurrentYear - 1, ALL(Dim_Year)))
+		formatString: #,##0
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: 21a7a2bb-6a22-4c65-83d8-180554058773
+
+	/// Rate of horizontal land expansion in harvested area YoY.
+	measure 'Area Harvested YoY Growth %' = ```
+			
+			VAR CurrentYear = MAX(Dim_Year[Year])
+			VAR Curr = CALCULATE([Total Harvested Area (Ha)], Dim_Year[Year] = CurrentYear, ALL(Dim_Year))
+			VAR LY = CALCULATE([Total Harvested Area (Ha)], Dim_Year[Year] = CurrentYear - 1, ALL(Dim_Year))
+			RETURN
+			IF(NOT(ISBLANK(LY)) && LY > 0, DIVIDE(Curr - LY, LY, BLANK()), BLANK())
+			
+			```
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: 5883a936-d49c-4230-8dae-587aeedf688b
+
+	/// Rate of vertical yield intensification per hectare YoY.
+	measure 'Crop Yield YoY Growth %' = ```
+			
+			VAR CurrentYear = MAX(Dim_Year[Year])
+			VAR Curr = CALCULATE([Calculated Crop Yield (Kg per Ha)], Dim_Year[Year] = CurrentYear, ALL(Dim_Year))
+			VAR LY = CALCULATE([Calculated Crop Yield (Kg per Ha)], Dim_Year[Year] = CurrentYear - 1, ALL(Dim_Year))
+			RETURN
+			IF(NOT(ISBLANK(LY)) && LY > 0, DIVIDE(Curr - LY, LY, BLANK()), BLANK())
+			
+			```
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: 36578357-de96-4616-8998-764db09c57d7
+
+	/// Diagnosis of whether production growth is driven by land expansion or yield enhancement.
+	measure 'Growth Driver Type' = VAR AreaG = [Area Harvested YoY Growth %] VAR YieldG = [Crop Yield YoY Growth %] RETURN SWITCH(TRUE(), ISBLANK(AreaG) || ISBLANK(YieldG), BLANK(), YieldG > AreaG && YieldG > 0, "🌱 Vertical Expansion (Yield / Tech)", AreaG > YieldG && AreaG > 0, "🚜 Horizontal Expansion (Area / Land)", YieldG < 0 && AreaG < 0, "📉 Dual Contraction (Area & Yield Decline)", "Balanced / Stable")
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: e81963ef-b8e7-4ed0-a730-4cae19e1c130
+
+	/// Global average yield per hectare for international benchmarking.
+	measure 'World Average Yield (Kg per Ha)' = CALCULATE([Calculated Crop Yield (Kg per Ha)], REMOVEFILTERS(Dim_Area), Dim_Area[Area] = "World")
+		formatString: #,##0.0
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: eb55e396-0857-4880-a499-60e707d5fc5b
+
+	/// Percentage difference between the country's yield and the world benchmark.
+	measure 'Yield vs World Benchmark %' = VAR WorldYield = [World Average Yield (Kg per Ha)] VAR CurrYield = [Calculated Crop Yield (Kg per Ha)] RETURN IF(WorldYield > 0, DIVIDE(CurrYield - WorldYield, WorldYield, BLANK()), BLANK())
+		formatString: +0.00%;-0.00%;0.00%
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: 8e617d82-07da-45b7-a515-6dbd5d6cad25
+
+	/// Technological disparity ratio between the highest-yielding and lowest-yielding nation.
+	measure 'Yield Disparity Ratio' = VAR MaxYield = MAXX(FILTER(ALLSELECTED(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China"), [Calculated Crop Yield (Kg per Ha)]) VAR MinYield = MINX(FILTER(ALLSELECTED(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China" && [Calculated Crop Yield (Kg per Ha)] > 0), [Calculated Crop Yield (Kg per Ha)]) RETURN IF(MinYield > 0, DIVIDE(MaxYield, MinYield, BLANK()), BLANK())
+		formatString: 0.0"x"
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: c3b1f197-5d03-4c8a-867c-bc8fe1364227
+
+	/// Global ranking of the country based on yield per hectare.
+	measure 'Country Yield Global Rank' = IF(ISBLANK([Calculated Crop Yield (Kg per Ha)]), BLANK(), RANKX(FILTER(ALLSELECTED(Dim_Area[Area], Dim_Area[Area Type]), Dim_Area[Area Type] <> "Region/Group" && Dim_Area[Area] <> "China"), [Calculated Crop Yield (Kg per Ha)], , DESC, DENSE))
+		formatString: 0
+		displayFolder: 03_Yield vs Area Expansion
+		lineageTag: 3c89db70-4cb3-41e5-abca-c1787185a47d
+
+	/// Average annual milk production per animal in kilograms.
+	measure 'Milk Production per Animal (Kg)' = ```
+			
+			CALCULATE(
+			    AVERAGE(Fact_Production[Value]),
+			    REMOVEFILTERS(Dim_Element),
+			    REMOVEFILTERS(Fact_Production[Element]),
+			    CONTAINSSTRING(Fact_Production[Element], "Yield"),
+			    Fact_Production[Unit] = "kg/An",
+			    CONTAINSSTRING(Fact_Production[Item], "milk")
+			)
+			
+			```
+		formatString: #,##0.0
+		displayFolder: 04_Livestock Bio-Productivity
+		lineageTag: d616fb35-b3ab-4c67-98a3-63dce0246ea6
+
+	/// Average carcass weight per slaughtered animal in kilograms.
+	measure 'Average Carcass Weight (Kg)' = ```
+			
+			CALCULATE(
+			    AVERAGE(Fact_Production[Value]),
+			    Dim_Element[Element Code] = 5417,
+			    Fact_Production[Unit] = "kg/An"
+			)
+			
+			```
+		formatString: #,##0.0
+		displayFolder: 04_Livestock Bio-Productivity
+		lineageTag: 3d56e1e7-6396-4124-ae63-fcc4355caf0b
+
+	/// Annual egg-laying rate per hen.
+	measure 'Eggs Laying Rate per Hen' = ```
+			
+			CALCULATE(
+			    AVERAGE(Fact_Production[Value]),
+			    Dim_Element[Element] = "Yield",
+			    Fact_Production[Unit] = "No/An",
+			    Dim_Item[Item] = "Hen eggs in shell; fresh"
+			)
+			
+			```
+		formatString: #,##0.0
+		displayFolder: 04_Livestock Bio-Productivity
+		lineageTag: 6a4c98c0-c8b9-4996-878b-dc2f95a07abf
+
+	/// Herd turnover rate: ratio of slaughtered/producing animals to total stock.
+	measure 'Livestock Turn-off Rate %' = ```
+			
+			VAR Slaught = CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Producing Animals/Slaughtered", Fact_Production[Unit] = "An", LEFT(Dim_Item[CPC_Code], 4) = "'211")
+			VAR Stocks = CALCULATE(SUM(Fact_Production[Value]), Dim_Element[Element] = "Stocks", Fact_Production[Unit] = "An")
+			RETURN
+			IF(Stocks > 0, DIVIDE(Slaught, Stocks, BLANK()), BLANK())
+			
+			```
+		formatString: 0.00%
+		displayFolder: 04_Livestock Bio-Productivity
+		lineageTag: 793559d8-af52-413c-87fa-6b4afdc9edcb
+
+	/// Average carcass weight in Egypt for comparative benchmarking.
+	measure 'Egypt Carcass Weight (Kg)' = CALCULATE([Average Carcass Weight (Kg)], REMOVEFILTERS(Dim_Area), Dim_Area[Area] = "Egypt")
+		formatString: #,##0.0
+		displayFolder: 04_Livestock Bio-Productivity
+		lineageTag: 324d0726-ae1c-4687-b97a-fd955eb1892e
+
+	/// Number of records sourced directly from verified national official figures.
+	measure 'Official Records Count' = CALCULATE(COUNTROWS(Fact_Production), Dim_Flag[Flag] = "A" || Dim_Flag[Description] = "Official figure")
+		formatString: #,##0
+		displayFolder: 05_Data Governance & Quality
+		lineageTag: 6f20d3ce-9259-457f-a3c7-224d1cdbc9fe
+
+	/// Number of estimated or imputed records.
+	measure 'Estimated Records Count' = CALCULATE(COUNTROWS(Fact_Production), Dim_Flag[Flag] IN { "E", "I" })
+		formatString: #,##0
+		displayFolder: 05_Data Governance & Quality
+		lineageTag: 37a9b8d5-0467-423c-9441-ca93eb48232f
+
+	/// Data governance quality score: proportion of official figures to total records.
+	measure 'Data Reliability Score %' = VAR TotalRec = [Total Records Count] VAR OfficialRec = [Official Records Count] RETURN IF(TotalRec > 0, DIVIDE(OfficialRec, TotalRec, 0), BLANK())
+		formatString: 0.00%
+		displayFolder: 05_Data Governance & Quality
+		lineageTag: aa69ba21-90a9-468b-ae47-d9873038fc91
+
+	/// International qualitative tier for data governance and uncertainty.
+	measure 'Data Quality Tier' = VAR Score = [Data Reliability Score %] RETURN SWITCH(TRUE(), ISBLANK(Score), BLANK(), Score >= 0.80, "🟢 Highly Reliable (Official Figures)", Score >= 0.50, "🟡 Moderately Reliable (Accepted Estimates)", "🔴 Caution Advised (High Uncertainty)")
+		displayFolder: 05_Data Governance & Quality
+		lineageTag: b76ad70f-4ad9-488f-aee1-256ccd443bbf
+
+	/// Dynamically selected crop name for chart titles and KPI header cards.
+	measure 'Page 3 Dynamic Title' = ```
+			
+			VAR SelYear = SELECTEDVALUE(Dim_Year[Year], "All Years")
+			VAR SelItem = SELECTEDVALUE(Dim_Item[Clean Item Name], "All Crops")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Clean Area Name], "World")
+			RETURN
+			"Land Utilization & Crop Yield | " & SelArea & " • " & SelItem & " (" & SelYear & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: b7791a45-3003-44fe-9143-a374d54e3ea0
+
+	/// Dynamically selected country name for titles and tooltips.
+	measure 'Page 2 Dynamic Title' = ```
+			
+			VAR SelItem = SELECTEDVALUE(Dim_Item[Item], "All Crops")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Area], "World")
+			RETURN
+			"Historical Dynamics & Shocks | " & SelArea & " • " & SelItem & " (1961–2024)"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: 650ecfaa-c323-4115-b2eb-03dc17d165c4
+
+	/// Dynamically formatted active year range.
+	measure 'Page 4 Dynamic Title' = ```
+			
+			VAR SelYear = SELECTEDVALUE(Dim_Year[Year], "All Years")
+			VAR SelItem = SELECTEDVALUE(Dim_Item[Item], "All Livestock")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Area], "World")
+			RETURN
+			"Livestock & Bio-Productivity | " & SelArea & " • " & SelItem & " (" & SelYear & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: c06968bd-0e13-4a65-957a-9811458c5411
+
+	/// Dynamic interactive title that updates automatically with slicer selections.
+	measure 'Page 1 Dynamic Title' = ```
+			
+			VAR SelYear = SELECTEDVALUE(Dim_Year[Year], "All Years")
+			VAR SelItem = SELECTEDVALUE(Dim_Item[Item], "All Crops")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Area], "World")
+			RETURN
+			"Global Production & Concentration | " & SelArea & " • " & SelItem & " (" & SelYear & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: 07bb7871-6870-45a2-ae38-3ca494883e37
+
+	measure 'Cumulative World Share %' = ```
+			
+			VAR CurrentProd = [Country Production (Tonnes)]
+			VAR CumulativeProd = 
+			    CALCULATE(
+			        [Country Production (Tonnes)],
+			        FILTER(
+			            ALLSELECTED(Dim_Area),
+			            [Country Production (Tonnes)] >= CurrentProd
+			        )
+			    )
+			RETURN
+			DIVIDE(CumulativeProd, [World Total Production (Tonnes)], 0)
+			
+			```
+		lineageTag: 869bd0df-04ec-4cbc-b0eb-5339e8e53a59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regional Bar Color' = ```
+			IF(SELECTEDVALUE(Dim_Area[Area]) = "Egypt", "#E5A823", "#2E9E5B")
+			
+			```
+		lineageTag: 02ac2234-a20e-4f5a-a21d-9d059aa3427c
+
+	measure 'Shock Alert Bar' = ```
+			
+			IF(
+			    [Production YoY Growth %] <= -0.05 || [Production YoY Growth %] >= 0.15,
+			    [Total Production (Tonnes)],
+			    BLANK()
+			)
+			
+			```
+		lineageTag: b8ebb390-ae43-419f-b289-e4bf6549f6e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Yield Growth vs 1961' = ```
+			
+			DIVIDE(
+			    [Calculated Crop Yield (Kg per Ha)],
+			    CALCULATE([Calculated Crop Yield (Kg per Ha)], ALL(Dim_Year), Dim_Year[Year] = 1961)
+			)
+			
+			```
+		lineageTag: f013b73f-8b49-4787-9d8d-67dbcf87057f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Area Growth vs 1961' = ```
+			
+			VAR AvgAnnualArea = AVERAGEX(VALUES(Dim_Year[Year]), [Total Harvested Area (Ha)])
+			VAR Base1961Area = CALCULATE([Total Harvested Area (Ha)], ALL(Dim_Year), Dim_Year[Year] = 1961)
+			RETURN
+			DIVIDE(AvgAnnualArea, Base1961Area)
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f207ed1f-dc9b-4528-8d7a-314d57c7952d
+
+	measure 'Page 5 Dynamic Title' = ```
+			
+			VAR SelYear = SELECTEDVALUE(Dim_Year[Year], "All Years")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Area], "Global Regions & Blocs")
+			RETURN
+			"Regional Power & Economic Blocs | " & SelArea & " (" & SelYear & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: b37e0087-13df-4d90-9e1b-a644b55d56a9
+
+	measure 'Bloc Yield Color Rule' = ```
+			
+			VAR CurrentYield = [Calculated Crop Yield (Kg per Ha)]
+			VAR GlobalAvgYield = CALCULATE([Calculated Crop Yield (Kg per Ha)], ALL(Dim_Area), ALL(Dim_Regions_Blocs))
+			RETURN
+			IF(CurrentYield >= GlobalAvgYield, 1, 0)
+			
+			```
+		formatString: 0
+		lineageTag: a9f5bc16-bb8a-4f10-8906-2e3322284a48
+
+	measure 'Region Bloc Production' = ```
+			
+			IF(
+			    ISFILTERED(Dim_Regions_Blocs[Region_Bloc]),
+			    [Total Production (Tonnes)],
+			    CALCULATE([Total Production (Tonnes)], Dim_Regions_Blocs[Region_Bloc] IN {"Africa", "Americas", "Asia", "Europe", "Oceania"})
+			)
+			
+			```
+		lineageTag: 719a0c8d-0300-4d34-bf4b-300a8a06be98
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Regional Yield Disparity' = ```
+			
+			VAR MaxYield = MAXX(ALLSELECTED(Dim_Regions_Blocs[Region_Bloc]), [Calculated Crop Yield (Kg per Ha)])
+			VAR MinYield = MINX(FILTER(ALLSELECTED(Dim_Regions_Blocs[Region_Bloc]), [Calculated Crop Yield (Kg per Ha)] > 0), [Calculated Crop Yield (Kg per Ha)])
+			RETURN
+			IF(MinYield > 0, DIVIDE(MaxYield, MinYield, BLANK()), BLANK())
+			
+			```
+		lineageTag: 1a518d1e-9ac1-49a5-b341-0a425a4ec319
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Region Bloc Share %' = ```
+			
+			DIVIDE([Region Bloc Production], [World Total Production (Tonnes)], BLANK())
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 32fb00f2-8ab7-489e-9b7b-78cb02c56d4c
+
+	measure 'Page 6 Dynamic Title' = ```
+			
+			VAR SelYear = SELECTEDVALUE(Dim_Year[Year], "All Years")
+			VAR SelArea = SELECTEDVALUE(Dim_Area[Clean Area Name], "Global Overview")
+			VAR SelItem = SELECTEDVALUE(Dim_Item[Clean Item Name], "All Commodities")
+			RETURN
+			"Data Governance & Reporting Quality | " & SelArea & " • " & SelItem & " (" & SelYear & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: 3ba177dd-677e-4bd1-8410-d8ddc277f94c
+
+	measure 'Share Color' = ```
+			
+			VAR S = [Egypt Share of World %]
+			RETURN
+			IF( S >= 0.005, "#2E9E5B", "#1F7A4D" )
+			
+			```
+		lineageTag: b6d4f73e-fdfb-48f0-a695-fcb334ff119b
+
+	measure 'Rank Color' = ```
+			
+			VAR R = [Egypt Global Rank]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    R <= 30, "#2E9E5B",
+			    R <= 70, "#D9622B",
+			    "#D64545"
+			)
+			
+			```
+		lineageTag: 1923f6b3-6d6d-4b97-b4ae-6e1436c6a87b
+
+	measure 'Top 5 Color' = ```
+			
+			VAR T = [Top 5 Share of World %]
+			RETURN
+			IF( T >= 0.45, "#D9622B", "#2E9E5B" )
+			
+			```
+		lineageTag: f0552bbc-3ad0-4517-8cdf-a7a9c35b451f
+
+	measure 'Production Color' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    [Egypt Production (Tonnes)] >= 0.005, "#2E9E5B",  // أخضر لو حصتها 0.5% أو أكتر
+			    [Egypt Production (Tonnes)] >= 0.001, "#D9622B",  // برتقالي لو من 0.1% لـ 0.5%
+			    "#D64545"                                         // أحمر لو أقل من 0.1%
+			)
+			
+			```
+		lineageTag: 04a503bf-0e29-40c5-b965-766413fff280
+
+	measure 'Multiplier Color' = ```
+			
+			VAR M = [Production Multiplier (1961 to Latest)]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    M > 1, "#2E9E5B",   // أخضر (تضاعف الإنتاج)
+			    M = 1, "#D9622B",   // برتقالي (ثبات)
+			    "#D64545"           // أحمر (تراجع عن 1961)
+			)
+			
+			```
+		lineageTag: 5609433b-5ae9-4e1b-9a72-c7de03eaa328
+
+	measure 'CAGR Color' = ```
+			
+			VAR C = [Production CAGR %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    C > 0, "#2E9E5B",   // أخضر (نمو مستمر)
+			    C = 0, "#D9622B",   // برتقالي (ثبات)
+			    "#D64545"           // أحمر (انكماش)
+			)
+			
+			```
+		lineageTag: 82848f0b-e772-453a-ac5d-a01c81d0db40
+
+	measure 'Latest Year Color' = ```
+			
+			IF(
+			    [Production Latest Year] >= [Production Base Year 1961],
+			    "#2E9E5B",  // أخضر (أعلى من سنة الأساس)
+			    "#D64545"   // أحمر (أقل من سنة الأساس)
+			)
+			
+			```
+		lineageTag: 9701d613-aaf5-40de-bc8a-95b270d64942
+
+	measure 'Benchmark Color' = ```
+			
+			IF( [Yield vs World Benchmark %] >= 0, "#2E9E5B", "#D64545" )
+			
+			```
+		lineageTag: 80ea9a23-51f2-483d-8b8e-929ec0a67082
+
+	measure 'Area Growth Color' = ```
+			
+			IF( [Area Harvested YoY Growth %] >= 0, "#2E9E5B", "#D64545" )
+			
+			```
+		lineageTag: ec9bab56-86e0-49e4-a5bc-0ace7c5f2487
+
+	measure 'Yield Growth Color' = ```
+			
+			IF( [Crop Yield YoY Growth %] >= 0, "#2E9E5B", "#D64545" )
+			
+			```
+		lineageTag: 451fa59f-e8df-48b6-81fa-71142408605d
+
+	measure 'Yield Rank Color' = ```
+			
+			VAR R = [Country Yield Global Rank]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    R <= 30, "#2E9E5B",
+			    R <= 70, "#D9622B",
+			    "#D64545"
+			)
+			
+			```
+		lineageTag: ed13bc70-43d3-4674-88da-9881fddfda62
+
+	measure 'Disparity Color' = ```
+			
+			IF( [Yield Disparity Ratio] >= 50, "#D64545", "#2E9E5B" )
+			
+			```
+		lineageTag: a7e946a9-97af-43a3-8815-3f242f53b76e
+
+	measure 'Driver Color' = ```
+			
+			VAR AreaG = [Area Harvested YoY Growth %]
+			VAR YieldG = [Crop Yield YoY Growth %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    YieldG > AreaG && YieldG > 0, "#2E9E5B", // أخضر (توسع رأسي بالتكنولوجيا - الأفضل)
+			    AreaG > YieldG && AreaG > 0, "#1B9AAA", // أزرق تركواز من الثيم (توسع أفقي بالأرض - جيد)
+			    YieldG < 0 && AreaG < 0, "#D64545",     // أحمر (انكماش مزدوج - خطر)
+			    "#D9622B"                               // برتقالي (متوازن / مستقر)
+			)
+			
+			```
+		lineageTag: 6d3ed572-2fb4-4412-a849-06602925d6b8
+
+	measure 'Card 1 Livestock Color' = ```
+			
+			VAR Ratio = DIVIDE( [Total Producing Animals (Heads)], [Total Livestock Stocks (Heads)] )
+			RETURN
+			IF( Ratio >= 0.40, "#2E9E5B", "#D9622B" )
+			
+			```
+		lineageTag: 1464c12b-44e1-4389-a328-deb84848aac4
+
+	measure 'Card 2 Productivity Color' = ```
+			
+			VAR GlobalMilk = CALCULATE( [Milk Production per Animal (Kg)], REMOVEFILTERS('Dim_Area') )
+			RETURN
+			IF( [Milk Production per Animal (Kg)] >= GlobalMilk, "#2E9E5B", "#D9622B" )
+			
+			```
+		lineageTag: c6dc0cfe-502c-4189-90b7-f81e350f0f35
+
+	measure 'Card 3 Carcass Color' = ```
+			
+			IF( [Egypt Carcass Weight (Kg)] >= [Average Carcass Weight (Kg)], "#2E9E5B", "#D9622B" )
+			
+			```
+		lineageTag: e674b73b-91bb-4687-803e-36bdc73a0fde
+
+	measure 'Card 4 Turnoff Color' = ```
+			
+			VAR Rel = [Data Reliability Score %]
+			VAR Turnoff = [Livestock Turn-off Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Rel < 0.50, "#D64545",       // أحمر: موثوقية البيانات ضعيفة (تحذير)
+			    Turnoff >= 0.50, "#2E9E5B",  // أخضر: أداء جيد وبيانات موثوقة
+			    "#D9622B"                    // برتقالي: أداء متوسط
+			)
+			
+			```
+		lineageTag: 8b72580e-76d5-4cca-acef-a5ebdec6e868
+
+	measure 'Card 1 Bloc Prod Color' = ```
+			
+			VAR C = [Production CAGR %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    C > 0, "#2E9E5B",   // أخضر (نمو إيجابي مستمر)
+			    C = 0, "#D9622B",   // برتقالي (ثبات في الإنتاج)
+			    "#D64545"           // أحمر (انكماش وتراجع)
+			)
+			
+			```
+		lineageTag: c312e8e6-296b-46f3-87fd-b36b32783d42
+
+	measure 'Card 2 Bloc Share Color' = ```
+			
+			VAR M = [Production Multiplier (1961 to Latest)] // أو اكتب اسم ميجر المضاعف عندك
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    M > 1, "#2E9E5B",   // أخضر (تضاعف الإنتاج)
+			    M = 1, "#D9622B",   // برتقالي (ثبات)
+			    "#D64545"           // أحمر (تراجع عن 1961)
+			)
+			
+			```
+		lineageTag: c5da8132-d9b1-4589-9c91-83852c7b3f40
+
+	measure 'Card 3 Bloc Yield Color' = ```
+			
+			VAR Bench = [Yield vs World Benchmark %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Bench >= 0, "#2E9E5B",      // أخضر (أعلى من أو يساوي المتوسط العالمي)
+			    Bench >= -0.05, "#D9622B",  // برتقالي (أقل من المتوسط العالمي بنسبة بسيطة < 5%)
+			    "#D64545"                   // أحمر (أقل من المتوسط العالمي بفجوة كبيرة)
+			)
+			
+			```
+		lineageTag: 219e70f1-7810-49e3-84a0-9b29dd45de4b
+
+	measure 'Card 4 Disparity Color' = ```
+			
+			VAR Disp = [Regional Yield Disparity]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Disp <= 3, "#2E9E5B",   // أخضر (تقارب ممتاز بين دول التكتل)
+			    Disp <= 10, "#D9622B",  // برتقالي (تفاوت متوسط يحتاج انتباه - زي 5.18)
+			    "#D64545"               // أحمر (فجوة إنتاجية ضخمة بين دول التكتل)
+			)
+			
+			```
+		lineageTag: 941b1a73-d8b4-475f-9b21-e934db7ca3a7
+
+	measure 'Global Reliability Standard Color' = ```
+			
+			VAR Score = [Data Reliability Score %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(Score), "#8FA196",
+			    Score >= 0.75, "#2E9E5B",   // أخضر: معيار عالمي ممتاز (75% فأكثر رسمي)
+			    Score >= 0.50, "#D9622B",   // برتقالي: معيار مقبول/متوسط (من 50% لـ 75%)
+			    "#D64545"                   // أحمر: تحت المعيار العالمي (أقل من 50% - يغلب عليه التقدير)
+			)
+			
+			```
+		lineageTag: 3316ae25-7729-4f66-a8fb-868c5e6f6ac7
+
+	measure 'Drillthrough Page Title' = ```
+			
+			VAR _Area = SELECTEDVALUE(Dim_Area[Clean Area Name], SELECTEDVALUE(Dim_Area[Area], "Global"))
+			VAR _Item = SELECTEDVALUE(Dim_Item[Clean Item Name], SELECTEDVALUE(Dim_Item[Item], "All Commodities"))
+			VAR _Year = IF(
+			    ISFILTERED(Dim_Year[Year]), 
+			    FORMAT(MIN(Dim_Year[Year]), "0") & "–" & FORMAT(MAX(Dim_Year[Year]), "0"), 
+			    "1961–2024"
+			)
+			RETURN
+			"Deep-Dive Root Cause Analysis | " & _Area & " • " & _Item & " (" & _Year & ")"
+			
+			```
+		displayFolder: 06_Dynamic Titles & Helpers
+		lineageTag: 7f5b627d-4045-4211-b9dc-810557ea40a8
+
+	column Dummy
+		isHidden
+		lineageTag: 45b40362-d2e5-49a6-a11c-3253440f7e2d
+		isNameInferred
+		sourceColumn: [Dummy]
+
+	partition _Measures = calculated
+		source = ROW("Dummy", BLANK())
+

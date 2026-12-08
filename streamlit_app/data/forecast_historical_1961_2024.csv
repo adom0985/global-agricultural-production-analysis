@@ -1,0 +1,321 @@
+Area,Item,Element,Unit,Year,Value
+Egypt,Maize (corn),Production,t,1961,1617130.0
+Egypt,Maize (corn),Production,t,1962,2003690.0
+Egypt,Maize (corn),Production,t,1963,1867000.0
+Egypt,Maize (corn),Production,t,1964,1934212.0
+Egypt,Maize (corn),Production,t,1965,2141000.0
+Egypt,Maize (corn),Production,t,1966,2376000.0
+Egypt,Maize (corn),Production,t,1967,2167000.0
+Egypt,Maize (corn),Production,t,1968,2300000.0
+Egypt,Maize (corn),Production,t,1969,2368000.0
+Egypt,Maize (corn),Production,t,1970,2397000.0
+Egypt,Maize (corn),Production,t,1971,2344000.0
+Egypt,Maize (corn),Production,t,1972,2421000.0
+Egypt,Maize (corn),Production,t,1973,2508031.0
+Egypt,Maize (corn),Production,t,1974,2641307.0
+Egypt,Maize (corn),Production,t,1975,2780519.0
+Egypt,Maize (corn),Production,t,1976,3047000.0
+Egypt,Maize (corn),Production,t,1977,2724844.0
+Egypt,Maize (corn),Production,t,1978,3117045.0
+Egypt,Maize (corn),Production,t,1979,2938208.0
+Egypt,Maize (corn),Production,t,1980,3231075.0
+Egypt,Maize (corn),Production,t,1981,3307640.0
+Egypt,Maize (corn),Production,t,1982,3347293.0
+Egypt,Maize (corn),Production,t,1983,3509000.0
+Egypt,Maize (corn),Production,t,1984,3698000.0
+Egypt,Maize (corn),Production,t,1985,3686000.0
+Egypt,Maize (corn),Production,t,1986,3608000.0
+Egypt,Maize (corn),Production,t,1987,3619000.0
+Egypt,Maize (corn),Production,t,1988,4088000.0
+Egypt,Maize (corn),Production,t,1989,4529470.0
+Egypt,Maize (corn),Production,t,1990,4798635.0
+Egypt,Maize (corn),Production,t,1991,5121709.0
+Egypt,Maize (corn),Production,t,1992,5069000.0
+Egypt,Maize (corn),Production,t,1993,5039080.0
+Egypt,Maize (corn),Production,t,1994,5112000.0
+Egypt,Maize (corn),Production,t,1995,4535175.0
+Egypt,Maize (corn),Production,t,1996,5165338.0
+Egypt,Maize (corn),Production,t,1997,5806070.0
+Egypt,Maize (corn),Production,t,1998,6336802.0
+Egypt,Maize (corn),Production,t,1999,6143360.0
+Egypt,Maize (corn),Production,t,2000,6474450.0
+Egypt,Maize (corn),Production,t,2001,6093578.0
+Egypt,Maize (corn),Production,t,2002,6430962.0
+Egypt,Maize (corn),Production,t,2003,6530427.0
+Egypt,Maize (corn),Production,t,2004,6236140.0
+Egypt,Maize (corn),Production,t,2005,7085190.0
+Egypt,Maize (corn),Production,t,2006,6374300.0
+Egypt,Maize (corn),Production,t,2007,6243220.0
+Egypt,Maize (corn),Production,t,2008,7401412.0
+Egypt,Maize (corn),Production,t,2009,7686091.0
+Egypt,Maize (corn),Production,t,2010,7041099.0
+Egypt,Maize (corn),Production,t,2011,6876473.0
+Egypt,Maize (corn),Production,t,2012,8093646.0
+Egypt,Maize (corn),Production,t,2013,7956593.0
+Egypt,Maize (corn),Production,t,2014,8059906.0
+Egypt,Maize (corn),Production,t,2015,7803183.0
+Egypt,Maize (corn),Production,t,2016,7817640.0
+Egypt,Maize (corn),Production,t,2017,8542635.0
+Egypt,Maize (corn),Production,t,2018,5111236.0
+Egypt,Maize (corn),Production,t,2019,7593140.0
+Egypt,Maize (corn),Production,t,2020,7593175.0
+Egypt,Maize (corn),Production,t,2021,8035715.0
+Egypt,Maize (corn),Production,t,2022,6857490.0
+Egypt,Maize (corn),Production,t,2023,7446859.0
+Egypt,Maize (corn),Production,t,2024,7206000.0
+Egypt,Rice,Production,t,1961,1142000.0
+Egypt,Rice,Production,t,1962,2038000.0
+Egypt,Rice,Production,t,1963,2219000.0
+Egypt,Rice,Production,t,1964,2036000.0
+Egypt,Rice,Production,t,1965,1789000.0
+Egypt,Rice,Production,t,1966,1678000.0
+Egypt,Rice,Production,t,1967,2278000.0
+Egypt,Rice,Production,t,1968,2591000.0
+Egypt,Rice,Production,t,1969,2561000.0
+Egypt,Rice,Production,t,1970,2604000.0
+Egypt,Rice,Production,t,1971,2533690.0
+Egypt,Rice,Production,t,1972,2507000.0
+Egypt,Rice,Production,t,1973,2275000.0
+Egypt,Rice,Production,t,1974,2241688.0
+Egypt,Rice,Production,t,1975,2423446.0
+Egypt,Rice,Production,t,1976,2300032.0
+Egypt,Rice,Production,t,1977,2272309.0
+Egypt,Rice,Production,t,1978,2351000.0
+Egypt,Rice,Production,t,1979,2511000.0
+Egypt,Rice,Production,t,1980,2382100.0
+Egypt,Rice,Production,t,1981,2236362.0
+Egypt,Rice,Production,t,1982,2440513.0
+Egypt,Rice,Production,t,1983,2442000.0
+Egypt,Rice,Production,t,1984,2236436.0
+Egypt,Rice,Production,t,1985,2311300.0
+Egypt,Rice,Production,t,1986,2445000.0
+Egypt,Rice,Production,t,1987,2406000.0
+Egypt,Rice,Production,t,1988,2132000.0
+Egypt,Rice,Production,t,1989,2679000.0
+Egypt,Rice,Production,t,1990,3167421.0
+Egypt,Rice,Production,t,1991,3447812.0
+Egypt,Rice,Production,t,1992,3909706.0
+Egypt,Rice,Production,t,1993,4160762.0
+Egypt,Rice,Production,t,1994,4583007.0
+Egypt,Rice,Production,t,1995,4788097.0
+Egypt,Rice,Production,t,1996,4895388.0
+Egypt,Rice,Production,t,1997,5480010.0
+Egypt,Rice,Production,t,1998,4474110.0
+Egypt,Rice,Production,t,1999,5816960.0
+Egypt,Rice,Production,t,2000,6000490.0
+Egypt,Rice,Production,t,2001,5226703.0
+Egypt,Rice,Production,t,2002,6105456.0
+Egypt,Rice,Production,t,2003,6176266.0
+Egypt,Rice,Production,t,2004,6352370.0
+Egypt,Rice,Production,t,2005,6125300.0
+Egypt,Rice,Production,t,2006,6755000.0
+Egypt,Rice,Production,t,2007,6876830.0
+Egypt,Rice,Production,t,2008,7253373.0
+Egypt,Rice,Production,t,2009,5520482.0
+Egypt,Rice,Production,t,2010,4329503.0
+Egypt,Rice,Production,t,2011,5675027.0
+Egypt,Rice,Production,t,2012,5911086.0
+Egypt,Rice,Production,t,2013,5724106.0
+Egypt,Rice,Production,t,2014,5467392.0
+Egypt,Rice,Production,t,2015,4817964.0
+Egypt,Rice,Production,t,2016,5308873.0
+Egypt,Rice,Production,t,2017,4960662.0
+Egypt,Rice,Production,t,2018,3123708.0
+Egypt,Rice,Production,t,2019,4804296.0
+Egypt,Rice,Production,t,2020,4804000.0
+Egypt,Rice,Production,t,2021,4241894.0
+Egypt,Rice,Production,t,2022,4300578.0
+Egypt,Rice,Production,t,2023,6228827.0
+Egypt,Rice,Production,t,2024,6430000.0
+Egypt,Wheat,Production,t,1961,1435926.0
+Egypt,Wheat,Production,t,1962,1593098.0
+Egypt,Wheat,Production,t,1963,1493000.0
+Egypt,Wheat,Production,t,1964,1499881.0
+Egypt,Wheat,Production,t,1965,1272000.0
+Egypt,Wheat,Production,t,1966,1465000.0
+Egypt,Wheat,Production,t,1967,1299000.0
+Egypt,Wheat,Production,t,1968,1526000.0
+Egypt,Wheat,Production,t,1969,1277000.0
+Egypt,Wheat,Production,t,1970,1519000.0
+Egypt,Wheat,Production,t,1971,1732000.0
+Egypt,Wheat,Production,t,1972,1618000.0
+Egypt,Wheat,Production,t,1973,1938112.0
+Egypt,Wheat,Production,t,1974,1886000.0
+Egypt,Wheat,Production,t,1975,2033265.0
+Egypt,Wheat,Production,t,1976,1960000.0
+Egypt,Wheat,Production,t,1977,1697000.0
+Egypt,Wheat,Production,t,1978,1933000.0
+Egypt,Wheat,Production,t,1979,1856000.0
+Egypt,Wheat,Production,t,1980,1736440.0
+Egypt,Wheat,Production,t,1981,1938327.0
+Egypt,Wheat,Production,t,1982,2016992.0
+Egypt,Wheat,Production,t,1983,1996000.0
+Egypt,Wheat,Production,t,1984,1815176.0
+Egypt,Wheat,Production,t,1985,1872000.0
+Egypt,Wheat,Production,t,1986,1928000.0
+Egypt,Wheat,Production,t,1987,2721000.0
+Egypt,Wheat,Production,t,1988,2838000.0
+Egypt,Wheat,Production,t,1989,3182000.0
+Egypt,Wheat,Production,t,1990,4268049.0
+Egypt,Wheat,Production,t,1991,4482523.0
+Egypt,Wheat,Production,t,1992,4617997.0
+Egypt,Wheat,Production,t,1993,4832598.0
+Egypt,Wheat,Production,t,1994,4437055.0
+Egypt,Wheat,Production,t,1995,5722441.0
+Egypt,Wheat,Production,t,1996,5735367.0
+Egypt,Wheat,Production,t,1997,5849134.0
+Egypt,Wheat,Production,t,1998,6093151.0
+Egypt,Wheat,Production,t,1999,6346642.0
+Egypt,Wheat,Production,t,2000,6564053.0
+Egypt,Wheat,Production,t,2001,6254583.0
+Egypt,Wheat,Production,t,2002,6624868.0
+Egypt,Wheat,Production,t,2003,6844692.0
+Egypt,Wheat,Production,t,2004,7177855.0
+Egypt,Wheat,Production,t,2005,8140960.0
+Egypt,Wheat,Production,t,2006,8274230.0
+Egypt,Wheat,Production,t,2007,7379000.0
+Egypt,Wheat,Production,t,2008,7977051.0
+Egypt,Wheat,Production,t,2009,8522995.0
+Egypt,Wheat,Production,t,2010,7177399.0
+Egypt,Wheat,Production,t,2011,8407126.0
+Egypt,Wheat,Production,t,2012,8795483.0
+Egypt,Wheat,Production,t,2013,9460200.0
+Egypt,Wheat,Production,t,2014,8800000.0
+Egypt,Wheat,Production,t,2015,9607736.0
+Egypt,Wheat,Production,t,2016,9342538.0
+Egypt,Wheat,Production,t,2017,8421071.0
+Egypt,Wheat,Production,t,2018,8348629.0
+Egypt,Wheat,Production,t,2019,8558807.0
+Egypt,Wheat,Production,t,2020,9101785.0
+Egypt,Wheat,Production,t,2021,9842410.95
+Egypt,Wheat,Production,t,2022,9622993.0
+Egypt,Wheat,Production,t,2023,9065380.0
+Egypt,Wheat,Production,t,2024,9400000.0
+Egypt,Wheat,Yield,kg/ha,1961,2469.7
+Egypt,Wheat,Yield,kg/ha,1962,2606.4
+Egypt,Wheat,Yield,kg/ha,1963,2642.5
+Egypt,Wheat,Yield,kg/ha,1964,2755.1
+Egypt,Wheat,Yield,kg/ha,1965,2644.5
+Egypt,Wheat,Yield,kg/ha,1966,2703.0
+Egypt,Wheat,Yield,kg/ha,1967,2450.9
+Egypt,Wheat,Yield,kg/ha,1968,2534.9
+Egypt,Wheat,Yield,kg/ha,1969,2404.9
+Egypt,Wheat,Yield,kg/ha,1970,2756.1
+Egypt,Wheat,Yield,kg/ha,1971,3040.6
+Egypt,Wheat,Yield,kg/ha,1972,3091.2
+Egypt,Wheat,Yield,kg/ha,1973,3692.6
+Egypt,Wheat,Yield,kg/ha,1974,3268.6
+Egypt,Wheat,Yield,kg/ha,1975,3472.2
+Egypt,Wheat,Yield,kg/ha,1976,3344.7
+Egypt,Wheat,Yield,kg/ha,1977,3332.0
+Egypt,Wheat,Yield,kg/ha,1978,3334.4
+Egypt,Wheat,Yield,kg/ha,1979,3160.6
+Egypt,Wheat,Yield,kg/ha,1980,3117.5
+Egypt,Wheat,Yield,kg/ha,1981,3297.4
+Egypt,Wheat,Yield,kg/ha,1982,3496.2
+Egypt,Wheat,Yield,kg/ha,1983,3599.6
+Egypt,Wheat,Yield,kg/ha,1984,3666.8
+Egypt,Wheat,Yield,kg/ha,1985,3759.0
+Egypt,Wheat,Yield,kg/ha,1986,3802.8
+Egypt,Wheat,Yield,kg/ha,1987,4715.8
+Egypt,Wheat,Yield,kg/ha,1988,4751.0
+Egypt,Wheat,Yield,kg/ha,1989,4941.6
+Egypt,Wheat,Yield,kg/ha,1990,5196.7
+Egypt,Wheat,Yield,kg/ha,1991,4816.3
+Egypt,Wheat,Yield,kg/ha,1992,5254.6
+Egypt,Wheat,Yield,kg/ha,1993,5297.0
+Egypt,Wheat,Yield,kg/ha,1994,5002.6
+Egypt,Wheat,Yield,kg/ha,1995,5422.1
+Egypt,Wheat,Yield,kg/ha,1996,5638.4
+Egypt,Wheat,Yield,kg/ha,1997,5599.4
+Egypt,Wheat,Yield,kg/ha,1998,5989.6
+Egypt,Wheat,Yield,kg/ha,1999,6346.7
+Egypt,Wheat,Yield,kg/ha,2000,6342.2
+Egypt,Wheat,Yield,kg/ha,2001,6358.0
+Egypt,Wheat,Yield,kg/ha,2002,6434.5
+Egypt,Wheat,Yield,kg/ha,2003,6500.1
+Egypt,Wheat,Yield,kg/ha,2004,6556.7
+Egypt,Wheat,Yield,kg/ha,2005,6492.9
+Egypt,Wheat,Yield,kg/ha,2006,6430.3
+Egypt,Wheat,Yield,kg/ha,2007,6467.3
+Egypt,Wheat,Yield,kg/ha,2008,6503.1
+Egypt,Wheat,Yield,kg/ha,2009,6382.9
+Egypt,Wheat,Yield,kg/ha,2010,5574.1
+Egypt,Wheat,Yield,kg/ha,2011,6542.8
+Egypt,Wheat,Yield,kg/ha,2012,6582.3
+Egypt,Wheat,Yield,kg/ha,2013,6668.2
+Egypt,Wheat,Yield,kg/ha,2014,6175.2
+Egypt,Wheat,Yield,kg/ha,2015,6591.9
+Egypt,Wheat,Yield,kg/ha,2016,6631.1
+Egypt,Wheat,Yield,kg/ha,2017,6859.7
+Egypt,Wheat,Yield,kg/ha,2018,6294.2
+Egypt,Wheat,Yield,kg/ha,2019,6500.3
+Egypt,Wheat,Yield,kg/ha,2020,6366.3
+Egypt,Wheat,Yield,kg/ha,2021,6850.5
+Egypt,Wheat,Yield,kg/ha,2022,6698.9
+Egypt,Wheat,Yield,kg/ha,2023,6776.9
+Egypt,Wheat,Yield,kg/ha,2024,6777.7
+World,Wheat,Production,t,1961,222357231.0
+World,Wheat,Production,t,1962,250319146.0
+World,Wheat,Production,t,1963,233339473.0
+World,Wheat,Production,t,1964,268791657.0
+World,Wheat,Production,t,1965,263645963.0
+World,Wheat,Production,t,1966,303785460.0
+World,Wheat,Production,t,1967,294295876.0
+World,Wheat,Production,t,1968,326843941.0
+World,Wheat,Production,t,1969,308640283.0
+World,Wheat,Production,t,1970,310740954.0
+World,Wheat,Production,t,1971,347525581.0
+World,Wheat,Production,t,1972,343001429.0
+World,Wheat,Production,t,1973,369334126.0
+World,Wheat,Production,t,1974,358825442.0
+World,Wheat,Production,t,1975,355806146.0
+World,Wheat,Production,t,1976,419868031.0
+World,Wheat,Production,t,1977,382276677.0
+World,Wheat,Production,t,1978,443844880.0
+World,Wheat,Production,t,1979,422999301.0
+World,Wheat,Production,t,1980,440187901.0
+World,Wheat,Production,t,1981,449633986.0
+World,Wheat,Production,t,1982,476768609.0
+World,Wheat,Production,t,1983,489555281.0
+World,Wheat,Production,t,1984,512330225.0
+World,Wheat,Production,t,1985,499527392.0
+World,Wheat,Production,t,1986,528685222.0
+World,Wheat,Production,t,1987,505075847.0
+World,Wheat,Production,t,1988,500656538.0
+World,Wheat,Production,t,1989,538206114.0
+World,Wheat,Production,t,1990,591330111.0
+World,Wheat,Production,t,1991,546668130.95
+World,Wheat,Production,t,1992,564987847.32
+World,Wheat,Production,t,1993,564402165.42
+World,Wheat,Production,t,1994,527005032.66
+World,Wheat,Production,t,1995,542396086.58
+World,Wheat,Production,t,1996,584210417.52
+World,Wheat,Production,t,1997,613345309.96
+World,Wheat,Production,t,1998,592888794.96
+World,Wheat,Production,t,1999,587465397.7
+World,Wheat,Production,t,2000,585479851.85
+World,Wheat,Production,t,2001,589579961.28
+World,Wheat,Production,t,2002,574751496.69
+World,Wheat,Production,t,2003,568138334.24
+World,Wheat,Production,t,2004,631654102.86
+World,Wheat,Production,t,2005,626720292.28
+World,Wheat,Production,t,2006,601878913.71
+World,Wheat,Production,t,2007,611107130.34
+World,Wheat,Production,t,2008,680105120.51
+World,Wheat,Production,t,2009,684659723.98
+World,Wheat,Production,t,2010,653707910.63
+World,Wheat,Production,t,2011,698000561.61
+World,Wheat,Production,t,2012,660022512.14
+World,Wheat,Production,t,2013,713672297.86
+World,Wheat,Production,t,2014,731940920.8
+World,Wheat,Production,t,2015,737763843.19
+World,Wheat,Production,t,2016,765075376.91
+World,Wheat,Production,t,2017,762082346.51
+World,Wheat,Production,t,2018,730694073.2
+World,Wheat,Production,t,2019,760643589.04
+World,Wheat,Production,t,2020,775796488.7
+World,Wheat,Production,t,2021,783124200.41
+World,Wheat,Production,t,2022,807987812.25
+World,Wheat,Production,t,2023,794567417.02
+World,Wheat,Production,t,2024,798481711.07

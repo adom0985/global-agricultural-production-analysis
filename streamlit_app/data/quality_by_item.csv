@@ -1,0 +1,176 @@
+Item,Flag,Count
+Apples,A,12609
+Apples,E,5931
+Apples,I,665
+Apples,M,638
+Apples,X,685
+Bananas,A,13948
+Bananas,E,12417
+Bananas,I,2080
+Bananas,M,570
+Bananas,X,438
+Barley,A,19280
+Barley,E,2885
+Barley,I,308
+Barley,X,450
+"Cassava, fresh",A,11567
+"Cassava, fresh",E,9654
+"Cassava, fresh",I,1642
+"Cassava, fresh",M,137
+"Cassava, fresh",X,306
+Cocoa beans,A,6558
+Cocoa beans,E,6821
+Cocoa beans,I,867
+Cocoa beans,M,228
+Cocoa beans,X,720
+"Coconuts, in shell",A,5683
+"Coconuts, in shell",E,10125
+"Coconuts, in shell",I,1481
+"Coconuts, in shell",M,740
+"Coconuts, in shell",X,2087
+"Coffee, green",A,10253
+"Coffee, green",E,7702
+"Coffee, green",I,1253
+"Coffee, green",M,336
+"Coffee, green",X,665
+Dates,A,5351
+Dates,E,4214
+Dates,I,573
+Dates,M,261
+Dates,X,322
+Grapes,A,15182
+Grapes,E,4426
+Grapes,I,657
+Grapes,M,214
+Grapes,X,439
+"Hen eggs in shell, fresh",A,22230
+"Hen eggs in shell, fresh",E,43543
+"Hen eggs in shell, fresh",I,2507
+"Hen eggs in shell, fresh",X,685
+Maize (corn),A,27389
+Maize (corn),E,5984
+Maize (corn),I,905
+Maize (corn),X,1124
+"Mangoes, guavas and mangosteens",A,8183
+"Mangoes, guavas and mangosteens",E,10469
+"Mangoes, guavas and mangosteens",I,1904
+"Mangoes, guavas and mangosteens",M,1049
+"Mangoes, guavas and mangosteens",X,244
+"Meat of cattle with the bone, fresh or chilled",A,19101
+"Meat of cattle with the bone, fresh or chilled",E,17484
+"Meat of cattle with the bone, fresh or chilled",I,3659
+"Meat of cattle with the bone, fresh or chilled",X,1223
+"Meat of chickens, fresh or chilled",A,13082
+"Meat of chickens, fresh or chilled",E,22923
+"Meat of chickens, fresh or chilled",I,4372
+"Meat of chickens, fresh or chilled",X,1537
+"Meat of sheep, fresh or chilled",A,13586
+"Meat of sheep, fresh or chilled",E,19464
+"Meat of sheep, fresh or chilled",I,4617
+"Meat of sheep, fresh or chilled",M,37
+"Meat of sheep, fresh or chilled",X,1014
+Mushrooms and truffles,A,2637
+Mushrooms and truffles,E,1743
+Mushrooms and truffles,I,558
+Mushrooms and truffles,M,347
+Oil palm fruit,A,2253
+Oil palm fruit,E,8367
+Oil palm fruit,I,600
+Oil palm fruit,X,428
+Olives,A,7468
+Olives,E,3138
+Olives,I,333
+Olives,M,281
+Olives,X,156
+"Onions and shallots, dry (excluding dehydrated)",A,19285
+"Onions and shallots, dry (excluding dehydrated)",E,8224
+"Onions and shallots, dry (excluding dehydrated)",I,1292
+"Onions and shallots, dry (excluding dehydrated)",M,325
+"Onions and shallots, dry (excluding dehydrated)",X,633
+Oranges,A,12247
+Oranges,E,11393
+Oranges,I,2045
+Oranges,M,900
+Oranges,X,735
+Potatoes,A,24786
+Potatoes,E,7261
+Potatoes,I,1119
+Potatoes,M,340
+Potatoes,X,435
+Rape or colza seed,A,11949
+Rape or colza seed,E,1720
+Rape or colza seed,I,192
+Rape or colza seed,X,752
+Raw milk of cattle,A,18588
+Raw milk of cattle,E,17321
+Raw milk of cattle,I,3251
+Raw milk of cattle,X,885
+Rice,A,23633
+Rice,E,3683
+Rice,I,673
+Rice,M,237
+Rice,X,483
+"Seed cotton, unginned",A,15890
+"Seed cotton, unginned",E,5130
+"Seed cotton, unginned",I,658
+"Seed cotton, unginned",X,1257
+Sorghum,A,18943
+Sorghum,E,4890
+Sorghum,I,746
+Sorghum,M,559
+Sorghum,X,999
+Soya beans,A,17178
+Soya beans,E,3608
+Soya beans,I,527
+Soya beans,M,838
+Strawberries,A,11723
+Strawberries,E,3661
+Strawberries,I,531
+Strawberries,M,674
+Strawberries,X,489
+Sugar beet,A,12731
+Sugar beet,E,1020
+Sugar beet,I,300
+Sugar beet,M,402
+Sugar beet,X,83
+Sugar cane,A,15867
+Sugar cane,E,7814
+Sugar cane,I,825
+Sugar cane,M,505
+Sugar cane,X,507
+Sunflower seed,A,13426
+Sunflower seed,E,3085
+Sunflower seed,I,273
+Sunflower seed,M,212
+Sunflower seed,X,689
+Tea leaves,A,6697
+Tea leaves,E,5878
+Tea leaves,I,631
+Tea leaves,X,270
+Tomatoes,A,21752
+Tomatoes,E,10936
+Tomatoes,I,1773
+Tomatoes,M,564
+Tomatoes,X,520
+Watermelons,A,15059
+Watermelons,E,7608
+Watermelons,I,1332
+Watermelons,M,913
+Watermelons,X,432
+Wheat,A,23250
+Wheat,E,3110
+Wheat,I,576
+Wheat,X,671
+Mushrooms and truffles,X,74
+Raw milk of cattle,M,22
+Soya beans,X,723
+Barley,M,338
+"Hen eggs in shell, fresh",M,86
+Maize (corn),M,246
+Oil palm fruit,M,127
+Rape or colza seed,M,198
+"Seed cotton, unginned",M,663
+Tea leaves,M,144
+"Meat of cattle with the bone, fresh or chilled",M,74
+"Meat of chickens, fresh or chilled",M,6
+Wheat,M,38

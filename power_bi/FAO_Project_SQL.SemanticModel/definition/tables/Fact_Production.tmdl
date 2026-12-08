@@ -1,0 +1,140 @@
+table Fact_Production
+	lineageTag: 30d544bf-2f8f-4263-8834-33eb7cda8c21
+
+	column 'Area Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c2d6fdb5-b1b8-4338-9c68-7f0333f3ee85
+		summarizeBy: none
+		sourceColumn: Area Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8719b439-4a7d-4727-adf6-bc52ebe6cb86
+		summarizeBy: none
+		sourceColumn: Item Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Element Code'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d2180ad6-7636-4e8a-aa60-2d6f0650349a
+		summarizeBy: none
+		sourceColumn: Element Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b4022802-6189-4012-a107-389f85ce5010
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 4a7cbd70-3913-4965-8597-ca08cd2678f2
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: aeaccc2b-6b71-4666-b61c-eb59aa70a9f0
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Flag
+		dataType: string
+		isHidden
+		lineageTag: 80f75f0f-7efc-43f3-aba3-024952bd75d6
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Code_M49
+		dataType: string
+		lineageTag: 39298fb8-2b9f-4679-958f-598b3a314722
+		summarizeBy: none
+		sourceColumn: Area_Code_M49
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: c02f84b7-a1aa-4527-972e-0a6e63919845
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item_Code_CPC
+		dataType: string
+		lineageTag: 7cef3349-4393-4e2c-a1ab-2ccd74d752c6
+		summarizeBy: none
+		sourceColumn: Item_Code_CPC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: 94a59b84-6c0e-48a1-b56e-eb0c4bc3c1db
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Element
+		dataType: string
+		lineageTag: 072dc312-1d65-4104-9392-32ba8004c111
+		summarizeBy: none
+		sourceColumn: Element
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Code
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e7b06b1-bf80-473e-8fc7-afd0600a2647
+		summarizeBy: count
+		sourceColumn: Year_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: 9c2deeb3-828f-4bc8-ae76-17c7f10472c9
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Production = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Fact_Production"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

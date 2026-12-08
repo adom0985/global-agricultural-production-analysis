@@ -1,0 +1,32 @@
+table Dim_Flag
+	lineageTag: 4772c1a8-6c7e-4e92-9f89-713d1c407f03
+
+	column Flag
+		dataType: string
+		lineageTag: 704a335a-8720-443e-b47c-e397bcb0a597
+		summarizeBy: none
+		sourceColumn: Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 8a3e7f2a-8575-4b2b-a617-a0efe2cd98d7
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Flag = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Dim_Flag"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

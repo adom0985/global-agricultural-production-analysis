@@ -1,0 +1,93 @@
+{
+  "name": "FAO Emerald Dark Analytics",
+  "dataColors": [
+    "#10B981",
+    "#84CC16",
+    "#34D399",
+    "#F59E0B",
+    "#059669",
+    "#A3E635",
+    "#14B8A6",
+    "#38BDF8",
+    "#F97316",
+    "#EF4444"
+  ],
+  "background": "#0D1B17",
+  "foreground": "#E2E8F0",
+  "tableAccent": "#10B981",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#13231E" } },
+            "transparency": 10
+          }
+        ],
+        "border": [
+          {
+            "color": { "solid": { "color": "#1E3A31" } },
+            "radius": 10,
+            "show": true
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#050C0A" } },
+            "position": "Outer",
+            "preset": "BottomRight"
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#F8FAFC" } },
+            "fontSize": 12,
+            "fontFamily": "Segoe UI Semibold",
+            "alignment": "Left"
+          }
+        ],
+        "subTitle": [
+          {
+            "fontColor": { "solid": { "color": "#94A3B8" } },
+            "fontSize": 9,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#091410" } },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "card": [
+          {
+            "outline": "None"
+          }
+        ],
+        "labels": [
+          {
+            "color": { "solid": { "color": "#34D399" } },
+            "fontSize": 24,
+            "fontFamily": "Segoe UI Bold"
+          }
+        ],
+        "categoryLabels": [
+          {
+            "color": { "solid": { "color": "#94A3B8" } },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ]
+      }
+    }
+  }
+}

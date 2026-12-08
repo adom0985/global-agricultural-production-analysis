@@ -1,0 +1,72 @@
+table Dim_Year
+	lineageTag: 055d30cf-8c8a-4512-a103-37a2ac0641df
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d7e5b13a-0f89-4579-98fc-ff52e5fa1579
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Dim_Year","TableItemName":"Year (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column Decade
+		dataType: string
+		lineageTag: a1b2c3d4-e5f6-4789-9012-abcdef123456
+		summarizeBy: none
+		sourceColumn: Decade
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year (bins)' =
+			IF(
+				ISBLANK('Dim_Year'[Year]),
+				BLANK(),
+				INT('Dim_Year'[Year] / 10) * 10
+			)
+		formatString: 0
+		lineageTag: ddbb55ae-e43f-4f9a-96dd-f6a30a6a56a4
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Dim_Year"
+				          }
+				        },
+				        "Property": "Year"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 10.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"d","Entity":"Dim_Year"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Year"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"d"}},"Property":"Year"}},"Size":10.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Year = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(".\SQLEXPRESS", "FAO_Agriculture_DB"),
+				    Data = Source{[Schema="dbo",Item="Dim_Year"]}[Data]
+				in
+				    Data
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
