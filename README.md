@@ -89,7 +89,7 @@ global-agricultural-production-analysis/
 ├── prediction/           # NumPy OLS 2025-2030 forecasting script, notebook & CSV
 ├── power_bi/             # Flagship PBIP report, Semantic Model, theme & page previews
 ├── tableau/              # Packaged Tableau workbook (final_1.twbx)
-├── docs/                 # Unified Project Documentation PDF, Description & Defense Guides
+├── docs/                 # Unified Documentation PDF, Description, Data Engineering Report, Technical Stack Defense, Business Glossary (.xlsx) & Defense Guides
 ├── presentation/         # Official DEPI Final Presentation (13 slides)
 └── assets/               # Star Schema, ETL, Forecast & Dashboard visuals
 ```
