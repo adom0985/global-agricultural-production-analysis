@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Global Agricultural Production Analysis (1961–2030) | DEPI Team 139</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
@@ -19,53 +19,76 @@
       --ink: #0F172A;
       --muted: #475569;
       --border: #DCE4EC;
-      --bg: #F4F8F6;
+      --bg: #F3F7F5;
       --card: #FFFFFF;
       --tint-green: #ECFDF5;
       --tint-blue: #EFF6FF;
       --tint-gold: #FEFCE8;
       --danger: #DC2626;
-      --sidebar-w: 272px;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --sidebar-w: 256px;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
     }
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    /* Fluid App Shell */
     .app-shell {
       display: flex;
       min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
     }
-    /* Sidebar */
+
+    /* Collapsible Sidebar */
     .sidebar {
       width: var(--sidebar-w);
-      background: linear-gradient(180deg, #034B34 0%, #046848 60%, #033E2B 100%);
+      flex: 0 0 var(--sidebar-w);
+      background: linear-gradient(180deg, #034B34 0%, #046848 58%, #033B29 100%);
       color: #FFFFFF;
-      padding: 20px 16px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      position: fixed;
-      inset: 0 auto 0 0;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
       overflow-y: auto;
       z-index: 40;
-      transition: transform 0.22s ease;
+      transition: width 0.22s ease, flex-basis 0.22s ease, padding 0.22s ease, transform 0.22s ease;
+    }
+    .app-shell.sidebar-collapsed .sidebar {
+      width: 0;
+      flex-basis: 0;
+      padding-left: 0;
+      padding-right: 0;
+      overflow: hidden;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(255,255,255,0.16);
+      min-width: 224px;
     }
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: rgba(215, 177, 25, 0.22);
       border: 1.5px solid var(--gold);
@@ -73,7 +96,7 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .brand h1 { font-size: 14px; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+    .brand h1 { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
     .brand span { font-size: 11px; color: #A7F3D0; font-weight: 600; display: block; margin-top: 2px; }
     .nav-label {
       font-size: 10.5px;
@@ -82,26 +105,24 @@
       color: #A7F3D0;
       font-weight: 700;
       padding: 0 8px;
+      white-space: nowrap;
     }
-    .nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; min-width: 224px; }
     .nav-btn {
       display: flex;
       align-items: center;
       gap: 10px;
       width: 100%;
       min-height: 44px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border: 1px solid transparent;
       border-radius: 10px;
       background: transparent;
       color: #E2F5EE;
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
-      text-align: left;
+      text-align: start;
       cursor: pointer;
       transition: background 0.16s, border-color 0.16s, color 0.16s;
     }
@@ -117,7 +138,7 @@
       width: 22px;
       height: 22px;
       border-radius: 6px;
-      background: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.16);
       display: grid;
       place-items: center;
       font-size: 11px;
@@ -127,19 +148,16 @@
     .nav-btn.active .nav-num { background: var(--green); color: #FFFFFF; }
     .sidebar-meta {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255,255,255,0.16);
       font-size: 11.5px;
       color: #D1FAE5;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 224px;
     }
-    .sidebar-meta a {
-      color: #FEF08A;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .sidebar-meta a { color: #FEF08A; text-decoration: none; font-weight: 700; }
     .sidebar-meta a:hover { text-decoration: underline; }
     .pill-badge {
       display: inline-flex;
@@ -155,73 +173,126 @@
       width: fit-content;
     }
 
-    /* Mobile Header */
-    .mobile-bar {
-      display: none;
+    /* Main Fluid Area */
+    .main-wrap {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+    }
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: #034B34;
-      color: #FFFFFF;
-      padding: 10px 14px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px clamp(12px, 2vw, 26px);
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .menu-toggle {
-      min-width: 44px;
-      min-height: 44px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.25);
-      background: rgba(255,255,255,0.1);
-      color: #FFFFFF;
-      font-size: 18px;
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .icon-btn {
+      min-height: 40px;
+      min-width: 40px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15,23,42,0.45);
-      z-index: 35;
+    .icon-btn:hover { border-color: var(--green); background: var(--tint-green); }
+    .lang-btn {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green);
     }
-    .backdrop.show { display: block; }
+    .lang-btn:hover { background: var(--green-dark); border-color: var(--green-dark); color: #FFFFFF; }
+    .topbar-crumb {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
-    /* Main Content */
     .main {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      padding: 24px 28px 40px;
-      max-width: 1440px;
       width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: clamp(14px, 2vw, 24px) clamp(12px, 2.2vw, 28px) 44px;
+      min-width: 0;
     }
+
     .hero-banner {
       background: linear-gradient(120deg, var(--green) 0%, #055D41 58%, var(--blue) 100%);
       color: #FFFFFF;
       border-radius: 16px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
+      padding: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 24px);
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 6px 20px rgba(4, 121, 84, 0.18);
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(4, 121, 84, 0.16);
     }
-    .hero-banner h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
-    .hero-banner p { font-size: 13px; color: #E2F5EE; margin-top: 4px; max-width: 720px; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hero-banner h2 { font-size: clamp(17px, 2vw, 22px); font-weight: 800; letter-spacing: -0.01em; }
+    .hero-banner p { font-size: clamp(12.5px, 1.2vw, 13.5px); color: #E2F5EE; margin-top: 4px; max-width: 760px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 7px; }
     .hero-tag {
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 5px 11px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
     }
 
-    /* Controls Bar */
+    /* Mobile Quick Pills (visible on narrow screens) */
+    .quick-nav-mobile {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .q-pill {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .q-pill.active { background: var(--green); color: #FFFFFF; border-color: var(--green); }
+
+    /* Controls & Presets */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -231,16 +302,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
-    .ctrl-group { display: flex; flex-direction: column; gap: 4px; min-width: 180px; flex: 1 1 190px; }
-    .ctrl-group label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 4px; min-width: 170px; flex: 1 1 200px; }
+    .ctrl-group label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
     select, input[type="text"] {
+      width: 100%;
       min-height: 44px;
       padding: 8px 12px;
       border: 1.5px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       background: #FFFFFF;
       color: var(--ink);
       font-family: inherit;
@@ -251,7 +323,7 @@
     .btn {
       min-height: 44px;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: none;
       background: var(--green);
       color: #FFFFFF;
@@ -261,85 +333,108 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.15s;
+      justify-content: center;
+      gap: 7px;
+      transition: background 0.15s, transform 0.1s;
     }
     .btn:hover { background: var(--green-dark); }
+    .btn:active { transform: scale(0.98); }
     .btn-gold { background: var(--gold-dark); }
     .btn-gold:hover { background: #7C6207; }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--green); background: var(--tint-green); color: var(--green-dark); }
+    .preset-btn.active { background: var(--green); border-color: var(--green); color: #FFFFFF; }
 
-    /* KPI Grid */
+    /* Fluid KPI Grid */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .kpi-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--green);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
     }
     .kpi-card.blue { border-top-color: var(--blue); }
     .kpi-card.gold { border-top-color: var(--gold); }
     .kpi-card.teal { border-top-color: var(--teal); }
     .kpi-card.danger { border-top-color: var(--danger); }
-    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-val { font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 6px; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: clamp(20px, 2.2vw, 25px); font-weight: 800; color: var(--ink); margin-top: 5px; overflow-wrap: anywhere; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 500; }
 
-    /* Cards & Charts */
+    /* Fluid 2-Column Chart Grid (auto-stacks cleanly!) */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
       gap: 16px;
       margin-bottom: 16px;
+      min-width: 0;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: clamp(14px, 1.8vw, 18px);
       box-shadow: var(--shadow);
       margin-bottom: 16px;
+      min-width: 0;
+      overflow: hidden;
     }
     .grid-2 .card { margin-bottom: 0; }
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .card-title { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .chart-box {
+      width: 100%;
+      min-width: 0;
+      height: clamp(310px, 43vh, 430px);
     }
-    .card-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
-    .chart-box { width: 100%; height: 390px; }
-    .chart-box.tall { height: 440px; }
+    .chart-box.tall {
+      height: clamp(350px, 48vh, 470px);
+    }
 
     .callout {
       background: var(--tint-green);
-      border-left: 4px solid var(--green);
-      border-radius: 8px;
+      border-inline-start: 4px solid var(--green);
+      border-radius: 10px;
       padding: 13px 16px;
       font-size: 13px;
       color: var(--ink);
       margin-bottom: 16px;
     }
-    .callout.gold { background: var(--tint-gold); border-left-color: var(--gold); }
-    .callout.blue { background: var(--tint-blue); border-left-color: var(--blue); }
+    .callout.gold { background: var(--tint-gold); border-inline-start-color: var(--gold); }
+    .callout.blue { background: var(--tint-blue); border-inline-start-color: var(--blue); }
 
-    /* Slider */
     .slider-panel {
       background: var(--tint-gold);
       border: 1.5px solid var(--gold);
       border-radius: var(--radius);
       padding: 16px 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .slider-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .slider-val {
@@ -347,23 +442,17 @@
       color: #FFFFFF;
       font-weight: 800;
       font-size: 14px;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
     }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--green);
-      height: 8px;
-      cursor: pointer;
-    }
+    input[type="range"] { width: 100%; accent-color: var(--green); height: 8px; cursor: pointer; }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 520px; }
     th {
       background: var(--green);
       color: #FFFFFF;
-      text-align: left;
+      text-align: start;
       padding: 10px 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -372,8 +461,10 @@
     tr:nth-child(even) td { background: #F8FAFC; }
     tr.highlight td { background: var(--tint-gold); font-weight: 700; }
 
-    .page-section { display: none; }
+    .page-section { display: none; animation: fadeIn 0.22s ease; }
     .page-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
     .loading-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -391,36 +482,42 @@
       padding: 20px;
       font-weight: 600;
     }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.45);
+      z-index: 35;
+    }
+    .backdrop.show { display: block; }
 
-    @media (max-width: 1080px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .mobile-bar { display: flex; }
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; padding: 14px 14px 32px; }
-      .hero-banner h2 { font-size: 18px; }
+    /* Responsive Drawer Breakpoint */
+    @media (max-width: 960px) {
+      .sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 268px !important;
+        flex: none !important;
+        padding: 18px 14px !important;
+        transform: translateX(-105%);
+      }
+      html[dir="rtl"] .sidebar { transform: translateX(105%); }
+      .sidebar.open { transform: translateX(0) !important; }
+      .quick-nav-mobile { display: flex; }
       .chart-box { height: 320px; }
-    }
-    @media (max-width: 520px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .chart-box.tall { height: 360px; }
     }
   </style>
 </head>
 <body>
-  <div class="mobile-bar">
-    <div style="font-weight:800;font-size:14px;">FAO Analytics · Team 139</div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation">&#9776;</button>
-  </div>
   <div class="backdrop" id="backdrop"></div>
 
-  <div class="app-shell">
+  <div class="app-shell" id="appShell">
     <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22V8"/>
             <path d="M5 12H2a10 10 0 0 0 10 10 10 10 0 0 0 10-10h-3"/>
             <path d="M12 8a4 4 0 0 0-4-4H4v4a4 4 0 0 0 4 4"/>
@@ -428,278 +525,430 @@
           </svg>
         </div>
         <div>
-          <h1>Global Agricultural<br/>Production Analysis</h1>
-          <span>DEPI Graduation · Team 139</span>
+          <h1 data-i18n="brandTitle">Global Agricultural<br/>Production Analysis</h1>
+          <span data-i18n="brandSub">DEPI Graduation · Team 139</span>
         </div>
       </div>
 
-      <div class="nav-label">7 Interactive Pillars</div>
+      <div class="nav-label" data-i18n="navHeading">7 Interactive Pillars</div>
       <nav class="nav-list" id="navList">
-        <button class="nav-btn active" data-page="p1"><span class="nav-num">1</span>Global Overview &amp; CR5</button>
-        <button class="nav-btn" data-page="p2"><span class="nav-num">2</span>Historical &amp; Shocks</button>
-        <button class="nav-btn" data-page="p3"><span class="nav-num">3</span>Land vs. Yield</button>
-        <button class="nav-btn" data-page="p4"><span class="nav-num">4</span>Livestock Paradox</button>
-        <button class="nav-btn" data-page="p5"><span class="nav-num">5</span>Regions &amp; Egypt</button>
-        <button class="nav-btn" data-page="p6"><span class="nav-num">6</span>Data Governance</button>
-        <button class="nav-btn" data-page="p7"><span class="nav-num">7</span>2025–2030 Simulator</button>
+        <button class="nav-btn active" data-page="p1"><span class="nav-num">1</span><span data-i18n="nav1">Global Overview &amp; CR5</span></button>
+        <button class="nav-btn" data-page="p2"><span class="nav-num">2</span><span data-i18n="nav2">Historical &amp; Shocks</span></button>
+        <button class="nav-btn" data-page="p3"><span class="nav-num">3</span><span data-i18n="nav3">Land vs. Yield</span></button>
+        <button class="nav-btn" data-page="p4"><span class="nav-num">4</span><span data-i18n="nav4">Livestock Paradox</span></button>
+        <button class="nav-btn" data-page="p5"><span class="nav-num">5</span><span data-i18n="nav5">Regions &amp; Egypt</span></button>
+        <button class="nav-btn" data-page="p6"><span class="nav-num">6</span><span data-i18n="nav6">Data Governance</span></button>
+        <button class="nav-btn" data-page="p7"><span class="nav-num">7</span><span data-i18n="nav7">2025–2030 Simulator</span></button>
       </nav>
 
       <div class="sidebar-meta">
-        <div class="pill-badge">4,209,110 Governed Rows</div>
-        <div>SQL Server Star Schema · 23 Queries (<code>FAO_Insights_Queries.sql</code>)</div>
-        <div>Team 139: Adham Hagag · Fares Alaa · Yahya Reda · Omar Mohamed</div>
-        <a href="https://github.com/adom0985/global-agricultural-production-analysis" target="_blank" rel="noopener">View Source on GitHub &rarr;</a>
+        <div class="pill-badge" data-i18n="pillRows">4,209,110 Governed Rows</div>
+        <div data-i18n="sqlNote">SQL Server Star Schema · 23 Queries (FAO_Insights_Queries.sql)</div>
+        <div>Team 139: Adham · Fares · Yahya · Omar</div>
+        <a href="https://github.com/adom0985/global-agricultural-production-analysis" target="_blank" rel="noopener" data-i18n="githubLink">View Source on GitHub &rarr;</a>
       </div>
     </aside>
 
-    <main class="main">
-      <div class="hero-banner">
-        <div>
-          <h2 id="pageTitle">1. Global Production Overview &amp; Market Concentration (CR5)</h2>
-          <p id="pageDesc">Explore 64 years (1961–2024) of governed UN FAO Crops &amp; Livestock data with strict anti-double-counting rules, Egypt benchmarking, and 2025–2030 OLS forecasting.</p>
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggle" aria-label="Toggle Menu">&#9776; <span data-i18n="menuBtn">Menu</span></button>
+          <span class="topbar-crumb" id="topbarCrumb">DEPI Team 139 · FAO 1961–2030</span>
         </div>
-        <div class="hero-tags">
-          <span class="hero-tag">Zero Double-Counting</span>
-          <span class="hero-tag">64 Years (1961–2024)</span>
-          <span class="hero-tag">2030 OLS Forecast</span>
+        <div class="topbar-right">
+          <button class="icon-btn lang-btn" id="langToggle">العربية</button>
         </div>
-      </div>
+      </header>
 
-      <div id="loadingBox" class="loading-box">Loading governed UN FAO agricultural dataset (4.21M audited rows)...</div>
-      <div id="errorBox" class="error-box" style="display:none;"></div>
+      <main class="main">
+        <div class="quick-nav-mobile" id="mobilePills">
+          <button class="q-pill active" data-page="p1">1. Overview</button>
+          <button class="q-pill" data-page="p2">2. Shocks</button>
+          <button class="q-pill" data-page="p3">3. Yield</button>
+          <button class="q-pill" data-page="p4">4. Livestock</button>
+          <button class="q-pill" data-page="p5">5. Egypt</button>
+          <button class="q-pill" data-page="p6">6. Quality</button>
+          <button class="q-pill" data-page="p7">7. 2030 AI</button>
+        </div>
 
-      <!-- PAGE 1: GLOBAL OVERVIEW & CR5 -->
-      <section class="page-section active" id="p1">
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p1Crop">Commodity</label>
-            <select id="p1Crop"></select>
+        <div class="hero-banner">
+          <div>
+            <h2 id="pageTitle">1. Global Production Overview &amp; Market Concentration (CR5)</h2>
+            <p id="pageDesc">Explore 64 years (1961–2024) of governed UN FAO Crops &amp; Livestock data with strict anti-double-counting rules, Egypt benchmarking, and 2025–2030 OLS forecasting.</p>
           </div>
-          <div class="ctrl-group">
-            <label for="p1Year">Benchmark Year</label>
-            <select id="p1Year"></select>
-          </div>
-        </div>
-        <div class="kpi-grid" id="p1Kpis"></div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">Global Production Choropleth Map</div>
-            <div class="card-sub">Interactive country-level production volume (metric tons) — hover any nation for exact yield &amp; volume.</div>
-            <div id="p1Map" class="chart-box"></div>
-          </div>
-          <div class="card">
-            <div class="card-title">Top 10 Producing Nations &amp; Egypt Benchmark</div>
-            <div class="card-sub">Pareto market concentration — Egypt highlighted in Gold when ranked or shown as benchmark.</div>
-            <div id="p1Bar" class="chart-box"></div>
+          <div class="hero-tags">
+            <span class="hero-tag" data-i18n="tag1">Zero Double-Counting</span>
+            <span class="hero-tag" data-i18n="tag2">64 Years (1961–2024)</span>
+            <span class="hero-tag" data-i18n="tag3">2030 OLS Forecast</span>
           </div>
         </div>
-      </section>
 
-      <!-- PAGE 2: HISTORICAL DYNAMICS & SHOCKS -->
-      <section class="page-section" id="p2">
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p2Crop">Commodity</label>
-            <select id="p2Crop"></select>
-          </div>
-          <div class="ctrl-group">
-            <label for="p2Area">Country / World</label>
-            <select id="p2Area"></select>
-          </div>
-        </div>
-        <div class="kpi-grid" id="p2Kpis"></div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">64-Year Historical Production Trajectory (1961–2024)</div>
-            <div class="card-sub">Continuous annual output series from UN FAO governed Star Schema.</div>
-            <div id="p2Line" class="chart-box"></div>
-          </div>
-          <div class="card">
-            <div class="card-title">Year-over-Year Shock &amp; Volatility Detector (%)</div>
-            <div class="card-sub">Try Morocco, Algeria, or Tunisia on Wheat to inspect severe rain-fed drought collapses (-73% to -80%).</div>
-            <div id="p2Shock" class="chart-box"></div>
-          </div>
-        </div>
-      </section>
+        <div id="loadingBox" class="loading-box" data-i18n="loading">Loading governed UN FAO agricultural dataset (4.21M audited rows)...</div>
+        <div id="errorBox" class="error-box" style="display:none;"></div>
 
-      <!-- PAGE 3: LAND VS YIELD & OPPORTUNITY QUADRANT -->
-      <section class="page-section" id="p3">
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p3Crop">Commodity (2024)</label>
-            <select id="p3Crop"></select>
+        <!-- PAGE 1 -->
+        <section class="page-section active" id="p1">
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p1Crop" data-i18n="lblCrop">Commodity</label>
+              <select id="p1Crop"></select>
+            </div>
+            <div class="ctrl-group">
+              <label for="p1Year" data-i18n="lblYear">Benchmark Year</label>
+              <select id="p1Year"></select>
+            </div>
           </div>
-        </div>
-        <div class="callout">
-          <strong>Vertical vs. Horizontal Growth Insight:</strong> Global Wheat grew <strong>3.59x (+259.1%)</strong> from 1961 to 2024 driven by <strong>+234% vertical yield efficiency</strong> versus only <strong>+7.5% land expansion</strong>. Countries in the bottom-right quadrant (high harvested area, below-average yield) represent the world's largest untapped agronomy opportunity.
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">Global Opportunity Quadrant (Harvested Area vs. Yield)</div>
-            <div class="card-sub">Dashed lines show global averages. Bottom-right = High-Area / Low-Yield Opportunity Quadrant; Gold star = Egypt.</div>
-            <div id="p3Scatter" class="chart-box tall"></div>
+          <div class="kpi-grid" id="p1Kpis"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p1MapT">Global Production Choropleth Map</div>
+              <div class="card-sub" data-i18n="p1MapS">Hover any country for exact production volume (metric tons) &amp; yield.</div>
+              <div id="p1Map" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p1BarT">Top 10 Producing Nations &amp; Egypt Benchmark</div>
+              <div class="card-sub" data-i18n="p1BarS">Pareto concentration — Egypt highlighted in Gold.</div>
+              <div id="p1Bar" class="chart-box"></div>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-title">Top 12 Global Yield Leaders (kg/ha) + Egypt</div>
-            <div class="card-sub">Countries with >= 50,000 ha harvested to eliminate micro-plot distortion.</div>
-            <div id="p3YieldBar" class="chart-box tall"></div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- PAGE 4: LIVESTOCK BIO-PRODUCTIVITY -->
-      <section class="page-section" id="p4">
-        <div class="kpi-grid" id="p4Kpis"></div>
-        <div class="callout gold">
-          <strong>Egypt Strategic Productivity Paradox:</strong> Egypt ranks <strong>#6 globally</strong> in Egg Laying Rate (<strong>356 eggs/hen</strong>) and <strong>#37</strong> in Cattle Carcass Weight (<strong>277 kg</strong>), yet drops to <strong>#66 globally</strong> in Cow Milk Yield (<strong>2,982 kg/cow</strong> vs. 12,934 kg in Saudi Arabia &amp; 13,725 kg in Israel). Modernizing dairy genetics &amp; feed is Egypt's #1 agricultural ROI opportunity.
-        </div>
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p4Metric">Bio-Productivity Indicator (2024)</label>
-            <select id="p4Metric">
-              <option value="milk">Cow Milk Yield (kg / cow / year)</option>
-              <option value="eggs">Egg Laying Rate (eggs / hen / year)</option>
-              <option value="carcass">Cattle Carcass Weight (kg / animal)</option>
-            </select>
+        <!-- PAGE 2 -->
+        <section class="page-section" id="p2">
+          <div class="preset-row" id="p2Presets">
+            <button class="preset-btn active" data-crop="Wheat" data-area="World" data-i18n="preWorldWheat">🌍 World Wheat (3.59x)</button>
+            <button class="preset-btn" data-crop="Wheat" data-area="Egypt" data-i18n="preEgyptWheat">🇪🇬 Egypt Wheat Trajectory</button>
+            <button class="preset-btn" data-crop="Wheat" data-area="Morocco" data-i18n="preMorocco">⚡ Morocco Drought Shock (-80.3%)</button>
+            <button class="preset-btn" data-crop="Wheat" data-area="Algeria" data-i18n="preAlgeria">⚡ Algeria 1997 Shock (-77.8%)</button>
+            <button class="preset-btn" data-crop="Rice" data-area="Egypt" data-i18n="preEgyptRice">🌾 Egypt Rice (Water Caps)</button>
           </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Global Leaders &amp; MENA Peers vs. Egypt (2024)</div>
-          <div class="card-sub">Top 10 global bio-productivity leaders alongside regional benchmarks — Egypt highlighted in Gold.</div>
-          <div id="p4Bar" class="chart-box tall"></div>
-        </div>
-      </section>
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p2Crop" data-i18n="lblCrop">Commodity</label>
+              <select id="p2Crop"></select>
+            </div>
+            <div class="ctrl-group">
+              <label for="p2Area" data-i18n="lblArea">Country / World</label>
+              <select id="p2Area"></select>
+            </div>
+          </div>
+          <div class="kpi-grid" id="p2Kpis"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p2LineT">64-Year Historical Production Trajectory (1961–2024)</div>
+              <div class="card-sub" data-i18n="p2LineS">Continuous annual series from governed FAO Star Schema.</div>
+              <div id="p2Line" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p2ShockT">Year-over-Year Shock &amp; Volatility Detector (%)</div>
+              <div class="card-sub" data-i18n="p2ShockS">Red bars highlight severe annual collapses (&le; -20% YoY).</div>
+              <div id="p2Shock" class="chart-box"></div>
+            </div>
+          </div>
+        </section>
 
-      <!-- PAGE 5: REGIONS, BLOCS & EGYPT SPOTLIGHT -->
-      <section class="page-section" id="p5">
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div class="card">
-            <div class="card-title">Continental Power Shift (1961 vs. 2024)</div>
-            <div class="card-sub">Full-dataset SQL Query 5.1 shares: Asia surged 29.5% &rarr; 50.1% while Europe declined 35.7% &rarr; 12.0%.</div>
-            <div id="p5Cont" class="chart-box"></div>
+        <!-- PAGE 3 -->
+        <section class="page-section" id="p3">
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p3Crop" data-i18n="lblCrop24">Commodity (2024)</label>
+              <select id="p3Crop"></select>
+            </div>
+          </div>
+          <div class="callout" data-i18n="p3Callout">
+            <strong>Vertical vs. Horizontal Growth:</strong> World Wheat multiplied <strong>3.59x (+259.1%)</strong> driven by <strong>+234% vertical yield efficiency</strong> vs. only <strong>+7.5% land expansion</strong>. Bottom-right red dots are the <strong>Opportunity Quadrant</strong> (huge land, low yield).
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p3ScatT">Global Opportunity Quadrant (Harvested Area vs. Yield)</div>
+              <div class="card-sub" data-i18n="p3ScatS">Dashed lines = global averages · Red = Opportunity Quadrant · Gold Star = Egypt.</div>
+              <div id="p3Scatter" class="chart-box tall"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p3BarT">Top 12 Global Yield Leaders (kg/ha) + Egypt</div>
+              <div class="card-sub" data-i18n="p3BarS">Filtered to countries with &ge; 50,000 ha harvested to avoid micro-plot noise.</div>
+              <div id="p3YieldBar" class="chart-box tall"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4 -->
+        <section class="page-section" id="p4">
+          <div class="kpi-grid" id="p4Kpis"></div>
+          <div class="callout gold" data-i18n="p4Callout">
+            <strong>Egypt Strategic Productivity Paradox:</strong> Egypt ranks <strong>#6 globally</strong> in Egg Laying Rate (<strong>356 eggs/hen</strong>) and <strong>#37</strong> in Cattle Carcass Weight (<strong>277 kg</strong>), yet drops to <strong>#66 globally</strong> in Cow Milk Yield (<strong>2,982 kg/cow</strong> vs. 12,934 kg in Saudi Arabia &amp; 13,725 kg in Israel). Dairy genetics &amp; feed modernization is Egypt's #1 ROI opportunity.
+          </div>
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p4Metric" data-i18n="lblBio">Bio-Productivity Indicator (2024)</label>
+              <select id="p4Metric">
+                <option value="milk">Cow Milk Yield (kg / cow / year)</option>
+                <option value="eggs">Egg Laying Rate (eggs / hen / year)</option>
+                <option value="carcass">Cattle Carcass Weight (kg / animal)</option>
+              </select>
+            </div>
           </div>
           <div class="card">
-            <div class="card-title">Egypt Top 12 Primary Commodities (2024)</div>
-            <div class="card-sub">Total Egyptian output expanded 6.32x since 1961 to 240.5M tons (Rank #21 globally, #1 in MENA volume).</div>
+            <div class="card-title" data-i18n="p4BarT">Global Leaders &amp; MENA Peers vs. Egypt (2024)</div>
+            <div class="card-sub" data-i18n="p4BarS">Top 10 global leaders + MENA benchmarks — Egypt highlighted in Gold.</div>
+            <div id="p4Bar" class="chart-box tall"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 5 -->
+        <section class="page-section" id="p5">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p5ContT">Continental Power Shift (1961 vs. 2024)</div>
+              <div class="card-sub" data-i18n="p5ContS">SQL Query 5.1: Asia surged 29.5% &rarr; 50.1% while Europe fell 35.7% &rarr; 12.0%.</div>
+              <div id="p5Cont" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p5BlocT">Productivity Gap: EU-27 vs. LDCs (2024)</div>
+              <div class="card-sub" data-i18n="p5BlocS">SQL Query 5.2: European Union achieves up to 4.55x higher yield than Least Developed Countries.</div>
+              <div id="p5Bloc" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" data-i18n="p5EgTopT">Egypt Top 12 Primary Commodities (2024)</div>
+            <div class="card-sub" data-i18n="p5EgTopS">Egypt total output grew 6.32x since 1961 to 240.5M tons (Rank #21 globally, #1 in MENA volume).</div>
             <div id="p5EgTop" class="chart-box"></div>
           </div>
-        </div>
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p5EgItem">Egypt Complete Commodity Explorer (1961–2024)</label>
-            <select id="p5EgItem"></select>
-          </div>
-          <div class="ctrl-group">
-            <label for="p5EgElem">Metric</label>
-            <select id="p5EgElem">
-              <option value="Production">Production (t)</option>
-              <option value="Area harvested">Area harvested (ha)</option>
-              <option value="Yield">Yield (kg/ha)</option>
-            </select>
-          </div>
-          <button class="btn" id="p5DownloadBtn">Download Egypt Series CSV</button>
-        </div>
-        <div class="card">
-          <div class="card-title" id="p5EgTitle">Egypt Historical Trajectory</div>
-          <div class="card-sub">Exact audited Egypt time series from FAO Star Schema.</div>
-          <div id="p5EgLine" class="chart-box"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 6: DATA GOVERNANCE & QUALITY -->
-      <section class="page-section" id="p6">
-        <div class="kpi-grid" id="p6Kpis"></div>
-        <div class="callout blue">
-          <strong>Analytical Honesty &amp; Explicit Data Boundaries:</strong> Every single one of the <strong>94,355 null values (2.24%)</strong> reconciles 1:1 against <code>Flag = 'M'</code> (Missing: data cannot exist). This platform analyzes physical production, harvested area, yield, and livestock counts — it intentionally excludes market prices, trade/imports, consumption, and rainfall to prevent unsupported claims.
-        </div>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div class="card">
-            <div class="card-title">Global Record Reliability Breakdown (4,209,110 Rows)</div>
-            <div class="card-sub">Official (A) vs. Estimated (E) vs. Imputed (I) vs. External (X) vs. Missing (M).</div>
-            <div id="p6Donut" class="chart-box"></div>
-          </div>
-          <div class="card">
-            <div class="card-title">Historical Quality Improvement by Decade (1960s–2020s)</div>
-            <div class="card-sub">Official reporting rose from 41.1% in the 1960s to 48.3% in the 2010s before provisional recent-year lag.</div>
-            <div id="p6Decade" class="chart-box"></div>
-          </div>
-        </div>
-        <div class="card">
-          <div class="card-title">Country Data Reliability Audit Explorer</div>
-          <div class="card-sub">Search any nation (with >= 5,000 records) to inspect its Official vs. Estimated/Imputed share.</div>
-          <div style="margin-bottom:12px;">
-            <input type="text" id="p6Search" placeholder="Search country (e.g., Egypt, Germany, Morocco, India)..." style="width:100%;max-width:420px;" />
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Country / Area</th><th>Total Records</th><th>Official (Flag A %)</th><th>Estimated / Imputed (E+I %)</th><th>Missing (Flag M %)</th></tr>
-              </thead>
-              <tbody id="p6TableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- PAGE 7: 2025-2030 FORECAST & WHAT-IF SIMULATOR -->
-      <section class="page-section" id="p7">
-        <div class="controls">
-          <div class="ctrl-group">
-            <label for="p7Series">Strategic Forecast Series (NumPy OLS + 95% CI)</label>
-            <select id="p7Series"></select>
-          </div>
-          <button class="btn btn-gold" id="p7DownloadBtn">Download Forecast &amp; What-If CSV</button>
-        </div>
-
-        <div class="slider-panel">
-          <div class="slider-head">
-            <div>
-              <strong>Interactive 2025–2030 Agritech / Policy What-If Simulator</strong>
-              <div style="font-size:12px;color:var(--muted);">Adjust cumulative productivity/policy uplift or shock by 2030 (-15% to +25%) to simulate impact live.</div>
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p5EgItem" data-i18n="lblEgExp">Egypt Complete Commodity Explorer (1961–2024)</label>
+              <select id="p5EgItem"></select>
             </div>
-            <span class="slider-val" id="p7SliderLabel">Baseline (0%)</span>
+            <div class="ctrl-group">
+              <label for="p5EgElem" data-i18n="lblMetric">Metric</label>
+              <select id="p5EgElem">
+                <option value="Production">Production (t)</option>
+                <option value="Area harvested">Area harvested (ha)</option>
+                <option value="Yield">Yield (kg/ha)</option>
+              </select>
+            </div>
+            <button class="btn" id="p5DownloadBtn" data-i18n="btnDlEg">Download Egypt CSV</button>
           </div>
-          <input type="range" id="p7Slider" min="-15" max="25" step="1" value="0" aria-label="2030 Scenario Adjustment Percentage" />
-        </div>
-
-        <div class="kpi-grid" id="p7Kpis"></div>
-        <div class="callout gold" id="p7Note"></div>
-
-        <div class="card">
-          <div class="card-title" id="p7ChartTitle">1961–2024 Historical Trend &amp; 2025–2030 Forecast (95% Confidence Band)</div>
-          <div class="card-sub">Solid emerald = Actuals · Dashed blue = OLS Baseline · Shaded band = 95% CI · Gold line = Live What-If Scenario.</div>
-          <div id="p7Chart" class="chart-box tall"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">2025–2030 Forecast &amp; Simulated Scenario Table</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Year</th><th>OLS Baseline Forecast</th><th>Lower 95% CI</th><th>Upper 95% CI</th><th>Simulated What-If Value</th><th>Delta vs. Baseline</th></tr>
-              </thead>
-              <tbody id="p7TableBody"></tbody>
-            </table>
+          <div class="card">
+            <div class="card-title" id="p5EgTitle">Egypt Historical Trajectory</div>
+            <div class="card-sub" data-i18n="p5EgLineS">Audited 64-year Egyptian agricultural trajectory.</div>
+            <div id="p5EgLine" class="chart-box"></div>
           </div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <!-- PAGE 6 -->
+        <section class="page-section" id="p6">
+          <div class="kpi-grid" id="p6Kpis"></div>
+          <div class="callout blue" data-i18n="p6Callout">
+            <strong>Analytical Honesty &amp; Explicit Data Boundaries:</strong> All <strong>94,355 null values (2.24%)</strong> reconcile 1:1 against <code>Flag = 'M'</code> (Missing: data cannot exist). This dataset measures physical production, area, yield &amp; livestock — it excludes prices, imports/exports, consumption, and weather.
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p6DonutT">Global Record Reliability (4,209,110 Rows)</div>
+              <div class="card-sub" data-i18n="p6DonutS">Official (A) vs. Estimated (E) vs. Imputed (I) vs. External (X) vs. Missing (M).</div>
+              <div id="p6Donut" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p6DecT">Quality Improvement by Decade (1960s–2020s)</div>
+              <div class="card-sub" data-i18n="p6DecS">Official reporting climbed from 41.1% (1960s) to 48.3% (2010s).</div>
+              <div id="p6Decade" class="chart-box"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" data-i18n="p6TblT">Country Data Reliability Audit Explorer</div>
+            <div class="card-sub" data-i18n="p6TblS">Search any nation (&ge; 5,000 records) to inspect Official vs. Estimated shares.</div>
+            <div style="margin-bottom:12px;">
+              <input type="text" id="p6Search" placeholder="Search country (e.g., Egypt, Germany, Morocco, India)..." style="max-width:420px;" />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thCountry">Country / Area</th>
+                    <th data-i18n="thRows">Total Records</th>
+                    <th data-i18n="thOff">Official (A %)</th>
+                    <th data-i18n="thEst">Estimated/Imputed (E+I %)</th>
+                    <th data-i18n="thMiss">Missing (M %)</th>
+                  </tr>
+                </thead>
+                <tbody id="p6TableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 7 -->
+        <section class="page-section" id="p7">
+          <div class="controls">
+            <div class="ctrl-group">
+              <label for="p7Series" data-i18n="lblSeries">Strategic Forecast Series (NumPy OLS + 95% CI)</label>
+              <select id="p7Series"></select>
+            </div>
+            <button class="btn btn-gold" id="p7DownloadBtn" data-i18n="btnDlFore">Download Forecast CSV</button>
+          </div>
+
+          <div class="slider-panel">
+            <div class="slider-head">
+              <div>
+                <strong data-i18n="simTitle">Interactive 2025–2030 Agritech / Policy What-If Simulator</strong>
+                <div style="font-size:12px;color:var(--muted);" data-i18n="simSub">Move the slider or tap a quick scenario preset (-15% shock to +25% boost by 2030).</div>
+              </div>
+              <span class="slider-val" id="p7SliderLabel">Baseline (0%)</span>
+            </div>
+            <div class="preset-row" id="p7Presets" style="margin-bottom:10px;">
+              <button class="preset-btn" data-boost="-10" data-i18n="simShock">⚠️ Climate Shock (-10%)</button>
+              <button class="preset-btn active" data-boost="0" data-i18n="simBase">📊 OLS Baseline (0%)</button>
+              <button class="preset-btn" data-boost="10" data-i18n="simMod">🌱 Smart Irrigation (+10%)</button>
+              <button class="preset-btn" data-boost="20" data-i18n="simHigh">🚀 Full Agritech (+20%)</button>
+            </div>
+            <input type="range" id="p7Slider" min="-15" max="25" step="1" value="0" aria-label="2030 Scenario Adjustment Percentage" />
+          </div>
+
+          <div class="kpi-grid" id="p7Kpis"></div>
+          <div class="callout gold" id="p7Note"></div>
+
+          <div class="card">
+            <div class="card-title" id="p7ChartTitle">1961–2024 Actuals &amp; 2025–2030 Forecast (95% CI)</div>
+            <div class="card-sub" data-i18n="p7ChartS">Green = Actuals · Blue dashed = OLS Baseline · Shaded = 95% CI · Gold = Live What-If Scenario.</div>
+            <div id="p7Chart" class="chart-box tall"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="p7TblT">2025–2030 Forecast &amp; Simulated Scenario Table</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thYear">Year</th>
+                    <th data-i18n="thBase">OLS Baseline</th>
+                    <th data-i18n="thLow">Lower 95% CI</th>
+                    <th data-i18n="thHigh">Upper 95% CI</th>
+                    <th data-i18n="thSim">What-If Simulated</th>
+                    <th data-i18n="thDelta">Delta vs. Baseline</th>
+                  </tr>
+                </thead>
+                <tbody id="p7TableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
   <script>
-    const PAGE_META = {
-      p1: ["1. Global Production Overview & Market Concentration (CR5)", "Explore global choropleth maps, Pareto Top-5 concentration risk, and Egypt's global ranking across flagship commodities."],
-      p2: ["2. Historical Dynamics (1961–2024) & Climate Shock Detector", "Track 64-year trajectories and detect sudden year-over-year drought and supply collapses."],
-      p3: ["3. Land Utilization vs. Yield & Global Opportunity Quadrant", "Separate vertical yield gains from horizontal land expansion and pinpoint untapped global wheat regions."],
-      p4: ["4. Livestock Bio-Productivity & Egypt's Strategic Dairy Paradox", "Compare single-animal efficiency worldwide (Milk/Cow, Eggs/Hen, Carcass Weight) to identify high-ROI gaps."],
-      p5: ["5. Regional Power Shifts & Complete Egypt Spotlight", "Inspect 64-year continental share shifts and download full 1961–2024 Egyptian agricultural series."],
-      p6: ["6. Data Governance & Quality Reliability Audit (4,209,110 Rows)", "Audit Official (A) vs. Estimated (E) vs. Imputed (I) vs. Missing (M) flags by decade and nation."],
-      p7: ["7. 2025–2030 OLS Predictive Analytics & Live What-If Simulator", "Model 2030 trajectories with 95% confidence bands and test live agritech/policy uplift scenarios."]
+    const I18N = {
+      en: {
+        brandTitle: "Global Agricultural<br/>Production Analysis",
+        brandSub: "DEPI Graduation · Team 139",
+        navHeading: "7 Interactive Pillars",
+        nav1: "Global Overview & CR5", nav2: "Historical & Shocks", nav3: "Land vs. Yield",
+        nav4: "Livestock Paradox", nav5: "Regions & Egypt", nav6: "Data Governance", nav7: "2025–2030 Simulator",
+        pillRows: "4,209,110 Governed Rows",
+        sqlNote: "SQL Server Star Schema · 23 Queries (FAO_Insights_Queries.sql)",
+        githubLink: "View Source on GitHub →",
+        menuBtn: "Menu", langToggle: "العربية",
+        tag1: "Zero Double-Counting", tag2: "64 Years (1961–2024)", tag3: "2030 OLS Forecast",
+        loading: "Loading governed UN FAO agricultural dataset (4.21M audited rows)...",
+        lblCrop: "Commodity", lblYear: "Benchmark Year", lblArea: "Country / World", lblCrop24: "Commodity (2024)",
+        lblBio: "Bio-Productivity Indicator (2024)", lblEgExp: "Egypt Complete Commodity Explorer (1961–2024)",
+        lblMetric: "Metric", lblSeries: "Strategic Forecast Series (NumPy OLS + 95% CI)",
+        btnDlEg: "Download Egypt CSV", btnDlFore: "Download Forecast CSV",
+        p1MapT: "Global Production Choropleth Map", p1MapS: "Hover any country for exact production volume (metric tons) & yield.",
+        p1BarT: "Top 10 Producing Nations & Egypt Benchmark", p1BarS: "Pareto concentration — Egypt highlighted in Gold.",
+        preWorldWheat: "🌍 World Wheat (3.59x)", preEgyptWheat: "🇪🇬 Egypt Wheat Trajectory",
+        preMorocco: "⚡ Morocco Drought Shock (-80.3%)", preAlgeria: "⚡ Algeria 1997 Shock (-77.8%)", preEgyptRice: "🌾 Egypt Rice (Water Caps)",
+        p2LineT: "64-Year Historical Production Trajectory (1961–2024)", p2LineS: "Continuous annual series from governed FAO Star Schema.",
+        p2ShockT: "Year-over-Year Shock & Volatility Detector (%)", p2ShockS: "Red bars highlight severe annual collapses (≤ -20% YoY).",
+        p3Callout: "<strong>Vertical vs. Horizontal Growth:</strong> World Wheat multiplied <strong>3.59x (+259.1%)</strong> driven by <strong>+234% vertical yield efficiency</strong> vs. only <strong>+7.5% land expansion</strong>. Bottom-right red dots are the <strong>Opportunity Quadrant</strong> (huge land, low yield).",
+        p3ScatT: "Global Opportunity Quadrant (Harvested Area vs. Yield)", p3ScatS: "Dashed lines = global averages · Red = Opportunity Quadrant · Gold Star = Egypt.",
+        p3BarT: "Top 12 Global Yield Leaders (kg/ha) + Egypt", p3BarS: "Filtered to countries with ≥ 50,000 ha harvested to avoid micro-plot noise.",
+        p4Callout: "<strong>Egypt Strategic Productivity Paradox:</strong> Egypt ranks <strong>#6 globally</strong> in Egg Laying Rate (<strong>356 eggs/hen</strong>) and <strong>#37</strong> in Cattle Carcass Weight (<strong>277 kg</strong>), yet drops to <strong>#66 globally</strong> in Cow Milk Yield (<strong>2,982 kg/cow</strong> vs. 12,934 kg in Saudi Arabia & 13,725 kg in Israel). Dairy genetics & feed modernization is Egypt's #1 ROI opportunity.",
+        p4BarT: "Global Leaders & MENA Peers vs. Egypt (2024)", p4BarS: "Top 10 global leaders + MENA benchmarks — Egypt highlighted in Gold.",
+        p5ContT: "Continental Power Shift (1961 vs. 2024)", p5ContS: "SQL Query 5.1: Asia surged 29.5% → 50.1% while Europe fell 35.7% → 12.0%.",
+        p5BlocT: "Productivity Gap: EU-27 vs. LDCs (2024)", p5BlocS: "SQL Query 5.2: European Union achieves up to 4.55x higher yield than Least Developed Countries.",
+        p5EgTopT: "Egypt Top 12 Primary Commodities (2024)", p5EgTopS: "Egypt total output grew 6.32x since 1961 to 240.5M tons (Rank #21 globally, #1 in MENA volume).",
+        p5EgLineS: "Audited 64-year Egyptian agricultural trajectory.",
+        p6Callout: "<strong>Analytical Honesty & Explicit Data Boundaries:</strong> All <strong>94,355 null values (2.24%)</strong> reconcile 1:1 against <code>Flag = 'M'</code> (Missing: data cannot exist). This dataset measures physical production, area, yield & livestock — it excludes prices, imports/exports, consumption, and weather.",
+        p6DonutT: "Global Record Reliability (4,209,110 Rows)", p6DonutS: "Official (A) vs. Estimated (E) vs. Imputed (I) vs. External (X) vs. Missing (M).",
+        p6DecT: "Quality Improvement by Decade (1960s–2020s)", p6DecS: "Official reporting climbed from 41.1% (1960s) to 48.3% (2010s).",
+        p6TblT: "Country Data Reliability Audit Explorer", p6TblS: "Search any nation (≥ 5,000 records) to inspect Official vs. Estimated shares.",
+        thCountry: "Country / Area", thRows: "Total Records", thOff: "Official (A %)", thEst: "Estimated/Imputed (E+I %)", thMiss: "Missing (M %)",
+        simTitle: "Interactive 2025–2030 Agritech / Policy What-If Simulator",
+        simSub: "Move the slider or tap a quick scenario preset (-15% shock to +25% boost by 2030).",
+        simShock: "⚠️ Climate Shock (-10%)", simBase: "📊 OLS Baseline (0%)", simMod: "🌱 Smart Irrigation (+10%)", simHigh: "🚀 Full Agritech (+20%)",
+        p7ChartS: "Green = Actuals · Blue dashed = OLS Baseline · Shaded = 95% CI · Gold = Live What-If Scenario.",
+        p7TblT: "2025–2030 Forecast & Simulated Scenario Table",
+        thYear: "Year", thBase: "OLS Baseline", thLow: "Lower 95% CI", thHigh: "Upper 95% CI", thSim: "What-If Simulated", thDelta: "Delta vs. Baseline",
+        pages: {
+          p1: ["1. Global Production Overview & Market Concentration (CR5)", "Explore global choropleth maps, Pareto Top-5 concentration risk, and Egypt's global ranking across flagship commodities."],
+          p2: ["2. Historical Dynamics (1961–2024) & Climate Shock Detector", "Track 64-year trajectories and detect sudden year-over-year drought and supply collapses."],
+          p3: ["3. Land Utilization vs. Yield & Global Opportunity Quadrant", "Separate vertical yield gains from horizontal land expansion and pinpoint untapped global wheat regions."],
+          p4: ["4. Livestock Bio-Productivity & Egypt's Strategic Dairy Paradox", "Compare single-animal efficiency worldwide (Milk/Cow, Eggs/Hen, Carcass Weight) to identify high-ROI gaps."],
+          p5: ["5. Regional Power Shifts & Complete Egypt Spotlight", "Inspect 64-year continental share shifts, EU-27 vs. LDCs gaps, and download full 1961–2024 Egyptian series."],
+          p6: ["6. Data Governance & Quality Reliability Audit (4,209,110 Rows)", "Audit Official (A) vs. Estimated (E) vs. Imputed (I) vs. Missing (M) flags by decade and nation."],
+          p7: ["7. 2025–2030 OLS Predictive Analytics & Live What-If Simulator", "Model 2030 trajectories with 95% confidence bands and test live agritech/policy uplift scenarios."]
+        }
+      },
+      ar: {
+        brandTitle: "تحليل الإنتاج الزراعي<br/>العالمي (1961–2030)",
+        brandSub: "مشروع تخرج DEPI · فريق 139",
+        navHeading: "الـ 7 صفحات التفاعلية",
+        nav1: "النظرة العالمية و CR5", nav2: "المسار التاريخي والصدمات", nav3: "المساحة مقابل الإنتاجية",
+        nav4: "مفارقة الثروة الحيوانية", nav5: "القارات وملف مصر", nav6: "حوكمة وجودة البيانات", nav7: "محاكي توقعات 2030",
+        pillRows: "4,209,110 سجل محوكم",
+        sqlNote: "استيراد SQL Server Star Schema + 23 استعلام (FAO_Insights_Queries.sql)",
+        githubLink: "عرض الكود على GitHub ←",
+        menuBtn: "القائمة", langToggle: "English",
+        tag1: "صفر ازدواج حسابي", tag2: "64 سنة (1961–2024)", tag3: "توقعات 2030 بـ OLS",
+        loading: "جاري تحميل بيانات منظمة الـ FAO المحوكمة (4.21 مليون سجل)...",
+        lblCrop: "اختار المحصول", lblYear: "سنة المقارنة", lblArea: "الدولة / العالم", lblCrop24: "اختار المحصول (2024)",
+        lblBio: "مؤشر الكفاءة الحيوانية (2024)", lblEgExp: "مستكشف محاصيل مصر الكامل (1961–2024)",
+        lblMetric: "المقياس", lblSeries: "سلسلة التنبؤ الاستراتيجية (NumPy OLS + ثقة 95%)",
+        btnDlEg: "تحميل ملف مصر CSV", btnDlFore: "تحميل توقعات 2030 CSV",
+        p1MapT: "الخريطة العالمية للإنتاج الزراعي", p1MapS: "مرّر الماوس على أي دولة لمعرفة الإنتاج بالطن وإنتاجية الفدان.",
+        p1BarT: "أكبر 10 دول منتجة وموقع مصر العالمي", p1BarS: "تركّز الإنتاج العالمي — مصر مميزة باللون الذهبي.",
+        preWorldWheat: "🌍 القمح العالمي (3.59 ضعف)", preEgyptWheat: "🇪🇬 مسار القمح في مصر",
+        preMorocco: "⚡ صدمة جفاف المغرب (-80.3%)", preAlgeria: "⚡ صدمة الجزائر 1997 (-77.8%)", preEgyptRice: "🌾 أرز مصر (قيود المياه)",
+        p2LineT: "المسار التاريخي للإنتاج على مدار 64 سنة (1961–2024)", p2LineS: "سلسلة سنوية متصلة من بيانات الـ FAO المحوكمة.",
+        p2ShockT: "كاشف الصدمات والتقلبات السنوية (YoY %)", p2ShockS: "الأعمدة الحمراء تكشف الانهيارات السنوية العنيفة (أقل من -20%).",
+        p3Callout: "<strong>النمو الرأسي مقابل الأفقي:</strong> القمح العالمي زاد <strong>3.59 ضعف (+259.1%)</strong> بفضل <strong>+234% تحسين إنتاجية الفدان</strong> مقابل <strong>+7.5% فقط</strong> توسع في المساحة! النقط الحمراء أسفل اليمين هي <strong>مربع الفرص</strong> (أراضي ضخمة وإنتاجية منخفضة).",
+        p3ScatT: "مربع الفرص العالمي (المساحة المزروعة مقابل الإنتاجية)", p3ScatS: "الخطوط المتقطعة = المتوسط العالمي · الأحمر = مربع الفرص · النجمة الذهبية = مصر.",
+        p3BarT: "أعلى 12 دولة في إنتاجية الفدان (كجم/هكتار) + مصر", p3BarS: "مفلترة للدول ذات مساحة ≥ 50,000 هكتار لمنع تشويه المساحات الصغيرة.",
+        p4Callout: "<strong>مفارقة الإنتاجية المصرية:</strong> مصر تحتل <strong>المركز #6 عالمياً</strong> في إنتاجية البيض (<strong>356 بيضة/دجاجة</strong>) و<strong>#37</strong> في وزن الذبيحة (<strong>277 كجم</strong>)، لكنها تتراجع للمركز <strong>#66 عالمياً</strong> في إنتاج اللبن للبقرة (<strong>2,982 كجم/بقرة</strong> مقابل 12,934 في السعودية و13,725 في إسرائيل). تطوير سلالات وأعلاف الألبان هو أكبر فرصة استثمارية لمصر.",
+        p4BarT: "قادة العالم ودول المنطقة مقابل مصر (2024)", p4BarS: "أعلى 10 دول عالمياً مع مقارنة دول الشرق الأوسط — مصر باللون الذهبي.",
+        p5ContT: "تحوّل خريطة القارات (1961 مقابل 2024)", p5ContS: "استعلام SQL 5.1: آسيا قفزت من 29.5% ← 50.1% وأوروبا تراجعت من 35.7% ← 12.0%.",
+        p5BlocT: "فجوة التكنولوجيا: الاتحاد الأوروبي مقابل الدول الأقل نمواً", p5BlocS: "استعلام SQL 5.2: إنتاجية الاتحاد الأوروبي تصل لـ 4.55 ضعف الدول الأقل نمواً.",
+        p5EgTopT: "أكبر 12 محصولاً أساسياً في مصر (2024)", p5EgTopS: "إنتاج مصر الكلي زاد 6.32 ضعف منذ 1961 ليصل لـ 240.5 مليون طن (رقم 21 عالمياً والأول في الشرق الأوسط).",
+        p5EgLineS: "مسار تاريخي موثق للزراعة المصرية خلال 64 عاماً.",
+        p6Callout: "<strong>الأمانة العلمية وحدود البيانات:</strong> جميع القيم الفارغة (<strong>94,355 صف = 2.24%</strong>) مطابقة 100% للعلامة <code>Flag = 'M'</code> (بيان غير موجود أصلاً). البيانات تقيس الإنتاج والمساحة والإنتاجية والثروة الحيوانية فقط، ولا تشمل الأسعار أو التجارة أو الاستهلاك أو الطقس.",
+        p6DonutT: "توزيع موثوقية السجلات العالمية (4,209,110 صف)", p6DonutS: "رسمي (A) مقابل تقديري (E) ومستنتج (I) وخارجي (X) ومفقود (M).",
+        p6DecT: "تحسّن جودة البيانات عبر العقود (الستينات – العشرينات)", p6DecS: "نسبة الأرقام الرسمية ارتفعت من 41.1% في الستينات إلى 48.3% في العقد الماضي.",
+        p6TblT: "مستكشف موثوقية بيانات الدول", p6TblS: "ابحث عن أي دولة لمعرفة نسبة تقاريرها الرسمية مقابل التقديرات.",
+        thCountry: "الدولة / المنطقة", thRows: "إجمالي السجلات", thOff: "رسمي (A %)", thEst: "تقديري/مستنتج (E+I %)", thMiss: "مفقود (M %)",
+        simTitle: "محاكي السيناريوهات التفاعلي 2025–2030 (What-If Simulator)",
+        simSub: "حرّك الشريط أو اضغط على سيناريو جاهز لحساب أثر التطوير الزراعي أو الصدمات على إنتاج 2030 فوراً.",
+        simShock: "⚠️ صدمة مناخية (-10%)", simBase: "📊 المسار الطبيعي (0%)", simMod: "🌱 ري ذكي وتطوير (+10%)", simHigh: "🚀 تحديث زراعي شامل (+20%)",
+        p7ChartS: "الأخضر = الفعلي التاريخي · الأزرق المتقطع = توقع OLS · المظلل = نطاق ثقة 95% · الذهبي = السيناريو المحاكى لايف.",
+        p7TblT: "جدول التوقعات التفصيلي 2025–2030 والسيناريو المحاكى",
+        thYear: "السنة", thBase: "توقع OLS الأساسي", thLow: "الحد الأدنى (95%)", thHigh: "الحد الأقصى (95%)", thSim: "نتيجة السيناريو", thDelta: "الفرق عن الأساسي",
+        pages: {
+          p1: ["1. النظرة العالمية ومؤشر التركز الجيوسياسي (CR5)", "استكشف الخريطة العالمية وأكبر 5 دول مسيطرة على كل محصول وترتيب مصر العالمي."],
+          p2: ["2. النمو التاريخي (1961–2024) وكاشف صدمات الجفاف", "تابع المسار التاريخي لـ 64 سنة واكتشف سنوات الانهيار المفاجئ في المحاصيل."],
+          p3: ["3. المساحة مقابل الإنتاجية ومربع الفرص العالمي", "فرّق بين النمو الرأسي والأفقي واكتشف الـ 13 دولة ذات الأراضي الضخمة والإنتاجية المنخفضة."],
+          p4: ["4. كفاءة الثروة الحيوانية ومفارقة الألبان المصرية", "قارن إنتاجية الحيوان الواحد عالمياً (لبن/بقرة، بيض/دجاجة، وزن الذبيحة) لاكتشاف الفجوة الذهبية."],
+          p5: ["5. تحوّل القارات والتكتلات الاقتصادية وملف مصر الكامل", "شاهد صعود آسيا وتراجع أوروبا وفجوة الاتحاد الأوروبي، وحمّل بيانات مصر الكاملة."],
+          p6: ["6. حوكمة وموثوقية البيانات (4,209,110 سجل)", "افحص نسبة الأرقام الحكومية الرسمية (Flag A) مقابل التقديرات عبر العقود والدول."],
+          p7: ["7. التنبؤ المستقبلي 2025–2030 ومحاكي السيناريوهات الحي", "استعرض توقعات OLS بفترات ثقة 95% وجرّب أثر التطوير الزراعي على إنتاج 2030 لحظياً."]
+        }
+      }
     };
 
     let APP_DATA = null;
     let currentPage = "p1";
+    let currentLang = "en";
 
+    function isMobile() { return window.innerWidth <= 680; }
     function fmtNum(n, unit = "") {
       if (n === null || n === undefined || isNaN(n)) return "N/A";
       const abs = Math.abs(n);
@@ -710,36 +959,53 @@
       else s = Number(n).toLocaleString(undefined, { maximumFractionDigits: 1 });
       return unit ? `${s} ${unit}` : s;
     }
-
     function fmtExact(n, unit = "") {
       if (n === null || n === undefined || isNaN(n)) return "N/A";
       const s = Number(n).toLocaleString(undefined, { maximumFractionDigits: 1 });
       return unit ? `${s} ${unit}` : s;
     }
-
     function plotLayout(extra = {}) {
       return Object.assign({
-        font: { family: "Inter, Segoe UI, sans-serif", color: "#0F172A", size: 12 },
+        autosize: true,
+        font: { family: currentLang === "ar" ? "Cairo, Segoe UI, sans-serif" : "Inter, Segoe UI, sans-serif", color: "#0F172A", size: isMobile() ? 11 : 12 },
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
-        margin: { l: 58, r: 22, t: 22, b: 48 },
-        hoverlabel: { bgcolor: "#0F172A", font: { color: "#FFFFFF", size: 12 } },
+        margin: { l: isMobile() ? 46 : 56, r: 18, t: 20, b: 44 },
+        hoverlabel: { bgcolor: "#0F172A", font: { color: "#FFFFFF", size: 12 } }
       }, extra);
     }
-
     const PLOT_CFG = { responsive: true, displayModeBar: false };
+
+    function resizeVisiblePlots() {
+      const active = document.querySelector(".page-section.active");
+      if (!active) return;
+      active.querySelectorAll(".js-plotly-plot").forEach(el => {
+        try { Plotly.Plots.resize(el); } catch (_) {}
+      });
+    }
 
     function downloadCSV(filename, rows) {
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    function applyLanguage() {
+      const t = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      document.getElementById("langToggle").textContent = t.langToggle;
+      document.getElementById("pageTitle").textContent = t.pages[currentPage][0];
+      document.getElementById("pageDesc").textContent = t.pages[currentPage][1];
+      renderActivePage();
     }
 
     // ---- PAGE 1 ----
@@ -748,12 +1014,13 @@
       const year = document.getElementById("p1Year").value;
       const d = APP_DATA.overview[crop]?.[year];
       if (!d) return;
+      const ar = currentLang === "ar";
 
       document.getElementById("p1Kpis").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">World Production (${year})</div><div class="kpi-val">${fmtNum(d.world_total, "t")}</div><div class="kpi-sub">${fmtExact(d.world_total, "tons")}</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">Top Global Producer</div><div class="kpi-val" style="font-size:19px;">${d.top1}</div><div class="kpi-sub">${fmtNum(d.top1_val, "t")} (${((d.top1_val/d.world_total)*100).toFixed(1)}% share)</div></div>
-        <div class="kpi-card teal"><div class="kpi-label">Pareto CR5 Share</div><div class="kpi-val">${d.cr5.toFixed(1)}%</div><div class="kpi-sub">Controlled by Top-5 nations</div></div>
-        <div class="kpi-card gold"><div class="kpi-label">Egypt Global Rank</div><div class="kpi-val">${d.egypt_rank ? "#" + d.egypt_rank : "N/A"}</div><div class="kpi-sub">${d.egypt_val ? fmtNum(d.egypt_val, "t") : "No record in " + year}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${ar ? `إنتاج العالم (${year})` : `World Production (${year})`}</div><div class="kpi-val">${fmtNum(d.world_total, "t")}</div><div class="kpi-sub">${fmtExact(d.world_total, ar ? "طن" : "tons")}</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">${ar ? "أكبر دولة منتجة" : "Top Global Producer"}</div><div class="kpi-val" style="font-size:clamp(16px,1.8vw,20px);">${d.top1}</div><div class="kpi-sub">${fmtNum(d.top1_val, "t")} (${((d.top1_val/d.world_total)*100).toFixed(1)}%)</div></div>
+        <div class="kpi-card teal"><div class="kpi-label">${ar ? "مؤشر التركز CR5" : "Pareto CR5 Share"}</div><div class="kpi-val">${d.cr5.toFixed(1)}%</div><div class="kpi-sub">${ar ? "حصة أكبر 5 دول عالمياً" : "Controlled by Top-5 nations"}</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">${ar ? "ترتيب مصر العالمي" : "Egypt Global Rank"}</div><div class="kpi-val">${d.egypt_rank ? "#" + d.egypt_rank : "N/A"}</div><div class="kpi-sub">${d.egypt_val ? fmtNum(d.egypt_val, "t") : "—"}</div></div>
       `;
 
       const locs = d.countries.map(c => c[0] === "China, mainland" ? "China" : c[0]);
@@ -761,16 +1028,12 @@
       const texts = d.countries.map(c => `${c[0]}<br>Production: ${fmtNum(c[1], "t")}<br>Yield: ${c[3] ? fmtExact(c[3], "kg/ha") : "N/A"}`);
 
       Plotly.newPlot("p1Map", [{
-        type: "choropleth",
-        locationmode: "country names",
-        locations: locs,
-        z: vals,
-        text: texts,
-        hovertemplate: "%{text}<extra></extra>",
+        type: "choropleth", locationmode: "country names",
+        locations: locs, z: vals, text: texts, hovertemplate: "%{text}<extra></extra>",
         colorscale: [[0, "#ECFDF5"], [0.25, "#6EE7B7"], [0.6, "#0FAB7D"], [1, "#047954"]],
-        colorbar: { title: "Tons", thickness: 12, len: 0.78 }
+        colorbar: { title: "t", thickness: 10, len: 0.72 }
       }], plotLayout({
-        margin: { l: 0, r: 0, t: 8, b: 0 },
+        margin: { l: 0, r: 0, t: 6, b: 0 },
         geo: { showframe: false, showcoastlines: true, coastlinecolor: "#CBD5E1", projection: { type: "natural earth" }, bgcolor: "rgba(0,0,0,0)" }
       }), PLOT_CFG);
 
@@ -778,21 +1041,19 @@
       const egRow = d.countries.find(c => c[0] === "Egypt");
       if (egRow && !top10.some(c => c[0] === "Egypt")) top10 = [...top10, egRow];
       top10 = top10.slice().reverse();
-
       const maxX1 = Math.max(...top10.map(c => c[1])) || 1;
+
       Plotly.newPlot("p1Bar", [{
-        type: "bar",
-        orientation: "h",
-        y: top10.map(c => c[0] === "United States of America" ? "USA" : c[0]),
+        type: "bar", orientation: "h",
+        y: top10.map(c => c[0] === "United States of America" ? "USA" : (c[0] === "Russian Federation" ? "Russia" : c[0])),
         x: top10.map(c => c[1]),
-        marker: { color: top10.map(c => c[0] === "Egypt" ? "#D7B119" : "#047954"), line: { width: 0 } },
+        marker: { color: top10.map(c => c[0] === "Egypt" ? "#D7B119" : "#047954") },
         text: top10.map(c => fmtNum(c[1], "t")),
-        textposition: "outside",
-        cliponaxis: false,
-        hovertemplate: "<b>%{y}</b><br>Production: %{x:,.0f} t<extra></extra>"
+        textposition: "outside", cliponaxis: false,
+        hovertemplate: "<b>%{y}</b><br>%{x:,.0f} t<extra></extra>"
       }], plotLayout({
-        margin: { l: 135, r: 78, t: 14, b: 44 },
-        xaxis: { title: "Production (metric tons)", gridcolor: "#E2E8F0", range: [0, maxX1 * 1.24] },
+        margin: { l: isMobile() ? 95 : 122, r: 68, t: 12, b: 40 },
+        xaxis: { title: ar ? "الإنتاج (طن)" : "Production (tons)", gridcolor: "#E2E8F0", range: [0, maxX1 * 1.28] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
@@ -802,10 +1063,10 @@
       const crop = document.getElementById("p2Crop").value;
       const area = document.getElementById("p2Area").value;
       const pts = APP_DATA.hist_series[crop]?.[area] || [];
+      const ar = currentLang === "ar";
       if (!pts.length) {
-        document.getElementById("p2Kpis").innerHTML = `<div class="kpi-card"><div class="kpi-label">No Series Data</div><div class="kpi-val">—</div><div class="kpi-sub">Select another commodity/country combination.</div></div>`;
-        Plotly.purge("p2Line"); Plotly.purge("p2Shock");
-        return;
+        document.getElementById("p2Kpis").innerHTML = `<div class="kpi-card"><div class="kpi-label">${ar ? "لا توجد بيانات" : "No Series Data"}</div><div class="kpi-val">—</div></div>`;
+        Plotly.purge("p2Line"); Plotly.purge("p2Shock"); return;
       }
 
       const years = pts.map(p => p[0]);
@@ -813,49 +1074,35 @@
       const first = vals[0], last = vals[vals.length - 1];
       const mult = first > 0 ? (last / first) : null;
       const yoyYears = [], yoyPct = [];
-      let worstYr = null, worstPct = 0, bestYr = null, bestPct = 0;
+      let worstYr = null, worstPct = 0;
       for (let i = 1; i < pts.length; i++) {
         if (vals[i - 1] > 0) {
           const pct = ((vals[i] - vals[i - 1]) / vals[i - 1]) * 100;
-          yoyYears.push(years[i]);
-          yoyPct.push(Number(pct.toFixed(2)));
+          yoyYears.push(years[i]); yoyPct.push(Number(pct.toFixed(2)));
           if (pct < worstPct) { worstPct = pct; worstYr = years[i]; }
-          if (pct > bestPct) { bestPct = pct; bestYr = years[i]; }
         }
       }
 
       document.getElementById("p2Kpis").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">${years[0]} Baseline</div><div class="kpi-val">${fmtNum(first, "t")}</div><div class="kpi-sub">${area} · ${crop}</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">${years[years.length-1]} Output</div><div class="kpi-val">${fmtNum(last, "t")}</div><div class="kpi-sub">Latest governed FAO figure</div></div>
-        <div class="kpi-card teal"><div class="kpi-label">64-Year Multiplier</div><div class="kpi-val">${mult ? mult.toFixed(2) + "x" : "N/A"}</div><div class="kpi-sub">${mult ? ((mult - 1) * 100).toFixed(0) + "% total change" : ""}</div></div>
-        <div class="kpi-card danger"><div class="kpi-label">Worst YoY Shock</div><div class="kpi-val">${worstYr ? worstPct.toFixed(1) + "%" : "None"}</div><div class="kpi-sub">${worstYr ? "Occurred in " + worstYr : "No negative year"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${ar ? `إنتاج ${years[0]}` : `${years[0]} Baseline`}</div><div class="kpi-val">${fmtNum(first, "t")}</div><div class="kpi-sub">${area} · ${crop}</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">${ar ? `إنتاج ${years[years.length-1]}` : `${years[years.length-1]} Output`}</div><div class="kpi-val">${fmtNum(last, "t")}</div><div class="kpi-sub">${ar ? "أحدث رقم موثق" : "Latest audited record"}</div></div>
+        <div class="kpi-card teal"><div class="kpi-label">${ar ? "مضاعف النمو" : "64-Year Multiplier"}</div><div class="kpi-val">${mult ? mult.toFixed(2) + "x" : "N/A"}</div><div class="kpi-sub">${mult ? ((mult - 1) * 100).toFixed(0) + "%" : ""}</div></div>
+        <div class="kpi-card danger"><div class="kpi-label">${ar ? "أعنف صدمة سنوية" : "Worst YoY Shock"}</div><div class="kpi-val">${worstYr ? worstPct.toFixed(1) + "%" : "None"}</div><div class="kpi-sub">${worstYr ? (ar ? "حدثت في " + worstYr : "Occurred in " + worstYr) : "—"}</div></div>
       `;
 
       Plotly.newPlot("p2Line", [{
-        type: "scatter",
-        mode: "lines+markers",
-        x: years,
-        y: vals,
-        line: { color: "#047954", width: 2.8 },
-        marker: { size: 4, color: "#0FAB7D" },
-        fill: "tozeroy",
-        fillcolor: "rgba(15,171,125,0.12)",
-        hovertemplate: "Year %{x}<br>Output: %{y:,.0f} t<extra></extra>"
-      }], plotLayout({
-        xaxis: { title: "Year", gridcolor: "#E2E8F0" },
-        yaxis: { title: "Production (tons)", gridcolor: "#E2E8F0" }
-      }), PLOT_CFG);
+        type: "scatter", mode: "lines+markers",
+        x: years, y: vals,
+        line: { color: "#047954", width: 2.8 }, marker: { size: 4, color: "#0FAB7D" },
+        fill: "tozeroy", fillcolor: "rgba(15,171,125,0.12)",
+        hovertemplate: "%{x}: %{y:,.0f} t<extra></extra>"
+      }], plotLayout({ xaxis: { title: ar ? "السنة" : "Year", gridcolor: "#E2E8F0" }, yaxis: { title: ar ? "الإنتاج (طن)" : "Production (tons)", gridcolor: "#E2E8F0" } }), PLOT_CFG);
 
       Plotly.newPlot("p2Shock", [{
-        type: "bar",
-        x: yoyYears,
-        y: yoyPct,
+        type: "bar", x: yoyYears, y: yoyPct,
         marker: { color: yoyPct.map(v => v <= -20 ? "#DC2626" : v < 0 ? "#F59E0B" : "#336EA8") },
-        hovertemplate: "Year %{x}<br>YoY Change: %{y:+.2f}%<extra></extra>"
-      }], plotLayout({
-        xaxis: { title: "Year", gridcolor: "#E2E8F0" },
-        yaxis: { title: "YoY Change (%)", gridcolor: "#E2E8F0", zeroline: true, zerolinecolor: "#94A3B8" }
-      }), PLOT_CFG);
+        hovertemplate: "%{x}: %{y:+.2f}%<extra></extra>"
+      }], plotLayout({ xaxis: { title: ar ? "السنة" : "Year", gridcolor: "#E2E8F0" }, yaxis: { title: "YoY (%)", gridcolor: "#E2E8F0", zeroline: true, zerolinecolor: "#94A3B8" } }), PLOT_CFG);
     }
 
     // ---- PAGE 3 ----
@@ -865,48 +1112,23 @@
       if (!d) return;
       const valid = d.countries.filter(c => c[2] >= 50000 && c[3] > 0);
       if (!valid.length) return;
-
       const avgArea = valid.reduce((s, c) => s + c[2], 0) / valid.length;
       const avgYield = valid.reduce((s, c) => s + c[3], 0) / valid.length;
-
       const opp = valid.filter(c => c[2] >= avgArea && c[3] < avgYield && c[0] !== "Egypt");
       const others = valid.filter(c => !(c[2] >= avgArea && c[3] < avgYield) && c[0] !== "Egypt");
       const egypt = valid.filter(c => c[0] === "Egypt");
 
       const traces = [
-        {
-          name: "Other Producers",
-          type: "scatter", mode: "markers",
-          x: others.map(c => c[2]), y: others.map(c => c[3]),
-          text: others.map(c => c[0]),
-          marker: { size: 10, color: "#336EA8", opacity: 0.72 },
-          hovertemplate: "<b>%{text}</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>"
-        },
-        {
-          name: `Opportunity Quadrant (${opp.length} nations)`,
-          type: "scatter", mode: "markers+text",
-          x: opp.map(c => c[2]), y: opp.map(c => c[3]),
-          text: opp.map(c => c[0] === "Russian Federation" ? "Russia" : c[0]),
-          textposition: "top center", textfont: { size: 10, color: "#991B1B" },
-          marker: { size: 13, color: "#DC2626", line: { color: "#FFFFFF", width: 1.5 } },
-          hovertemplate: "<b>%{text} (Opportunity)</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>"
-        }
+        { name: "Producers", type: "scatter", mode: "markers", x: others.map(c => c[2]), y: others.map(c => c[3]), text: others.map(c => c[0]), marker: { size: 9, color: "#336EA8", opacity: 0.72 }, hovertemplate: "<b>%{text}</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>" },
+        { name: `Opportunity (${opp.length})`, type: "scatter", mode: "markers+text", x: opp.map(c => c[2]), y: opp.map(c => c[3]), text: opp.map(c => c[0] === "Russian Federation" ? "Russia" : c[0]), textposition: "top center", textfont: { size: 10, color: "#991B1B" }, marker: { size: 12, color: "#DC2626", line: { color: "#FFFFFF", width: 1.5 } }, hovertemplate: "<b>%{text}</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>" }
       ];
       if (egypt.length) {
-        traces.push({
-          name: "Egypt",
-          type: "scatter", mode: "markers+text",
-          x: egypt.map(c => c[2]), y: egypt.map(c => c[3]),
-          text: ["Egypt"], textposition: "top center", textfont: { size: 11, color: "#9A7B0A", weight: "bold" },
-          marker: { size: 16, symbol: "star", color: "#D7B119", line: { color: "#0F172A", width: 1.2 } },
-          hovertemplate: "<b>Egypt</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>"
-        });
+        traces.push({ name: "Egypt", type: "scatter", mode: "markers+text", x: egypt.map(c => c[2]), y: egypt.map(c => c[3]), text: ["Egypt"], textposition: "top center", textfont: { size: 11, color: "#9A7B0A" }, marker: { size: 15, symbol: "star", color: "#D7B119", line: { color: "#0F172A", width: 1.2 } }, hovertemplate: "<b>Egypt</b><br>Area: %{x:,.0f} ha<br>Yield: %{y:,.0f} kg/ha<extra></extra>" });
       }
-
       Plotly.newPlot("p3Scatter", traces, plotLayout({
-        legend: { orientation: "h", y: 1.08, x: 0 },
-        xaxis: { title: "Harvested Area (ha, log scale)", type: "log", gridcolor: "#E2E8F0" },
-        yaxis: { title: "Yield (kg / ha)", gridcolor: "#E2E8F0" },
+        legend: { orientation: "h", y: 1.1, x: 0 },
+        xaxis: { title: "Area (ha, log)", type: "log", gridcolor: "#E2E8F0" },
+        yaxis: { title: "Yield (kg/ha)", gridcolor: "#E2E8F0" },
         shapes: [
           { type: "line", x0: avgArea, x1: avgArea, y0: 0, y1: 1, yref: "paper", line: { color: "#94A3B8", dash: "dash", width: 1.4 } },
           { type: "line", y0: avgYield, y1: avgYield, x0: 0, x1: 1, xref: "paper", line: { color: "#94A3B8", dash: "dash", width: 1.4 } }
@@ -918,88 +1140,85 @@
       const egY = sortedY.find(c => c[0] === "Egypt");
       if (egY && !topY.some(c => c[0] === "Egypt")) topY = [...topY, egY];
       topY = topY.slice().reverse();
-
       const maxY3 = Math.max(...topY.map(c => c[3])) || 1;
+
       Plotly.newPlot("p3YieldBar", [{
         type: "bar", orientation: "h",
-        y: topY.map(c => c[0]),
-        x: topY.map(c => c[3]),
+        y: topY.map(c => c[0]), x: topY.map(c => c[3]),
         marker: { color: topY.map(c => c[0] === "Egypt" ? "#D7B119" : "#0FAB7D") },
-        text: topY.map(c => fmtExact(c[3])),
-        textposition: "outside",
-        cliponaxis: false,
-        hovertemplate: "<b>%{y}</b><br>Yield: %{x:,.0f} kg/ha<extra></extra>"
+        text: topY.map(c => fmtExact(c[3])), textposition: "outside", cliponaxis: false,
+        hovertemplate: "<b>%{y}</b><br>%{x:,.0f} kg/ha<extra></extra>"
       }], plotLayout({
-        margin: { l: 135, r: 72, t: 16, b: 44 },
-        xaxis: { title: "Yield (kg/ha)", gridcolor: "#E2E8F0", range: [0, maxY3 * 1.22] },
+        margin: { l: isMobile() ? 95 : 128, r: 68, t: 14, b: 42 },
+        xaxis: { title: "Yield (kg/ha)", gridcolor: "#E2E8F0", range: [0, maxY3 * 1.26] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
 
     // ---- PAGE 4 ----
     function renderP4() {
-      const milk = APP_DATA.livestock_2024.milk;
-      const eggs = APP_DATA.livestock_2024.eggs;
-      const carc = APP_DATA.livestock_2024.carcass;
-
+      const milk = APP_DATA.livestock_2024.milk, eggs = APP_DATA.livestock_2024.eggs, carc = APP_DATA.livestock_2024.carcass;
+      const ar = currentLang === "ar";
       document.getElementById("p4Kpis").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Egypt Egg Laying Rate</div><div class="kpi-val">#${eggs.egypt_rank} Globally</div><div class="kpi-sub">${fmtExact(eggs.egypt_val)} eggs / hen / yr</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">Egypt Cattle Carcass</div><div class="kpi-val">#${carc.egypt_rank} Globally</div><div class="kpi-sub">${fmtExact(carc.egypt_val)} kg / animal</div></div>
-        <div class="kpi-card danger"><div class="kpi-label">Egypt Cow Milk Yield</div><div class="kpi-val">#${milk.egypt_rank} Globally</div><div class="kpi-sub">${fmtExact(milk.egypt_val)} kg / cow (Gap!)</div></div>
-        <div class="kpi-card gold"><div class="kpi-label">Regional Benchmark</div><div class="kpi-val">12,934 kg</div><div class="kpi-sub">Saudi Arabia (4.3x Egypt yield)</div></div>
+        <div class="kpi-card"><div class="kpi-label">${ar ? "مصر في إنتاجية البيض" : "Egypt Egg Laying Rate"}</div><div class="kpi-val">#${eggs.egypt_rank}</div><div class="kpi-sub">${fmtExact(eggs.egypt_val)} ${ar ? "بيضة/دجاجة" : "eggs/hen/yr"}</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">${ar ? "مصر في وزن الذبيحة" : "Egypt Carcass Weight"}</div><div class="kpi-val">#${carc.egypt_rank}</div><div class="kpi-sub">${fmtExact(carc.egypt_val)} ${ar ? "كجم/حيوان" : "kg/animal"}</div></div>
+        <div class="kpi-card danger"><div class="kpi-label">${ar ? "مصر في لبن البقرة" : "Egypt Cow Milk Yield"}</div><div class="kpi-val">#${milk.egypt_rank}</div><div class="kpi-sub">${fmtExact(milk.egypt_val)} ${ar ? "كجم/بقرة (فجوة!)" : "kg/cow (Gap!)"}</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">${ar ? "المعيار الإقليمي (السعودية)" : "Regional Benchmark (KSA)"}</div><div class="kpi-val">12,934 kg</div><div class="kpi-sub">${ar ? "4.3 ضعف إنتاجية مصر" : "4.3x Egypt milk yield"}</div></div>
       `;
 
       const key = document.getElementById("p4Metric").value;
       const m = APP_DATA.livestock_2024[key];
       const rows = m.leaders_and_peers.slice().sort((a, b) => a.value - b.value);
-
       const maxX4 = Math.max(...rows.map(r => r.value)) || 1;
+
       Plotly.newPlot("p4Bar", [{
         type: "bar", orientation: "h",
         y: rows.map(r => `#${r.rank} ${r.area === "United States of America" ? "USA" : r.area}`),
         x: rows.map(r => r.value),
         marker: { color: rows.map(r => r.area === "Egypt" ? "#D7B119" : (r.rank <= 10 ? "#047954" : "#336EA8")) },
-        text: rows.map(r => fmtExact(r.value)),
-        textposition: "outside",
-        cliponaxis: false,
+        text: rows.map(r => fmtExact(r.value)), textposition: "outside", cliponaxis: false,
         hovertemplate: "<b>%{y}</b><br>%{x:,.1f} " + m.unit + "<extra></extra>"
       }], plotLayout({
-        margin: { l: 160, r: 75, t: 14, b: 44 },
-        xaxis: { title: m.label, gridcolor: "#E2E8F0", range: [0, maxX4 * 1.2] },
+        margin: { l: isMobile() ? 115 : 155, r: 72, t: 12, b: 42 },
+        xaxis: { title: m.label, gridcolor: "#E2E8F0", range: [0, maxX4 * 1.24] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
 
     // ---- PAGE 5 ----
     function renderP5Static() {
-      // Exact full-dataset SQL Query 5.1 continental shares
-      const conts = ["Asia", "Americas", "Europe", "Africa", "Oceania"];
+      const ar = currentLang === "ar";
+      const conts = ar ? ["آسيا", "الأمريكتين", "أوروبا", "أفريقيا", "أوقيانوسيا"] : ["Asia", "Americas", "Europe", "Africa", "Oceania"];
       const s1961 = [29.5, 26.2, 35.7, 6.7, 1.9];
       const s2024 = [50.1, 26.2, 12.0, 10.3, 1.4];
 
       Plotly.newPlot("p5Cont", [
-        { name: "1961 Share (%)", type: "bar", x: conts, y: s1961, marker: { color: "#336EA8" }, text: s1961.map(v => v + "%"), textposition: "outside" },
-        { name: "2024 Share (%)", type: "bar", x: conts, y: s2024, marker: { color: "#047954" }, text: s2024.map(v => v + "%"), textposition: "outside" }
-      ], plotLayout({
-        barmode: "group",
-        legend: { orientation: "h", y: 1.1, x: 0 },
-        yaxis: { title: "Share of Global Production (%)", range: [0, 58], gridcolor: "#E2E8F0" }
-      }), PLOT_CFG);
+        { name: "1961", type: "bar", x: conts, y: s1961, marker: { color: "#336EA8" }, text: s1961.map(v => v + "%"), textposition: "outside", cliponaxis: false },
+        { name: "2024", type: "bar", x: conts, y: s2024, marker: { color: "#047954" }, text: s2024.map(v => v + "%"), textposition: "outside", cliponaxis: false }
+      ], plotLayout({ barmode: "group", legend: { orientation: "h", y: 1.12, x: 0 }, yaxis: { title: "%", range: [0, 60], gridcolor: "#E2E8F0" } }), PLOT_CFG);
+
+      // EU-27 vs LDCs Yield Gap Multiplier (SQL Query 5.2)
+      const gapCrops = ar ? ["الطماطم", "الذرة", "القمح", "البطاطس"] : ["Tomatoes", "Maize", "Wheat", "Potatoes"];
+      const gapRatio = [4.55, 3.50, 2.02, 2.35];
+      Plotly.newPlot("p5Bloc", [{
+        type: "bar", x: gapCrops, y: gapRatio,
+        marker: { color: ["#047954", "#336EA8", "#0FAB7D", "#D7B119"] },
+        text: gapRatio.map(v => v.toFixed(2) + "x"), textposition: "outside", cliponaxis: false,
+        hovertemplate: "<b>%{x}</b><br>EU-27 / LDCs Ratio: %{y:.2f}x<extra></extra>"
+      }], plotLayout({ yaxis: { title: ar ? "أضعاف إنتاجية الاتحاد الأوروبي" : "EU-27 vs LDCs Yield Multiplier (x)", range: [0, 5.4], gridcolor: "#E2E8F0" } }), PLOT_CFG);
 
       const topEg = APP_DATA.egypt_top_crops_2024.slice(0, 12).reverse();
       const maxX5 = Math.max(...topEg.map(r => r[1])) || 1;
       Plotly.newPlot("p5EgTop", [{
         type: "bar", orientation: "h",
-        y: topEg.map(r => r[0].length > 26 ? r[0].slice(0, 24) + "…" : r[0]),
+        y: topEg.map(r => r[0].length > 24 ? r[0].slice(0, 22) + "…" : r[0]),
         x: topEg.map(r => r[1]),
         marker: { color: "#0FAB7D" },
-        text: topEg.map(r => fmtNum(r[1], "t")),
-        textposition: "outside",
-        cliponaxis: false,
-        hovertemplate: "<b>%{y}</b><br>2024 Output: %{x:,.0f} t<extra></extra>"
+        text: topEg.map(r => fmtNum(r[1], "t")), textposition: "outside", cliponaxis: false,
+        hovertemplate: "<b>%{y}</b><br>%{x:,.0f} t<extra></extra>"
       }], plotLayout({
-        margin: { l: 155, r: 78, t: 14, b: 44 },
-        xaxis: { title: "2024 Production (tons)", gridcolor: "#E2E8F0", range: [0, maxX5 * 1.24] },
+        margin: { l: isMobile() ? 110 : 155, r: 75, t: 12, b: 42 },
+        xaxis: { title: ar ? "إنتاج 2024 (طن)" : "2024 Production (tons)", gridcolor: "#E2E8F0", range: [0, maxX5 * 1.24] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
@@ -1008,74 +1227,48 @@
       const item = document.getElementById("p5EgItem").value;
       const elem = document.getElementById("p5EgElem").value;
       const pts = APP_DATA.egypt_series[item]?.[elem] || [];
-      document.getElementById("p5EgTitle").textContent = `Egypt · ${item} — ${elem} (1961–2024)`;
+      document.getElementById("p5EgTitle").textContent = `${currentLang === "ar" ? "مصر" : "Egypt"} · ${item} — ${elem} (1961–2024)`;
       if (!pts.length) {
-        Plotly.newPlot("p5EgLine", [], plotLayout({ annotations: [{ text: "No data for this metric/commodity", showarrow: false }] }), PLOT_CFG);
-        return;
+        Plotly.newPlot("p5EgLine", [], plotLayout({ annotations: [{ text: "No data", showarrow: false }] }), PLOT_CFG); return;
       }
       Plotly.newPlot("p5EgLine", [{
         type: "scatter", mode: "lines+markers",
         x: pts.map(p => p[0]), y: pts.map(p => p[1]),
-        line: { color: "#D7B119", width: 2.8 },
-        marker: { size: 4, color: "#047954" },
+        line: { color: "#D7B119", width: 2.8 }, marker: { size: 4, color: "#047954" },
         fill: "tozeroy", fillcolor: "rgba(215,177,25,0.14)",
-        hovertemplate: "Year %{x}<br>%{y:,.1f}<extra></extra>"
-      }], plotLayout({
-        xaxis: { title: "Year", gridcolor: "#E2E8F0" },
-        yaxis: { title: elem, gridcolor: "#E2E8F0" }
-      }), PLOT_CFG);
+        hovertemplate: "%{x}: %{y:,.1f}<extra></extra>"
+      }], plotLayout({ xaxis: { title: currentLang === "ar" ? "السنة" : "Year", gridcolor: "#E2E8F0" }, yaxis: { title: elem, gridcolor: "#E2E8F0" } }), PLOT_CFG);
     }
 
     // ---- PAGE 6 ----
     function renderP6() {
-      const q = APP_DATA.quality;
-      const tot = q.total_records;
-      const ft = q.flag_totals;
+      const q = APP_DATA.quality, tot = q.total_records, ft = q.flag_totals, ar = currentLang === "ar";
       const pct = k => ((ft[k] || 0) * 100 / tot).toFixed(2) + "%";
-
       document.getElementById("p6Kpis").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Official Figure (Flag A)</div><div class="kpi-val">${pct("A")}</div><div class="kpi-sub">${fmtExact(ft.A)} rows</div></div>
-        <div class="kpi-card gold"><div class="kpi-label">Estimated (Flag E)</div><div class="kpi-val">${pct("E")}</div><div class="kpi-sub">${fmtExact(ft.E)} rows</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">Imputed + External (I+X)</div><div class="kpi-val">${(((ft.I + ft.X) * 100) / tot).toFixed(2)}%</div><div class="kpi-sub">${fmtExact(ft.I + ft.X)} rows</div></div>
-        <div class="kpi-card danger"><div class="kpi-label">Missing / Null (Flag M)</div><div class="kpi-val">${pct("M")}</div><div class="kpi-sub">${fmtExact(ft.M)} rows (100% matched)</div></div>
+        <div class="kpi-card"><div class="kpi-label">${ar ? "رسمي حكومي (Flag A)" : "Official (Flag A)"}</div><div class="kpi-val">${pct("A")}</div><div class="kpi-sub">${fmtExact(ft.A)}</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">${ar ? "تقديري (Flag E)" : "Estimated (Flag E)"}</div><div class="kpi-val">${pct("E")}</div><div class="kpi-sub">${fmtExact(ft.E)}</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">${ar ? "مستنتج + خارجي (I+X)" : "Imputed + External"}</div><div class="kpi-val">${(((ft.I + ft.X) * 100) / tot).toFixed(2)}%</div><div class="kpi-sub">${fmtExact(ft.I + ft.X)}</div></div>
+        <div class="kpi-card danger"><div class="kpi-label">${ar ? "مفقود / Null (Flag M)" : "Missing / Null (M)"}</div><div class="kpi-val">${pct("M")}</div><div class="kpi-sub">${fmtExact(ft.M)} (100% matched)</div></div>
       `;
-
-      const labels = ["A · Official", "E · Estimated", "I · Imputed", "X · External", "M · Missing"];
-      const values = [ft.A, ft.E, ft.I, ft.X, ft.M];
-      const colors = ["#047954", "#D7B119", "#336EA8", "#0FAB7D", "#DC2626"];
 
       Plotly.newPlot("p6Donut", [{
         type: "pie", hole: 0.52,
-        labels, values,
-        marker: { colors },
-        textinfo: "percent",
-        hovertemplate: "<b>%{label}</b><br>%{value:,.0f} rows (%{percent})<extra></extra>"
-      }], plotLayout({ margin: { l: 10, r: 10, t: 10, b: 10 }, legend: { orientation: "h", y: -0.06 } }), PLOT_CFG);
+        labels: ["A · Official", "E · Estimated", "I · Imputed", "X · External", "M · Missing"],
+        values: [ft.A, ft.E, ft.I, ft.X, ft.M],
+        marker: { colors: ["#047954", "#D7B119", "#336EA8", "#0FAB7D", "#DC2626"] },
+        textinfo: "percent", hovertemplate: "<b>%{label}</b><br>%{value:,.0f} (%{percent})<extra></extra>"
+      }], plotLayout({ margin: { l: 8, r: 8, t: 8, b: 8 }, legend: { orientation: "h", y: -0.06 } }), PLOT_CFG);
 
       const decKeys = Object.keys(q.decades).sort();
-      const decTraces = [
-        ["A", "Official (A)", "#047954"],
-        ["E", "Estimated (E)", "#D7B119"],
-        ["I", "Imputed (I)", "#336EA8"],
-        ["X", "External (X)", "#0FAB7D"],
-        ["M", "Missing (M)", "#DC2626"]
-      ].map(([code, name, color]) => ({
-        name, type: "bar",
-        x: decKeys.map(d => d + "s"),
+      const decTraces = [["A", "Official (A)", "#047954"], ["E", "Estimated (E)", "#D7B119"], ["I", "Imputed (I)", "#336EA8"], ["X", "External (X)", "#0FAB7D"], ["M", "Missing (M)", "#DC2626"]].map(([code, name, color]) => ({
+        name, type: "bar", x: decKeys.map(d => d + "s"),
         y: decKeys.map(d => {
-          const row = q.decades[d];
-          const sum = Object.values(row).reduce((a, b) => a + b, 0) || 1;
+          const row = q.decades[d]; const sum = Object.values(row).reduce((a, b) => a + b, 0) || 1;
           return Number(((row[code] || 0) * 100 / sum).toFixed(2));
         }),
         marker: { color }
       }));
-
-      Plotly.newPlot("p6Decade", decTraces, plotLayout({
-        barmode: "stack",
-        legend: { orientation: "h", y: 1.12, x: 0 },
-        yaxis: { title: "Share of Records (%)", range: [0, 100], gridcolor: "#E2E8F0" }
-      }), PLOT_CFG);
-
+      Plotly.newPlot("p6Decade", decTraces, plotLayout({ barmode: "stack", legend: { orientation: "h", y: 1.14, x: 0 }, yaxis: { title: "%", range: [0, 100], gridcolor: "#E2E8F0" } }), PLOT_CFG);
       renderP6Table();
     }
 
@@ -1084,11 +1277,7 @@
       const rows = APP_DATA.quality.area_quality.filter(r => !term || r.area.toLowerCase().includes(term)).slice(0, 25);
       document.getElementById("p6TableBody").innerHTML = rows.map(r => `
         <tr class="${r.area === "Egypt" ? "highlight" : ""}">
-          <td>${r.area}</td>
-          <td>${fmtExact(r.total)}</td>
-          <td><strong>${r.official_pct}%</strong></td>
-          <td>${r.est_imp_pct}%</td>
-          <td>${r.missing_pct}%</td>
+          <td>${r.area}</td><td>${fmtExact(r.total)}</td><td><strong>${r.official_pct}%</strong></td><td>${r.est_imp_pct}%</td><td>${r.missing_pct}%</td>
         </tr>
       `).join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No matching country found.</td></tr>`;
     }
@@ -1099,8 +1288,11 @@
       const boost = Number(document.getElementById("p7Slider").value);
       const s = APP_DATA.forecasts[key];
       if (!s) return;
+      const ar = currentLang === "ar";
 
-      document.getElementById("p7SliderLabel").textContent = boost === 0 ? "Baseline (0%)" : `${boost > 0 ? "+" : ""}${boost}% by 2030`;
+      document.getElementById("p7SliderLabel").textContent = boost === 0 ? (ar ? "المسار الأساسي (0%)" : "Baseline (0%)") : `${boost > 0 ? "+" : ""}${boost}% (2030)`;
+      document.querySelectorAll("#p7Presets .preset-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.boost) === boost));
+
       const lastHist = s.hist[s.hist.length - 1];
       const base2030 = s.pred[s.pred.length - 1][1];
       const simPred = s.pred.map((p, idx) => {
@@ -1111,104 +1303,64 @@
       const delta2030 = sim2030 - base2030;
 
       document.getElementById("p7Kpis").innerHTML = `
-        <div class="kpi-card"><div class="kpi-label">Model Fit (R²)</div><div class="kpi-val">${s.r2.toFixed(3)}</div><div class="kpi-sub">Slope: ${s.slope} · MAE: ${s.mae}</div></div>
-        <div class="kpi-card blue"><div class="kpi-label">2024 Actual</div><div class="kpi-val">${fmtNum(lastHist[1], s.unit)}</div><div class="kpi-sub">Latest historical record</div></div>
-        <div class="kpi-card teal"><div class="kpi-label">2030 OLS Baseline</div><div class="kpi-val">${fmtNum(base2030, s.unit)}</div><div class="kpi-sub">95% CI: ${fmtNum(s.pred[s.pred.length-1][2])}–${fmtNum(s.pred[s.pred.length-1][3])}</div></div>
-        <div class="kpi-card gold"><div class="kpi-label">2030 What-If Output</div><div class="kpi-val">${fmtNum(sim2030, s.unit)}</div><div class="kpi-sub">${delta2030 === 0 ? "Move slider to simulate" : (delta2030 > 0 ? "+" : "") + fmtNum(delta2030, s.unit) + " vs baseline"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">${ar ? "دقة الموديل (R²)" : "Model Fit (R²)"}</div><div class="kpi-val">${s.r2.toFixed(3)}</div><div class="kpi-sub">${s.slope} · MAE ${s.mae}</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">${ar ? "فعلي 2024" : "2024 Actual"}</div><div class="kpi-val">${fmtNum(lastHist[1], s.unit)}</div><div class="kpi-sub">${ar ? "آخر سنة فعلية" : "Latest historical year"}</div></div>
+        <div class="kpi-card teal"><div class="kpi-label">${ar ? "توقع 2030 الأساسي" : "2030 OLS Baseline"}</div><div class="kpi-val">${fmtNum(base2030, s.unit)}</div><div class="kpi-sub">95% CI: ${fmtNum(s.pred[s.pred.length-1][2])}–${fmtNum(s.pred[s.pred.length-1][3])}</div></div>
+        <div class="kpi-card gold"><div class="kpi-label">${ar ? "نتيجة السيناريو 2030" : "2030 What-If Output"}</div><div class="kpi-val">${fmtNum(sim2030, s.unit)}</div><div class="kpi-sub">${delta2030 === 0 ? (ar ? "حرّك الشريط للتجربة" : "Move slider to simulate") : (delta2030 > 0 ? "+" : "") + fmtNum(delta2030, s.unit)}</div></div>
       `;
 
-      document.getElementById("p7Note").innerHTML = `<strong>Domain Insight (${key}):</strong> ${s.note}`;
-      document.getElementById("p7ChartTitle").textContent = `${key} — 1961–2024 Actuals & 2025–2030 Forecast`;
+      document.getElementById("p7Note").innerHTML = `<strong>${ar ? "ملاحظة فنية" : "Domain Insight"} (${key}):</strong> ${s.note}`;
+      document.getElementById("p7ChartTitle").textContent = `${key} — 1961–2030`;
 
       const pYears = simPred.map(p => p[0]);
       const traces = [
-        {
-          name: "95% Confidence Interval",
-          type: "scatter", mode: "lines",
-          x: [...pYears, ...pYears.slice().reverse()],
-          y: [...simPred.map(p => p[3]), ...simPred.map(p => p[2]).reverse()],
-          fill: "toself", fillcolor: "rgba(51,110,168,0.16)",
-          line: { color: "transparent" },
-          hoverinfo: "skip"
-        },
-        {
-          name: "Historical Actuals (1961–2024)",
-          type: "scatter", mode: "lines",
-          x: s.hist.map(p => p[0]), y: s.hist.map(p => p[1]),
-          line: { color: "#047954", width: 2.6 },
-          hovertemplate: "%{x}: %{y:,.1f} " + s.unit + "<extra></extra>"
-        },
-        {
-          name: "OLS Baseline Forecast (2025–2030)",
-          type: "scatter", mode: "lines+markers",
-          x: [lastHist[0], ...pYears], y: [lastHist[1], ...simPred.map(p => p[1])],
-          line: { color: "#336EA8", width: 2.5, dash: "dash" },
-          marker: { size: 6 },
-          hovertemplate: "Baseline %{x}: %{y:,.1f} " + s.unit + "<extra></extra>"
-        }
+        { name: "95% CI", type: "scatter", mode: "lines", x: [...pYears, ...pYears.slice().reverse()], y: [...simPred.map(p => p[3]), ...simPred.map(p => p[2]).reverse()], fill: "toself", fillcolor: "rgba(51,110,168,0.16)", line: { color: "transparent" }, hoverinfo: "skip" },
+        { name: ar ? "الفعلي (1961–2024)" : "Actuals (1961–2024)", type: "scatter", mode: "lines", x: s.hist.map(p => p[0]), y: s.hist.map(p => p[1]), line: { color: "#047954", width: 2.6 }, hovertemplate: "%{x}: %{y:,.1f}<extra></extra>" },
+        { name: ar ? "توقع OLS الأساسي" : "OLS Baseline", type: "scatter", mode: "lines+markers", x: [lastHist[0], ...pYears], y: [lastHist[1], ...simPred.map(p => p[1])], line: { color: "#336EA8", width: 2.5, dash: "dash" }, marker: { size: 6 }, hovertemplate: "%{x}: %{y:,.1f}<extra></extra>" }
       ];
-
       if (boost !== 0) {
-        traces.push({
-          name: `What-If Scenario (${boost > 0 ? "+" : ""}${boost}%)`,
-          type: "scatter", mode: "lines+markers",
-          x: [lastHist[0], ...pYears], y: [lastHist[1], ...simPred.map(p => p[4])],
-          line: { color: "#D7B119", width: 3.4 },
-          marker: { size: 8, color: "#D7B119", line: { color: "#0F172A", width: 1 } },
-          hovertemplate: "What-If %{x}: %{y:,.1f} " + s.unit + "<extra></extra>"
-        });
+        traces.push({ name: `What-If (${boost > 0 ? "+" : ""}${boost}%)`, type: "scatter", mode: "lines+markers", x: [lastHist[0], ...pYears], y: [lastHist[1], ...simPred.map(p => p[4])], line: { color: "#D7B119", width: 3.4 }, marker: { size: 8, color: "#D7B119", line: { color: "#0F172A", width: 1 } }, hovertemplate: "What-If %{x}: %{y:,.1f}<extra></extra>" });
       }
-
-      Plotly.newPlot("p7Chart", traces, plotLayout({
-        legend: { orientation: "h", y: 1.08, x: 0 },
-        xaxis: { title: "Year", gridcolor: "#E2E8F0" },
-        yaxis: { title: `${s.unit}`, gridcolor: "#E2E8F0" }
-      }), PLOT_CFG);
+      Plotly.newPlot("p7Chart", traces, plotLayout({ legend: { orientation: "h", y: 1.1, x: 0 }, xaxis: { title: ar ? "السنة" : "Year", gridcolor: "#E2E8F0" }, yaxis: { title: s.unit, gridcolor: "#E2E8F0" } }), PLOT_CFG);
 
       document.getElementById("p7TableBody").innerHTML = simPred.map(p => {
         const diff = p[4] - p[1];
-        return `
-          <tr class="${p[0] === 2030 ? "highlight" : ""}">
-            <td><strong>${p[0]}</strong></td>
-            <td>${fmtExact(p[1], s.unit)}</td>
-            <td>${fmtExact(p[2], s.unit)}</td>
-            <td>${fmtExact(p[3], s.unit)}</td>
-            <td><strong>${fmtExact(p[4], s.unit)}</strong></td>
-            <td style="color:${diff > 0 ? "#047954" : diff < 0 ? "#DC2626" : "#475569"};font-weight:700;">
-              ${diff === 0 ? "0" : (diff > 0 ? "+" : "") + fmtExact(diff, s.unit)}
-            </td>
-          </tr>
-        `;
+        return `<tr class="${p[0] === 2030 ? "highlight" : ""}"><td><strong>${p[0]}</strong></td><td>${fmtExact(p[1], s.unit)}</td><td>${fmtExact(p[2], s.unit)}</td><td>${fmtExact(p[3], s.unit)}</td><td><strong>${fmtExact(p[4], s.unit)}</strong></td><td style="color:${diff > 0 ? "#047954" : diff < 0 ? "#DC2626" : "#475569"};font-weight:700;">${diff === 0 ? "0" : (diff > 0 ? "+" : "") + fmtExact(diff, s.unit)}</td></tr>`;
       }).join("");
+    }
+
+    function renderActivePage() {
+      if (!APP_DATA) return;
+      if (currentPage === "p1") renderP1();
+      if (currentPage === "p2") renderP2();
+      if (currentPage === "p3") renderP3();
+      if (currentPage === "p4") renderP4();
+      if (currentPage === "p5") { renderP5Static(); renderP5Egypt(); }
+      if (currentPage === "p6") renderP6();
+      if (currentPage === "p7") renderP7();
+      requestAnimationFrame(resizeVisiblePlots);
     }
 
     function switchPage(pageId) {
       currentPage = pageId;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
+      document.querySelectorAll(".q-pill").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
       document.querySelectorAll(".page-section").forEach(s => s.classList.toggle("active", s.id === pageId));
-      document.getElementById("pageTitle").textContent = PAGE_META[pageId][0];
-      document.getElementById("pageDesc").textContent = PAGE_META[pageId][1];
+      const t = I18N[currentLang];
+      document.getElementById("pageTitle").textContent = t.pages[pageId][0];
+      document.getElementById("pageDesc").textContent = t.pages[pageId][1];
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("backdrop").classList.remove("show");
-
-      if (!APP_DATA) return;
-      if (pageId === "p1") renderP1();
-      if (pageId === "p2") renderP2();
-      if (pageId === "p3") renderP3();
-      if (pageId === "p4") renderP4();
-      if (pageId === "p5") { renderP5Static(); renderP5Egypt(); }
-      if (pageId === "p6") renderP6();
-      if (pageId === "p7") renderP7();
+      renderActivePage();
     }
 
     async function init() {
       try {
         const res = await fetch("data/app_data.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status} while loading data/app_data.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         APP_DATA = await res.json();
         document.getElementById("loadingBox").style.display = "none";
 
-        // Populate selects
         const fill = (id, opts, def) => {
           const el = document.getElementById(id);
           el.innerHTML = opts.map(o => `<option value="${o}">${o}</option>`).join("");
@@ -1222,7 +1374,6 @@
         fill("p5EgItem", APP_DATA.egypt_items, "Wheat");
         fill("p7Series", Object.keys(APP_DATA.forecasts), "Egypt | Wheat | Production");
 
-        // Bind events
         document.getElementById("p1Crop").addEventListener("change", renderP1);
         document.getElementById("p1Year").addEventListener("change", renderP1);
         document.getElementById("p2Crop").addEventListener("change", renderP2);
@@ -1234,6 +1385,23 @@
         document.getElementById("p6Search").addEventListener("input", renderP6Table);
         document.getElementById("p7Series").addEventListener("change", renderP7);
         document.getElementById("p7Slider").addEventListener("input", renderP7);
+
+        document.getElementById("p2Presets").addEventListener("click", (e) => {
+          const btn = e.target.closest(".preset-btn");
+          if (!btn) return;
+          document.querySelectorAll("#p2Presets .preset-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById("p2Crop").value = btn.dataset.crop;
+          document.getElementById("p2Area").value = btn.dataset.area;
+          renderP2();
+        });
+
+        document.getElementById("p7Presets").addEventListener("click", (e) => {
+          const btn = e.target.closest(".preset-btn");
+          if (!btn) return;
+          document.getElementById("p7Slider").value = btn.dataset.boost;
+          renderP7();
+        });
 
         document.getElementById("p5DownloadBtn").addEventListener("click", () => {
           const item = document.getElementById("p5EgItem").value;
@@ -1258,13 +1426,37 @@
           const btn = e.target.closest(".nav-btn");
           if (btn) switchPage(btn.dataset.page);
         });
-        document.getElementById("menuToggle").addEventListener("click", () => {
-          document.getElementById("sidebar").classList.toggle("open");
-          document.getElementById("backdrop").classList.toggle("show");
+        document.getElementById("mobilePills").addEventListener("click", (e) => {
+          const btn = e.target.closest(".q-pill");
+          if (btn) switchPage(btn.dataset.page);
+        });
+
+        document.getElementById("sidebarToggle").addEventListener("click", () => {
+          if (window.innerWidth <= 960) {
+            document.getElementById("sidebar").classList.toggle("open");
+            document.getElementById("backdrop").classList.toggle("show");
+          } else {
+            document.getElementById("appShell").classList.toggle("sidebar-collapsed");
+            setTimeout(resizeVisiblePlots, 240);
+          }
         });
         document.getElementById("backdrop").addEventListener("click", () => {
           document.getElementById("sidebar").classList.remove("open");
           document.getElementById("backdrop").classList.remove("show");
+        });
+
+        document.getElementById("langToggle").addEventListener("click", () => {
+          currentLang = currentLang === "en" ? "ar" : "en";
+          applyLanguage();
+        });
+
+        let resizeTimer;
+        window.addEventListener("resize", () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            renderActivePage();
+            resizeVisiblePlots();
+          }, 180);
         });
 
         switchPage("p1");
