@@ -80,7 +80,7 @@ streamlit run streamlit_app/app.py
 ```text
 global-agricultural-production-analysis/
 ├── streamlit_app/        # 7-page live Streamlit web app + 2.11 MB governed FAO datasets
-├── sql/                  # 11 production SQL Views (vw_P1..vw_P6) + 23 analytical queries
+├── sql/                  # 23 analytical SQL queries (FAO_Insights_Queries.sql) on SQL Server Star Schema
 ├── python_eda/           # Comprehensive Jupyter EDA notebook
 ├── prediction/           # NumPy OLS 2025-2030 forecasting script, notebook & CSV
 ├── power_bi/             # Flagship PBIP report, Semantic Model, theme & page previews
