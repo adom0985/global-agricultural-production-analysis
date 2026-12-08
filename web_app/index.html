@@ -779,6 +779,7 @@
       if (egRow && !top10.some(c => c[0] === "Egypt")) top10 = [...top10, egRow];
       top10 = top10.slice().reverse();
 
+      const maxX1 = Math.max(...top10.map(c => c[1])) || 1;
       Plotly.newPlot("p1Bar", [{
         type: "bar",
         orientation: "h",
@@ -787,10 +788,11 @@
         marker: { color: top10.map(c => c[0] === "Egypt" ? "#D7B119" : "#047954"), line: { width: 0 } },
         text: top10.map(c => fmtNum(c[1], "t")),
         textposition: "outside",
+        cliponaxis: false,
         hovertemplate: "<b>%{y}</b><br>Production: %{x:,.0f} t<extra></extra>"
       }], plotLayout({
-        margin: { l: 135, r: 65, t: 14, b: 40 },
-        xaxis: { title: "Production (metric tons)", gridcolor: "#E2E8F0" },
+        margin: { l: 135, r: 78, t: 14, b: 44 },
+        xaxis: { title: "Production (metric tons)", gridcolor: "#E2E8F0", range: [0, maxX1 * 1.24] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
@@ -917,6 +919,7 @@
       if (egY && !topY.some(c => c[0] === "Egypt")) topY = [...topY, egY];
       topY = topY.slice().reverse();
 
+      const maxY3 = Math.max(...topY.map(c => c[3])) || 1;
       Plotly.newPlot("p3YieldBar", [{
         type: "bar", orientation: "h",
         y: topY.map(c => c[0]),
@@ -924,10 +927,11 @@
         marker: { color: topY.map(c => c[0] === "Egypt" ? "#D7B119" : "#0FAB7D") },
         text: topY.map(c => fmtExact(c[3])),
         textposition: "outside",
+        cliponaxis: false,
         hovertemplate: "<b>%{y}</b><br>Yield: %{x:,.0f} kg/ha<extra></extra>"
       }], plotLayout({
-        margin: { l: 135, r: 60, t: 16, b: 40 },
-        xaxis: { title: "Yield (kg/ha)", gridcolor: "#E2E8F0" },
+        margin: { l: 135, r: 72, t: 16, b: 44 },
+        xaxis: { title: "Yield (kg/ha)", gridcolor: "#E2E8F0", range: [0, maxY3 * 1.22] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
@@ -949,6 +953,7 @@
       const m = APP_DATA.livestock_2024[key];
       const rows = m.leaders_and_peers.slice().sort((a, b) => a.value - b.value);
 
+      const maxX4 = Math.max(...rows.map(r => r.value)) || 1;
       Plotly.newPlot("p4Bar", [{
         type: "bar", orientation: "h",
         y: rows.map(r => `#${r.rank} ${r.area === "United States of America" ? "USA" : r.area}`),
@@ -956,10 +961,11 @@
         marker: { color: rows.map(r => r.area === "Egypt" ? "#D7B119" : (r.rank <= 10 ? "#047954" : "#336EA8")) },
         text: rows.map(r => fmtExact(r.value)),
         textposition: "outside",
+        cliponaxis: false,
         hovertemplate: "<b>%{y}</b><br>%{x:,.1f} " + m.unit + "<extra></extra>"
       }], plotLayout({
-        margin: { l: 160, r: 65, t: 14, b: 44 },
-        xaxis: { title: m.label, gridcolor: "#E2E8F0" },
+        margin: { l: 160, r: 75, t: 14, b: 44 },
+        xaxis: { title: m.label, gridcolor: "#E2E8F0", range: [0, maxX4 * 1.2] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
@@ -981,6 +987,7 @@
       }), PLOT_CFG);
 
       const topEg = APP_DATA.egypt_top_crops_2024.slice(0, 12).reverse();
+      const maxX5 = Math.max(...topEg.map(r => r[1])) || 1;
       Plotly.newPlot("p5EgTop", [{
         type: "bar", orientation: "h",
         y: topEg.map(r => r[0].length > 26 ? r[0].slice(0, 24) + "…" : r[0]),
@@ -988,10 +995,11 @@
         marker: { color: "#0FAB7D" },
         text: topEg.map(r => fmtNum(r[1], "t")),
         textposition: "outside",
+        cliponaxis: false,
         hovertemplate: "<b>%{y}</b><br>2024 Output: %{x:,.0f} t<extra></extra>"
       }], plotLayout({
-        margin: { l: 155, r: 65, t: 14, b: 40 },
-        xaxis: { title: "2024 Production (tons)", gridcolor: "#E2E8F0" },
+        margin: { l: 155, r: 78, t: 14, b: 44 },
+        xaxis: { title: "2024 Production (tons)", gridcolor: "#E2E8F0", range: [0, maxX5 * 1.24] },
         yaxis: { automargin: true }
       }), PLOT_CFG);
     }
