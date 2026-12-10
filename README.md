@@ -12,7 +12,7 @@
 > **🚀 Live Interactive Application (Open Instantly — No Login Required):**  
 > **https://adom0985.github.io/global-agricultural-production-analysis/**
 
-An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **7-page interactive Streamlit Web Application**.
+An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **8-page interactive Web & Streamlit Application (including a dedicated **Egypt Agricultural Performance & 2025–2030 Action Plan** page)**.
 
 ---
 
@@ -75,9 +75,21 @@ An end-to-end governed Business Intelligence, Data Engineering, and Predictive A
 
 ---
 
+## 📋 Comprehensive All-Tools Insights & Egypt Agricultural Performance Report (2025–2030)
+
+![Egypt Agricultural Performance & Strategic Gaps](assets/egypt_performance_gap_chart.png)
+
+A complete **7-page Official Executive Report** consolidating all verified observations, analytical insights, and actionable recommendations across **all 5 project tools** (SQL Server, Python EDA & OLS Forecasting, Power BI, Tableau, and Live Web/Streamlit App), featuring a dedicated **`Egypt Agricultural Performance`** section with a **6-Gap → Actionable Recommendation Matrix** and **2025–2030 National Implementation Roadmap**:
+
+- **Official PDF Report:** [`docs/Comprehensive_Insights_Recommendations_Report_Team139.pdf`](docs/Comprehensive_Insights_Recommendations_Report_Team139.pdf)
+- **Markdown Version:** [`docs/Comprehensive_Insights_Recommendations_Report_Team139.md`](docs/Comprehensive_Insights_Recommendations_Report_Team139.md)
+- **Live Interactive Page 8:** Open **[Egypt Agricultural Performance](https://adom0985.github.io/global-agricultural-production-analysis/?page=p8)** directly inside the Live Web App (English & Arabic + 1-click PDF download).
+
+---
+
 ## 🚀 Live Streamlit Web Application
 
-Our 7-page interactive Streamlit application (`streamlit_app/app.py`) runs on **2.11 MB** of compressed, governed FAO data (zero double-counting) and includes an interactive **2025–2030 What-If Agritech Scenario Simulator**.
+Our 8-page interactive Streamlit application (`streamlit_app/app.py`) runs on **2.11 MB** of compressed, governed FAO data (zero double-counting) and includes an interactive **2025–2030 What-If Agritech Scenario Simulator**.
 
 ### Run Locally
 ```bash
@@ -96,8 +108,8 @@ streamlit run streamlit_app/app.py
 
 ```text
 global-agricultural-production-analysis/
-├── web_app/              # Deployed 7-page live interactive Web App (GitHub Pages + Plotly.js)
-├── streamlit_app/        # 7-page Streamlit Python web app + 2.11 MB governed FAO datasets
+├── web_app/              # Deployed 8-page live interactive Web App (incl. Page 8: Egypt Agricultural Performance) (GitHub Pages + Plotly.js)
+├── streamlit_app/        # 8-page Streamlit Python web app + 2.11 MB governed FAO datasets
 ├── sql/                  # 23 analytical SQL queries (FAO_Insights_Queries.sql) on SQL Server Star Schema
 ├── python_eda/           # Comprehensive Jupyter EDA notebook
 ├── prediction/           # NumPy OLS 2025-2030 forecasting script, notebook & CSV

@@ -218,6 +218,7 @@ with st.sidebar:
             "🇪🇬 5. Regions, Blocs & Egypt Spotlight",
             "🛡️ 6. Data Governance & Quality",
             "🔮 7. 2025–2030 Forecast & Simulator",
+            "🏆 8. Egypt Agricultural Performance",
         ],
         label_visibility="collapsed",
     )
@@ -228,6 +229,8 @@ with st.sidebar:
     st.caption("• Warehouse: 4,209,110 Governed Rows")
     st.caption("• Anti-Double-Counting: Active (Primary Crops & Countries Isolated)")
     st.markdown("---")
+    st.markdown("**Mentor & Supervisor**")
+    st.caption("Eng. Abdelrahman Ashour")
     st.markdown("**DEPI Team 139**")
     st.caption("Adham Hagag (Team Leader)")
     st.caption("Fares Alaa · Yahya Reda · Omar Mohamed")
@@ -870,7 +873,7 @@ elif page.startswith("🛡️"):
 # ===========================================================================
 # PAGE 7: 2025-2030 FORECAST & WHAT-IF SIMULATOR
 # ===========================================================================
-else:
+elif page.startswith("🔮"):
     f_hist = data["forecast_hist"]
     f_pred = data["forecast_2030"]
 
@@ -999,3 +1002,86 @@ else:
         file_name="FAO_Predictions_2025_2030.csv",
         mime="text/csv",
     )
+
+# ===========================================================================
+# PAGE 8: EGYPT AGRICULTURAL PERFORMANCE & ALL-TOOLS EXECUTIVE REPORT
+# ===========================================================================
+elif page.startswith("🏆"):
+    st.markdown(
+        "### 🇪🇬 Egypt Agricultural Performance — Strategic Gaps, All-Tools Insights & 2025–2030 Action Plan"
+    )
+    st.caption(
+        "Synthesizes verified findings across SQL Server, Python OLS AI, Power BI, Tableau & Live Web App "
+        "into concrete, executable recommendations for Egypt (2025–2030)."
+    )
+
+    # Offer PDF download if present in repo docs
+    pdf_report_path = os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "..", "docs", "Comprehensive_Insights_Recommendations_Report_Team139.pdf"
+    )
+    if os.path.exists(pdf_report_path):
+        with open(pdf_report_path, "rb") as _pf:
+            st.download_button(
+                "📄 Download Full Official Insights & Recommendations Report (PDF)",
+                _pf.read(),
+                file_name="Comprehensive_Insights_Recommendations_Report_Team139.pdf",
+                mime="application/pdf",
+            )
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Top-10 Global Efficiency", "#3 · #4 · #6 · #9", "Cane · Rice · Eggs · Wheat")
+    c2.metric("Cow Milk Yield Paradox", "2,982 kg/cow (#66)", "-4.34x vs Saudi Arabia (#2)", delta_color="inverse")
+    c3.metric("Sugar Beet vs. Cane (2024)", "13.88M > 13.31M t", "Water-Smart Structural Win")
+    c4.metric("2030 Egypt Wheat OLS", "10.89M t · 7,938 kg/ha", "R² = 0.925 / 0.913")
+
+    col_l, col_r = st.columns(2)
+    with col_l:
+        dairy_df = pd.DataFrame({
+            "Country": ["Egypt (#66)", "Netherlands (#12)", "Denmark (#5)", "USA (#4)", "Saudi Arabia (#2)"],
+            "Yield_kg_per_cow": [2982, 9396, 10483, 10961, 12934],
+            "Color": ["#B91C1C", "#2563EB", "#1D4ED8", "#0F766E", "#047857"],
+        })
+        fig_d = px.bar(
+            dairy_df, x="Yield_kg_per_cow", y="Country", orientation="h",
+            title="Egypt Cow Milk Yield Gap vs. MENA & Global Peers (2024)",
+            text="Yield_kg_per_cow",
+        )
+        fig_d.update_traces(marker_color=dairy_df["Color"], texttemplate="%{text:,.0f} kg", textposition="outside")
+        fig_d.add_vline(x=5500, line_dash="dash", line_color="#D97706", annotation_text="2030 Practical Target (5,500 kg)")
+        fig_d.update_layout(xaxis_range=[0, 15500], height=350, margin=dict(t=45, b=20))
+        st.plotly_chart(fig_d, use_container_width=True)
+
+    with col_r:
+        eg_all = data["egypt_hist"]
+        sug = eg_all[(eg_all["Element"] == "Production") & (eg_all["Item"].isin(["Sugar beet", "Sugar cane"]))].copy()
+        sug["Value_M"] = sug["Value"] / 1e6
+        fig_s = px.line(
+            sug, x="Year", y="Value_M", color="Item",
+            title="Egypt Water-Smart Shift: Sugar Beet Surpasses Cane (1961–2024)",
+            color_discrete_map={"Sugar beet": "#047857", "Sugar cane": "#B45309"},
+            labels={"Value_M": "Production (Million Tonnes)"},
+        )
+        fig_s.update_layout(height=350, margin=dict(t=45, b=20))
+        st.plotly_chart(fig_s, use_container_width=True)
+
+    st.markdown("#### 🎯 Gap → Actionable Recommendation Matrix for Egypt (2025–2030)")
+    gaps_df = pd.DataFrame([
+        ("GAP 01 · CRITICAL", "Cow Milk Yield Paradox (#66)", "2,982 kg/cow vs. #2 Saudi Arabia 12,934 kg (4.34x gap in same arid climate).", "Scale Holstein/crossbreed AI genetics, balanced TMR silage hubs & village cold-chains.", "4,800–5,500 kg/cow (+60–85%) → 7.7M–8.9M t milk, 0 extra land."),
+        ("GAP 02 · CRITICAL", "Wheat Yield Plateau & CR5 Risk", "#9 yield (6,778 kg/ha) plateaued since 2017 (6,860); CR5 = 54.8% globally.", "Mandate Misr/Sakha heat-tolerant cultivars, raised-bed planting (-20% water) & multi-corridor silos.", "Hit OLS 7,938 kg/ha & 10.89M t (+1.49M t) by 2030."),
+        ("GAP 03 · HIGH", "Feed Input Concentration (CR5)", "Soybeans CR5 = 87.3%, Maize = 72.7%; protects Egypt #6 egg laying rate.", "Guaranteed-price contract farming for yellow maize & soybean intercropping + hybrid seeds.", "Reach 9.02M t Maize (+25% vs. 2024) by 2030."),
+        ("GAP 04 · HIGH", "Water-Capped Rice (R²=0.668)", "#4 global yield (9,132 kg/ha), capped from 745k ha (2008) to 704k ha (2024).", "100% short-duration Sakha Super 300 (115d) + Alternate Wetting & Drying (AWD) + laser leveling.", "Hold 6.66M–7.0M t rice on <=650k ha; save 1.5–2.0B m³ water/yr."),
+        ("GAP 05 · SCALE", "Sugar Cane → Sugar Beet Shift", "Sugar Beet (13.88M t) overtook water-heavy Sugar Cane (13.31M t) in 2024.", "Expand Sugar Beet on northern/reclaimed lands; convert Upper Egypt cane to subsurface drip.", ">90% sugar self-sufficiency with -20–30% sugar water use."),
+        ("GAP 06 · GOVERNANCE", "1–2 Yr Official Flag Lag", "62.76% historical Flag 'A', yet 2024 headline crops still E/I/X.", "Link MALR Digital Farmer Card to governed SQL/FAOSTAT API + Sentinel-2 telemetry + Flag badges.", ">85% recent-year Flag 'A' coverage within 6 months of harvest."),
+    ], columns=["Priority", "Identified Gap", "Verified FAO Evidence", "Actionable Recommendation (What To Do)", "2025–2030 Expected Impact"])
+    st.dataframe(gaps_df, use_container_width=True, hide_index=True)
+
+    st.markdown("#### 🛠️ All-Tools Observations, Insights & Technical Recommendations (5 Layers)")
+    tools_df = pd.DataFrame([
+        ("SQL Server", "Eliminated 4.5x double-counting (798.5M vs 3.60B t Wheat); 0 dupes; 94,355 NULLs = Flag 'M'.", "Enforce 11 SQL Views as single governed source; automate FAOSTAT ingestion."),
+        ("Python OLS AI", "R² = 0.913–0.972 on 4/5 series; exposed post-2008 Rice cap (R²=0.668) & 2017 Wheat plateau.", "Always publish 95% CI bands; upgrade Rice to ARIMAX with Nile water quotas."),
+        ("Power BI (PBIP)", "79–114 DAX measures across 6 pillars; CR5 87.3% Soybeans; Asia 29.5%→50.1%; +234% Yield.", "Mandate Official Flag Trust Badges on every KPI tile; enable incremental refresh."),
+        ("Tableau (.twbx)", "Hyper storytelling maps & MENA benchmarking (+457% Egypt crop growth vs #66 dairy).", "Pair Power BI semantic governance with Tableau executive briefings & Simulator links."),
+        ("Live Web App", "100% cross-tool reconciliation (798.5M t Wheat); bilingual EN/AR + 2030 What-If Simulator.", "Host Egypt Agricultural Performance hub live with 1-click PDF/CSV executive exports."),
+    ], columns=["Tool / Layer", "Verified Observations & Insights", "Technical Recommendation"])
+    st.dataframe(tools_df, use_container_width=True, hide_index=True)
