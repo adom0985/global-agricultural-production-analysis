@@ -12,6 +12,16 @@ An end-to-end governed Business Intelligence, Data Engineering, and Predictive A
 
 ---
 
+## 🖼️ Project Infographic (DEPI Round 4 — MCIT)
+
+![Project Infographic — Team 139](infographic/Project_Infographic_Team139.png)
+
+- **High-Res Slide (`2560×1440 PNG`):** [`infographic/Project_Infographic_Team139.png`](infographic/Project_Infographic_Team139.png)
+- **PowerPoint (`1-Slide 16:9 PPTX`):** [`infographic/Project_Infographic_Team139.pptx`](infographic/Project_Infographic_Team139.pptx)
+- **PDF Export (`1-Page 16:9 PDF`):** [`infographic/Project_Infographic_Team139.pdf`](infographic/Project_Infographic_Team139.pdf)
+
+---
+
 ## 🎯 Project Highlights & Key Findings
 
 | Metric | Verified Result | Strategic Takeaway |
@@ -90,6 +100,7 @@ global-agricultural-production-analysis/
 ├── power_bi/             # Flagship PBIP report, Semantic Model, theme & page previews
 ├── tableau/              # Packaged Tableau workbook (final_1.twbx)
 ├── docs/                 # Unified Documentation PDF, Description, Data Engineering Report, Technical Stack Defense, Business Glossary (.xlsx) & Defense Guides
+├── infographic/          # Official DEPI Round 4 Project Infographic (2560×1440 PNG, 16:9 PPTX & PDF)
 ├── presentation/         # Official DEPI Final Presentation (13 slides)
 └── assets/               # Star Schema, ETL, Forecast & Dashboard visuals
 ```
