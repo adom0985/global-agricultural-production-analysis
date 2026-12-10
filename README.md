@@ -5,6 +5,10 @@
 [![Live Web App](https://img.shields.io/badge/Live%20Application-Open%20Interactive%20App-0FAB7D?style=for-the-badge)](https://adom0985.github.io/global-agricultural-production-analysis/)
 [![Forecast Horizon](https://img.shields.io/badge/Forecast-2025--2030%20(R%C2%B2%200.972)-D7B119?style=for-the-badge)](#2025-2030-predictive-analytics)
 
+> **🎓 Program:** Digital Egypt Pioneers Initiative (**DEPI Round 5**) — Data Analytics & Business Intelligence (**Team 139**)  
+> **👨‍🏫 Mentor & Supervisor:** **Eng. Abdelrahman Ashour**  
+> **👥 Team Members:** Adham Hagag (Team Leader) · Fares Alaa Wageeh · Yahya Reda Yahya · Omar Mohamed Ramadan
+
 > **🚀 Live Interactive Application (Open Instantly — No Login Required):**  
 > **https://adom0985.github.io/global-agricultural-production-analysis/**
 

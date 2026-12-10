@@ -1,6 +1,7 @@
 # Project Description — Global Agricultural Production Analysis (1961–2030)
-**Program:** Digital Egypt Pioneers Initiative (DEPI) — Data Analytics & Business Intelligence Track  
+**Program:** Digital Egypt Pioneers Initiative (DEPI Round 5) — Data Analytics & Business Intelligence Track  
 **Team ID:** 139  
+**Mentor & Supervisor:** Eng. Abdelrahman Ashour  
 **Team Members:** Adham Hagag (Team Leader) · Fares Alaa Wageeh · Yahya Reda Yahya · Omar Mohamed Ramadan  
 **GitHub Repository:** https://github.com/adom0985/global-agricultural-production-analysis  
 **Live Application:** https://adom0985.github.io/global-agricultural-production-analysis/
