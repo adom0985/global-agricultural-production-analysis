@@ -476,6 +476,34 @@
       .chart-box { height: 320px; }
       .chart-box.tall { height: 360px; }
     }
+
+    /* Page 8 — Egypt Agricultural Performance & All-Tools Report */
+    .p8-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .p8-filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p8-pill { border: 1px solid #CBD5E1; background: #FFFFFF; color: #334155; padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all .15s; min-height: 36px; }
+    .p8-pill.active, .p8-pill:hover { background: #065F46; color: #FFFFFF; border-color: #065F46; }
+    .dl-report-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #065F46, #047857); color: #FFFFFF !important; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; box-shadow: 0 3px 10px rgba(6,95,70,.22); transition: transform .15s, box-shadow .15s; }
+    .dl-report-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(6,95,70,.32); }
+    .p8-gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-bottom: 18px; }
+    .p8-gap-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-inline-start: 5px solid #047857; border-radius: 12px; padding: 14px 16px; box-shadow: 0 2px 6px rgba(15,23,42,.04); display: flex; flex-direction: column; gap: 8px; }
+    .p8-gap-card.crit { border-inline-start-color: #B91C1C; background: #FFFAFA; }
+    .p8-gap-card.high { border-inline-start-color: #D97706; background: #FFFDF5; }
+    .p8-gap-card.gov { border-inline-start-color: #1D4ED8; background: #F8FBFF; }
+    .p8-gap-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .p8-gap-title { font-weight: 800; font-size: 0.96rem; color: #0F172A; line-height: 1.35; }
+    .p8-badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; color: #FFFFFF; white-space: nowrap; }
+    .p8-badge.crit { background: #B91C1C; }
+    .p8-badge.high { background: #D97706; }
+    .p8-badge.med { background: #047857; }
+    .p8-badge.gov { background: #1D4ED8; }
+    .p8-block { font-size: 0.85rem; color: #334155; line-height: 1.55; }
+    .p8-block b { color: #0F172A; }
+    .p8-impact { background: #ECFDF5; border: 1px solid #A7F3D0; color: #064E3B; border-radius: 8px; padding: 7px 10px; font-size: 0.82rem; font-weight: 600; margin-top: auto; }
+    .p8-tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; margin-top: 10px; }
+    .p8-tool-card { background: #F8FAFC; border: 1px solid #CBD5E1; border-top: 4px solid #0F172A; border-radius: 10px; padding: 12px 14px; }
+    .p8-tool-card h4 { margin: 0 0 6px 0; font-size: 0.92rem; color: #064E3B; }
+    .p8-tool-card ul { margin: 0; padding-inline-start: 18px; font-size: 0.82rem; color: #334155; line-height: 1.5; }
+    .p8-tool-card li { margin-bottom: 4px; }
   </style>
 </head>
 <body>
@@ -498,7 +526,7 @@
         </div>
       </div>
 
-      <div class="nav-label" data-i18n="navHeading">7 Interactive Pillars</div>
+      <div class="nav-label" data-i18n="navHeading">8 Interactive Pillars</div>
       <nav class="nav-list" id="navList">
         <button class="nav-btn active" data-page="p1"><span class="nav-num">1</span><span data-i18n="nav1">Global Overview &amp; CR5</span></button>
         <button class="nav-btn" data-page="p2"><span class="nav-num">2</span><span data-i18n="nav2">Historical &amp; Shocks</span></button>
@@ -507,11 +535,13 @@
         <button class="nav-btn" data-page="p5"><span class="nav-num">5</span><span data-i18n="nav5">Regions &amp; Egypt</span></button>
         <button class="nav-btn" data-page="p6"><span class="nav-num">6</span><span data-i18n="nav6">Data Governance</span></button>
         <button class="nav-btn" data-page="p7"><span class="nav-num">7</span><span data-i18n="nav7">2025–2030 Simulator</span></button>
+        <button class="nav-btn" data-page="p8"><span class="nav-num">8</span><span data-i18n="nav8">Egypt Agricultural Performance</span></button>
       </nav>
 
       <div class="sidebar-meta">
         <div class="pill-badge" data-i18n="pillRows">4,209,110 Governed Rows</div>
         <div data-i18n="sqlNote">SQL Server Star Schema · 23 Queries</div>
+        <div style="font-weight:700;color:#FEF3C7;" data-i18n="mentorLine">Mentor: Eng. Abdelrahman Ashour</div>
         <div data-i18n="teamLine">Team 139: Adham · Fares · Yahya · Omar</div>
         <a href="https://github.com/adom0985/global-agricultural-production-analysis" target="_blank" rel="noopener" data-i18n="githubLink">View Source on GitHub &rarr;</a>
       </div>
@@ -537,6 +567,7 @@
           <button class="q-pill" data-page="p5" data-i18n="mp5">5. Egypt</button>
           <button class="q-pill" data-page="p6" data-i18n="mp6">6. Quality</button>
           <button class="q-pill" data-page="p7" data-i18n="mp7">7. 2030 AI</button>
+          <button class="q-pill" data-page="p8" data-i18n="mp8">8. Egypt Perf.</button>
         </div>
 
         <div class="hero-banner">
@@ -784,6 +815,65 @@
                 <tbody id="p7TableBody"></tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <!-- PAGE 8: EGYPT AGRICULTURAL PERFORMANCE & ALL-TOOLS REPORT -->
+        <section class="page-section" id="p8">
+          <div class="p8-top-bar">
+            <div class="p8-filter-pills" id="p8FilterPills">
+              <button class="p8-pill active" data-prio="all" data-i18n="p8FAll">All 6 Strategic Gaps</button>
+              <button class="p8-pill" data-prio="crit" data-i18n="p8FCrit">Critical Priority</button>
+              <button class="p8-pill" data-prio="high" data-i18n="p8FHigh">High Priority</button>
+              <button class="p8-pill" data-prio="other" data-i18n="p8FOther">Scale &amp; Governance</button>
+            </div>
+            <a class="dl-report-btn" href="Comprehensive_Insights_Recommendations_Report_Team139.pdf" target="_blank" rel="noopener" download data-i18n="p8DlPdf">
+              📄 Download Full Official Report (PDF)
+            </a>
+          </div>
+
+          <div class="kpi-grid" id="p8Kpis"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title" data-i18n="p8DairyT">Egypt Cow Milk Yield Gap vs. MENA &amp; Global Peers (2024)</div>
+              <div class="card-sub" data-i18n="p8DairyS">Same arid MENA climate: Saudi Arabia reaches 12,934 kg/cow (#2) vs. Egypt 2,982 kg/cow (#66) — a 4.34x opportunity!</div>
+              <div id="p8DairyChart" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-title" data-i18n="p8SugarT">Egypt Water-Smart Shift: Sugar Beet Surpasses Sugar Cane (1961–2024)</div>
+              <div class="card-sub" data-i18n="p8SugarS">Verified FAO history: Water-efficient Sugar Beet reached 13.88M t in 2024, overtaking Sugar Cane (13.31M t).</div>
+              <div id="p8SugarChart" class="chart-box"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title" data-i18n="p8GapSecT">Egypt Agricultural Performance — Gap → Actionable Recommendation Matrix (2025–2030)</div>
+            <div class="card-sub" data-i18n="p8GapSecS">Concrete, evidence-backed policy &amp; investment actions answering: Where is the exact gap, and what should Egypt do next?</div>
+            <div class="p8-gap-grid" id="p8GapGrid"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <div class="card-title" data-i18n="p8RoadT">Egypt 2025–2030 Phased Execution Roadmap</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="p8ThPhase">Phase</th>
+                    <th data-i18n="p8ThOwn">Owners</th>
+                    <th data-i18n="p8ThAct">Executable Actions</th>
+                    <th data-i18n="p8ThKpi">Measurable KPI Targets</th>
+                  </tr>
+                </thead>
+                <tbody id="p8RoadmapBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="p8ToolsT">All-Tools Observations, Insights &amp; Technical Recommendations (5 Integrated Layers)</div>
+            <div class="card-sub" data-i18n="p8ToolsS">Consolidated technical findings across SQL Server, Python OLS AI, Power BI, Tableau &amp; Live Web App.</div>
+            <div class="p8-tool-grid" id="p8ToolsGrid"></div>
           </div>
         </section>
       </main>
@@ -1038,9 +1128,22 @@
       en: {
         brandTitle: "Global Agricultural<br/>Production Analysis",
         brandSub: "DEPI Graduation · Team 139",
-        navHeading: "7 Interactive Pillars",
+        navHeading: "8 Interactive Pillars",
         nav1: "Global Overview & CR5", nav2: "Historical & Shocks", nav3: "Land vs. Yield",
-        nav4: "Livestock Paradox", nav5: "Regions & Egypt", nav6: "Data Governance", nav7: "2025–2030 Simulator",
+        nav4: "Livestock Paradox", nav5: "Regions & Egypt", nav6: "Data Governance", nav7: "2025–2030 Simulator", nav8: "Egypt Agricultural Performance",
+        mp8: "8. Egypt Perf.", mentorLine: "Mentor: Eng. Abdelrahman Ashour",
+        p8FAll: "All 6 Strategic Gaps", p8FCrit: "Critical Priority", p8FHigh: "High Priority", p8FOther: "Scale & Governance",
+        p8DlPdf: "📄 Download Full Official Report (PDF)",
+        p8DairyT: "Egypt Cow Milk Yield Gap vs. MENA & Global Peers (2024)",
+        p8DairyS: "Same arid MENA climate: Saudi Arabia reaches 12,934 kg/cow (#2) vs. Egypt 2,982 kg/cow (#66) — a 4.34x opportunity!",
+        p8SugarT: "Egypt Water-Smart Shift: Sugar Beet Surpasses Sugar Cane (1961–2024)",
+        p8SugarS: "Verified FAO history: Water-efficient Sugar Beet reached 13.88M t in 2024, overtaking Sugar Cane (13.31M t).",
+        p8GapSecT: "Egypt Agricultural Performance — Gap → Actionable Recommendation Matrix (2025–2030)",
+        p8GapSecS: "Concrete, evidence-backed policy & investment actions answering: Where is the exact gap, and what should Egypt do next?",
+        p8RoadT: "Egypt 2025–2030 Phased Execution Roadmap",
+        p8ThPhase: "Implementation Phase", p8ThOwn: "Primary Owners", p8ThAct: "Executable Actions", p8ThKpi: "Measurable KPI Targets",
+        p8ToolsT: "All-Tools Observations, Insights & Technical Recommendations (5 Integrated Layers)",
+        p8ToolsS: "Consolidated technical findings across SQL Server, Python OLS AI, Power BI, Tableau & Live Web App.",
         mp1: "1. Overview", mp2: "2. Shocks", mp3: "3. Yield", mp4: "4. Livestock", mp5: "5. Egypt", mp6: "6. Quality", mp7: "7. 2030 AI",
         pillRows: "4,209,110 Governed Rows",
         sqlNote: "SQL Server Star Schema · 23 Queries (FAO_Insights_Queries.sql)",
@@ -1088,15 +1191,29 @@
           p4: ["4. Livestock Bio-Productivity & Egypt's Strategic Dairy Paradox", "Compare single-animal efficiency worldwide (Milk/Cow, Eggs/Hen, Carcass Weight) to identify high-ROI gaps."],
           p5: ["5. Regional Power Shifts & Complete Egypt Spotlight", "Inspect 64-year continental share shifts, EU-27 vs. LDCs gaps, and download full 1961–2024 Egyptian series."],
           p6: ["6. Data Governance & Quality Reliability Audit (4,209,110 Rows)", "Audit Official (A) vs. Estimated (E) vs. Imputed (I) vs. Missing (M) flags by decade and nation."],
-          p7: ["7. 2025–2030 OLS Predictive Analytics & Live What-If Simulator", "Model 2030 trajectories with 95% confidence bands and test live agritech/policy uplift scenarios."]
+          p7: ["7. 2025–2030 OLS Predictive Analytics & Live What-If Simulator", "Model 2030 trajectories with 95% confidence bands and test live agritech/policy uplift scenarios."],
+          p8: ["8. Egypt Agricultural Performance — Strategic Gaps & 2025–2030 Action Plan", "Complete executive findings across all 5 tools plus dedicated Gap → Actionable Recommendation roadmap for Egypt."]
         }
       },
       ar: {
         brandTitle: "تحليل الإنتاج الزراعي<br/>العالمي (1961–2030)",
         brandSub: "مشروع تخرج رواد مصر الرقمية · فريق 139",
-        navHeading: "الصفحات التفاعلية السبع",
+        navHeading: "الصفحات التفاعلية الثماني",
         nav1: "النظرة العالمية والتركّز", nav2: "المسار التاريخي والصدمات", nav3: "المساحة مقابل الإنتاجية",
-        nav4: "مفارقة الثروة الحيوانية", nav5: "القارات وملف مصر", nav6: "حوكمة وجودة البيانات", nav7: "محاكي توقعات 2030",
+        nav4: "مفارقة الثروة الحيوانية", nav5: "القارات وملف مصر", nav6: "حوكمة وجودة البيانات", nav7: "محاكي توقعات 2030", nav8: "أداء الزراعة المصرية والتوصيات",
+        mp8: "8. أداء مصر", mentorLine: "المشرف: م. عبدالرحمن عاشور",
+        p8FAll: "كل الفجوات الـ 6", p8FCrit: "أولوية قصوى", p8FHigh: "أولوية عالية", p8FOther: "التوسع والحوكمة",
+        p8DlPdf: "📄 تحميل التقرير الرسمي الكامل (PDF)",
+        p8DairyT: "فجوة إنتاجية لبن الأبقار في مصر مقارنة بالسعودية والعالم (2024)",
+        p8DairyS: "في نفس المناخ الصحراوي: السعودية تحقق 12,934 كجم/بقرة (#2 عالمياً) مقابل مصر 2,982 كجم (#66) — فجوة 4.34 ضعف!",
+        p8SugarT: "نجاح التحول المائي في مصر: بنجر السكر يتخطى قصب السكر (1961–2024)",
+        p8SugarS: "بيانات الفاو الفعلية: بنجر السكر الموفّر للمياه وصل 13.88 مليون طن وتخطّى قصب السكر (13.31 مليون طن).",
+        p8GapSecT: "أداء الزراعة المصرية — مصفوفة الفجوة والتوصية القابلة للتنفيذ (2025–2030)",
+        p8GapSecS: "تشخيص مباشر بالأرقام: فين الفجوة بالظبط، وإيه الأفضل يتعمل خلال الفترة القادمة لرفع العائد وحماية الأمن الغذائي؟",
+        p8RoadT: "خارطة الطريق التنفيذية لمصر (2025–2030)",
+        p8ThPhase: "المرحلة التنفيذية", p8ThOwn: "الجهات المعنية", p8ThAct: "الخطوات القابلة للتنفيذ", p8ThKpi: "مؤشرات الأداء المستهدفة",
+        p8ToolsT: "ملخص الملاحظات والرؤى والتوصيات لكل أدوات المشروع الـ 5",
+        p8ToolsS: "خلاصة نتائج SQL Server و Python OLS و Power BI و Tableau والتطبيق الحي في مكان واحد.",
         mp1: "1. العالمية", mp2: "2. الصدمات", mp3: "3. الإنتاجية", mp4: "4. الألبان والبيض", mp5: "5. ملف مصر", mp6: "6. الجودة", mp7: "7. توقعات 2030",
         pillRows: "4,209,110 سجل موثّق",
         sqlNote: "قاعدة بيانات منظمة + 23 استعلام تحليلي",
@@ -1144,7 +1261,8 @@
           p4: ["4. كفاءة الثروة الحيوانية ومفارقة الألبان المصرية", "قارن إنتاجية الحيوان الواحد عالمياً (لبن/بقرة، بيض/دجاجة، وزن الذبيحة) لاكتشاف الفجوة الذهبية."],
           p5: ["5. تحوّل القارات والتكتلات الاقتصادية وملف مصر الكامل", "شاهد صعود آسيا وتراجع أوروبا وفجوة الاتحاد الأوروبي، وحمّل بيانات مصر الكاملة."],
           p6: ["6. حوكمة وموثوقية البيانات (4,209,110 سجل)", "افحص نسبة الأرقام الحكومية الرسمية مقابل التقديرات عبر العقود والدول."],
-          p7: ["7. التنبؤ المستقبلي 2025–2030 ومحاكي السيناريوهات الحي", "استعرض توقعات 2030 بنطاق ثقة 95% وجرّب أثر التطوير الزراعي لحظياً."]
+          p7: ["7. التنبؤ المستقبلي 2025–2030 ومحاكي السيناريوهات الحي", "استعرض توقعات 2030 بنطاق ثقة 95% وجرّب أثر التطوير الزراعي لحظياً."],
+          p8: ["8. أداء الزراعة المصرية — التقرير الشامل وخطة العمل (2025–2030)", "كل الملاحظات والرؤى لجميع أدوات المشروع + تشخيص فجوات مصر وتوصيات عملية قابلة للتنفيذ."]
         }
       }
     };
@@ -1611,6 +1729,229 @@
       }).join("");
     }
 
+    // =========================================================================
+    // PAGE 8: EGYPT AGRICULTURAL PERFORMANCE & ALL-TOOLS REPORT ENGINE
+    // =========================================================================
+    let p8Filter = "all";
+
+    const P8_DATA = {
+      en: {
+        kpis: [
+          { val: "#3 · #4 · #6 · #9", lbl: "Egypt Global Crop & Egg Ranks (Cane · Rice · Eggs · Wheat)", cls: "" },
+          { val: "#66 (2,982 kg)", lbl: "Cow Milk Yield vs. #2 Saudi Arabia (12,934 kg — 4.34x Gap!)", cls: "alert" },
+          { val: "13.88M > 13.31M t", lbl: "Water-Smart Win: Sugar Beet Overtook Sugar Cane (2024)", cls: "" },
+          { val: "10.89M t · 7,938", lbl: "2030 Egypt Wheat OLS Forecast (Prod. & Yield kg/ha)", cls: "" }
+        ],
+        gaps: [
+          {
+            prio: "crit", badge: "CRITICAL · #1 ROI",
+            title: "GAP 01: Cow Milk Yield Paradox (#66 Globally)",
+            ev: "Egypt averages 2,982 kg/cow/yr (4.82M t total) vs. arid MENA peer Saudi Arabia #2 at 12,934 kg/cow (4.34x gap).",
+            act: "Prioritize genetics & feed over herd size: scale heat-tolerant Holstein/crossbreed AI, subsidize balanced TMR corn silage, and build village cold-chain milk collection hubs.",
+            imp: "Target 2025–2028: Lift yield to 4,800–5,500 kg/cow (+60–85%) → 7.7M–8.9M t milk with ZERO extra herd or land."
+          },
+          {
+            prio: "crit", badge: "CRITICAL · GRAIN",
+            title: "GAP 02: Wheat Yield Plateau Since 2017 & CR5 Import Risk",
+            ev: "Egypt is #9 in Wheat yield (6,778 kg/ha; 9.40M t), plateaued since 2017 peak (6,860 kg/ha). Global Top-5 control 54.8% of Wheat; North Africa hit -80% drought shocks.",
+            act: "Mandate heat/rust-tolerant Misr/Sakha cultivars, scale raised-bed planting (-20% water, +15% yield), and diversify Black Sea/EU/South America import corridors + silos.",
+            imp: "Target 2025–2030: Reach OLS 7,938 kg/ha & 10.89M t (+1.49M t local wheat), cutting import risk."
+          },
+          {
+            prio: "high", badge: "HIGH · FEED CHAIN",
+            title: "GAP 03: Extreme CR5 Exposure in Poultry & Dairy Feed",
+            ev: "Egypt ranks #6 globally in egg rate (356/hen/yr), yet depends on Soybeans (CR5 = 87.3%) & Maize (CR5 = 72.7%). Local maize stood at 7.21M t in 2024.",
+            act: "Expand guaranteed-price contract farming for yellow maize & soybean intercropping in Upper Egypt/reclaimed zones + high-density hybrid maize seeds.",
+            imp: "Target 2025–2029: Hit 9.02M t Maize (+25% vs. 2024) to shield poultry & dairy feed costs."
+          },
+          {
+            prio: "high", badge: "HIGH · NILE WATER",
+            title: "GAP 04: Water-Capped Rice Ceiling (R² = 0.668 Post-2008)",
+            ev: "Egypt achieves #4 global Rice yield (9,132 kg/ha), yet output fell from 7.25M t (2008) to 6.43M t (2024) under strict Nile acreage caps.",
+            act: "Convert 100% of licensed paddies to short-duration drought-tolerant rice (Sakha Super 300, 115 days) + Alternate Wetting & Drying (AWD) + laser leveling.",
+            imp: "Target 2025–2028: Hold 6.66M–7.0M t rice on <= 650k ha while saving 1.5–2.0B m³ Nile water/yr."
+          },
+          {
+            prio: "other", badge: "SCALE SUCCESS",
+            title: "GAP 05: Incomplete Shift from Sugar Cane to Sugar Beet",
+            ev: "Sugar Beet surged to 13.88M t in 2024, overtaking water-heavy Sugar Cane (13.31M t, #3 yield at 107.1 t/ha).",
+            act: "Accelerate Sugar Beet expansion on northern/reclaimed lands and convert Upper Egypt Sugar Cane from flood to subsurface drip irrigation (-35% water).",
+            imp: "Target 2025–2029: >90% sugar self-sufficiency with 20–30% lower sugar-sector irrigation footprint."
+          },
+          {
+            prio: "gov", badge: "GOVERNANCE",
+            title: "GAP 06: 1–2 Year Official Data Reporting Lag (2024 Flags)",
+            ev: "Egypt holds 62.76% historical Flag 'A' reliability (vs. 43.65% world), yet 2024 headline crops still carry Estimated/Imputed/External flags (E/I/X).",
+            act: "Link MALR Digital Farmer Card directly to a governed SQL/FAOSTAT reporting pipeline + Sentinel-2 satellite acreage telemetry + mandatory dashboard Flag Trust Badges.",
+            imp: "Target 2025–2027: Lift recent-year Official Flag 'A' reporting to >85% within 6 months of harvest."
+          }
+        ],
+        roadmap: [
+          ["Phase 1: Quick Wins (2025–2026)", "MALR · Dairy Co-ops · CAPMAS", "Launch smallholder dairy AI & TMR silage hubs; expand raised-bed wheat & AWD rice; enable Digital Farmer Card live reporting.", "Cow milk +15% in pilots; Wheat water -15%; Official Flag 'A' < 6 months."],
+          ["Phase 2: National Scale (2026–2028)", "MALR · Supply Ministry · Private Sector", "Scale yellow maize & soybean contract farming; convert Upper Egypt cane to drip + expand beet; add ARIMAX Nile-hydrology alerts.", "Cow milk → 4,500+ kg/cow; Maize → 8.5M+ t; Rice water saved >1.5B m³/yr."],
+          ["Phase 3: 2030 Resilience (2028–2030)", "Cabinet Food Security Council", "Nationwide heat/salinity-tolerant grains; join live FAO Trade, storage silos & climate data into one national BI control tower.", "Wheat → 10.89M t (7,938 kg/ha); Cow Milk → 7.7M–8.9M t (5,500 kg/cow)."]
+        ],
+        tools: [
+          { name: "1. SQL Server (FAO_Agriculture_DB)", pts: ["Obs: Eliminated 4.5x double-counting (798.5M vs 3.60B t Wheat); 0 duplicate keys; 94,355 NULLs = Flag 'M'.", "Insight: 56.35% of global records are non-official (E/I/X/M) vs. 43.65% Official (A).", "Rec: Enforce the 11 SQL Views as the single governed source; add automated FAOSTAT ingestion."] },
+          { name: "2. Python EDA & OLS AI (2030)", pts: ["Obs: Live pyodbc bridge (768 rows); OLS R² = 0.913–0.972 on 4/5 series; exposed Egypt Rice cap (R²=0.668).", "Insight: Egypt Wheat Yield plateaued since 2017 (6,860 → 6,778 kg/ha); needs agritech to hit 7,938 kg/ha.", "Rec: Present 95% CI bands to planners; upgrade Rice to ARIMAX with Nile water quotas in Phase 2."] },
+          { name: "3. Power BI Suite (7 Pages · PBIP)", pts: ["Obs: 79–114 DAX measures across 6 pillars; VertiPaq sub-second filtering over 4.21M rows.", "Insight: CR5 hits 87.3% Soybeans & 72.7% Maize; Asia surged 29.5%→50.1%; Wheat grew +259% via Yield (+234%).", "Rec: Mandate Official Flag Trust Badges on all executive KPIs; enable incremental refresh."] },
+          { name: "4. Tableau Pack (2 Dashboards · 9 Sheets)", pts: ["Obs: Hyper extract (.twbx) maps global clusters & Egypt crop mix (Sugar 27.2M t, Cereals 24.0M t).", "Insight: Visually exposes Egypt's MENA crop leadership (+457%) vs. dairy bio-efficiency lag (#66).", "Rec: Pair Power BI (semantic DAX) with Tableau (executive storytelling) and link to the 2030 Simulator."] },
+          { name: "5. Live Web App (GitHub Pages + Streamlit)", pts: ["Obs: Cross-tool audit reconciled 798.5M t Wheat across SQL, DAX, Python & Web; full EN/AR UI.", "Insight: +15% agritech uplift scenario raises 2030 Egypt Wheat from 10.89M t to ~12.52M t.", "Rec: Maintain this live Egypt Agricultural Performance hub with 1-click PDF/CSV executive exports."] }
+        ]
+      },
+      ar: {
+        kpis: [
+          { val: "#3 · #4 · #6 · #9", lbl: "مراكز مصر العالمية في الكفاءة (قصب · أرز · بيض · قمح)", cls: "" },
+          { val: "#66 (2,982 كجم)", lbl: "إنتاجية لبن البقرة مقابل السعودية #2 (12,934 كجم — فجوة 4.34×!)", cls: "alert" },
+          { val: "13.88M > 13.31M طن", lbl: "نجاح مائي: بنجر السكر تخطّى قصب السكر في 2024", cls: "" },
+          { val: "10.89M طن · 7,938", lbl: "توقع قمح مصر 2030 (الإنتاج والإنتاجية كجم/هكتار)", cls: "" }
+        ],
+        gaps: [
+          {
+            prio: "crit", badge: "أولوية قصوى · أعلى عائد",
+            title: "فجوة 01: مفارقة إنتاجية لبن الأبقار (#66 عالمياً)",
+            ev: "متوسط إنتاجية البقرة في مصر 2,982 كجم/سنة (4.82 مليون طن إجمالي) مقابل السعودية #2 عالمياً (12,934 كجم) في نفس المناخ الصحراوي — فجوة 4.34 ضعف!",
+            act: "الأفضل توجيه الاستثمار لتحسين السلالات والتغذية بدل زيادة عدد القطيع: تعميم التلقيح الاصطناعي بسلالات هولشتاين وهجين متأقلم مع الحرارة، دعم علائق السيلاج المتوازنة TMR، وبناء مراكز تجميع وتبريد ألبان بالقرى.",
+            imp: "المستهدف (2025–2028): رفع الإنتاجية لـ 4,800–5,500 كجم/بقرة (+60%–85%) ← مضاعفة إنتاج اللبن لـ 7.7–8.9 مليون طن بدون زيادة أراضي أو قطيع."
+          },
+          {
+            prio: "crit", badge: "أولوية قصوى · أمن غذائي",
+            title: "فجوة 02: ثبات إنتاجية القمح منذ 2017 ومخاطر الاستيراد CR5",
+            ev: "مصر #9 عالمياً في إنتاجية القمح (6,778 كجم/هكتار؛ 9.40 مليون طن)، لكنها ثابتة منذ ذروة 2017 (6,860 كجم). وأكبر 5 دول تسيطر على 54.8% من القمح العالمي.",
+            act: "الأفضل كسر سقف الـ 6.8 طن بتعميم أصناف مصر/سخا المقاومة للحرارة والصدأ، وتعميم الزراعة على مصاطب (توفر 20% مياه وترفع الإنتاجية +15%)، وتنويع مناشئ الاستيراد والصوامع.",
+            imp: "المستهدف (2025–2030): الوصول لتوقع 7,938 كجم/هكتار و 10.89 مليون طن (+1.49 مليون طن محلي) وتقليل فاتورة الاستيراد."
+          },
+          {
+            prio: "high", badge: "أولوية عالية · أعلاف",
+            title: "فجوة 03: انكشاف أعلاف الدواجن والألبان على تركز CR5 العالمي",
+            ev: "مصر #6 عالمياً في كفاءة إنتاج البيض (356 بيضة/دجاجة)، لكنها تعتمد على الصويا (تركز عالمي 87.3%) والذرة (72.7%). إنتاج الذرة المحلي 7.21 مليون طن.",
+            act: "الأفضل التوسع في الزراعة التعاقدية بأسعار ضمان للذرة الصفراء وتحميل فول الصويا في الصعيد والأراضي المستصلحة مع هجن ذرة عالية الكثافة.",
+            imp: "المستهدف (2025–2029): الوصول لتوقع 9.02 مليون طن ذرة (+25%) لتثبيت تكلفة أعلاف الدواجن والألبان."
+          },
+          {
+            prio: "high", badge: "أولوية عالية · مياه النيل",
+            title: "فجوة 04: سقف مساحة الأرز بسبب ترشيد المياه (R² = 0.668)",
+            ev: "مصر #4 عالمياً في إنتاجية الأرز (9,132 كجم/هكتار)، لكن الإنتاج هبط من ذروة 2008 (7.25 مليون طن) إلى 6.43 مليون طن بسبب قيود مياه النيل.",
+            act: "الأفضل التحول الكامل لأصناف الأرز قصيرة العمر والموفرة للمياه (سخا سوبر 300 — 115 يوم) + نظام الري المتقطع AWD + التسوية بالليزر في شمال الدلتا.",
+            imp: "المستهدف (2025–2028): الحفاظ على 6.66–7.0 مليون طن أرز على <= 650 ألف هكتار وتوفير 1.5–2 مليار م³ مياه سنوياً."
+          },
+          {
+            prio: "other", badge: "توسيع نجاح فعلي",
+            title: "فجوة 05: استكمال التحول من قصب السكر إلى بنجر السكر",
+            ev: "بنجر السكر قفز إلى 13.88 مليون طن في 2024 وتخطّى رسمياً قصب السكر (13.31 مليون طن رغم إن القصب #3 عالمياً في الإنتاجية) مع استهلاك مياه أقل بـ 50%.",
+            act: "الأفضل التوسع التعاقدي في بنجر السكر بالأراضي الجديدة والشمالية، وتحويل قصب الصعيد من الري بالغمر إلى الري بالتنقيط تحت السطحي وشتلات الأنسجة (يوفر 35% مياه).",
+            imp: "المستهدف (2025–2029): تخطي 90% اكتفاء ذاتي من السكر مع خفض استهلاك مياه قطاع السكر بنسبة 20–30%."
+          },
+          {
+            prio: "gov", badge: "حوكمة البيانات",
+            title: "فجوة 06: تأخر التقارير الرسمية 1–2 سنة عن الحصاد",
+            ev: "تاريخياً مصر موثوقيتها الرسمية عالية (62.76% Flag A مقابل 43.65% عالمياً)، لكن أرقام 2024 الرئيسية ما زالت تقديرية/خارجية (E/I/X).",
+            act: "الأفضل ربط كارت الفلاح الرقمي مباشرة بقاعدة بيانات SQL/API ترسل لـ FAOSTAT تلقائياً + صور أقمار صناعية (Sentinel-2) لحصر المساحات + شارة موثوقية إجبارية بالداشبورد.",
+            imp: "المستهدف (2025–2027): رفع نسبة البيانات الرسمية (Flag A) لآخر سنة لأكثر من 85% خلال 6 أشهر من الحصاد."
+          }
+        ],
+        roadmap: [
+          ["المرحلة 1: مكاسب سريعة (2025–2026)", "وزارة الزراعة · تعاونيات الألبان · التعبئة والإحصاء", "إطلاق مراكز التلقيح والسيلاج للألبان؛ تعميم القمح على مصاطب والأرز الموفر للمياه؛ تفعيل التقارير الرقمية من كارت الفلاح.", "زيادة اللبن +15% بالمحافظات الرائدة؛ خفض مياه القمح -15%؛ صدور Flag A خلال < 6 أشهر."],
+          ["المرحلة 2: التوسع القومي (2026–2028)", "الزراعة · التموين · القطاع الخاص", "توسيع الزراعة التعاقدية للذرة الصفراء والصويا؛ تحويل قصب الصعيد للتنقيط والتوسع في البنجر؛ دمج نموذج ARIMAX ومياه النيل بالمنصة.", "لبن البقرة ← 4,500+ كجم؛ الذرة ← 8.5M+ طن؛ توفير >1.5 مليار م³ مياه من الأرز."],
+          ["المرحلة 3: صمود 2030 (2028–2030)", "المجلس الأعلى للأمن الغذائي", "تعميم الأصناف المقاومة للحرارة والملوحة؛ ربط بيانات التجارة والصوامع والفاو لايف في غرفة تحكم BI قومية واحدة.", "القمح ← 10.89M طن (7,938 كجم/هكتار)؛ لبن الأبقار ← 7.7–8.9M طن (5,500 كجم/بقرة)."]
+        ],
+        tools: [
+          { name: "1. مستودع SQL Server (FAO_Agriculture_DB)", pts: ["الملاحظة: قفلنا فخ الازدواج الحسابي (798.5M مقابل 3.60B طن قمح)؛ صفر مفاتيح مكررة؛ 94,355 Null = Flag M.", "الرؤية: 56.35% من السجلات العالمية غير رسمية (E/I/X/M) مقابل 43.65% رسمي (A).", "التوصية: اعتماد الـ 11 View كمصدر وحيد لكل الأدوات وأتمتة التحديث السنوي."] },
+          { name: "2. التحليل والتنبؤ بـ Python (NumPy OLS)", pts: ["الملاحظة: ربط مباشر عبر pyodbc (768 صف)؛ دقة R² بين 0.913 و 0.972 في 4 سلاسل؛ وكشف سقف الأرز (R²=0.668).", "الرؤية: إنتاجية القمح المصري ثابتة منذ 2017 وتحتاج تدخل زراعي للوصول لتوقع 7,938 كجم/هكتار.", "التوصية: عرض نطاق الثقة 95% لصنّاع القرار وتطوير نموذج الأرز إلى ARIMAX بمياه النيل."] },
+          { name: "3. منظومة Power BI (7 صفحات · PBIP)", pts: ["الملاحظة: من 79 إلى 114 معادلة DAX ومحرك VertiPaq بفلترة فورية على 4.21 مليون صف.", "الرؤية: تركز الصويا 87.3% والذرة 72.7%؛ آسيا قفزت من 29.5% لـ 50.1%؛ نمو القمح +259% جاء من الإنتاجية (+234%).", "التوصية: فرض شارة جودة البيانات (Official vs Estimated) على كل شاشة تنفيذية."] },
+          { name: "4. حزمة Tableau (2 داشبورد · 9 شاشات)", pts: ["الملاحظة: خرائط تفاعلية بملف Hyper (.twbx) توضح هيمنة محاصيل السكر (27.2M) والحبوب (24.0M) بمصر.", "الرؤية: توضح بصرياً ريادة مصر في الشرق الأوسط (+457%) مقابل فجوة الألبان (#66).", "التوصية: دمج قوة Power BI التحليلية مع قوة Tableau في العروض الوزارية والربط بمحاكي 2030."] },
+          { name: "5. التطبيق الحي (GitHub Pages + Streamlit)", pts: ["الملاحظة: تطابق 100% للأرقام بين SQL و DAX و Python والويب (798.5M طن قمح) بواجهة عربي/إنجليزي.", "الرؤية: سيناريو تطوير زراعي +15% يرفع قمح مصر في 2030 من 10.89M إلى ~12.52M طن.", "التوصية: إتاحة صفحة أداء الزراعة المصرية هذه مع تحميل التقرير الرسمي PDF بضغطة واحدة."] }
+        ]
+      }
+    };
+
+    function renderP8() {
+      const lang = currentLang;
+      const d = P8_DATA[lang];
+      const isAr = lang === "ar";
+
+      // 1. KPIs
+      document.getElementById("p8Kpis").innerHTML = d.kpis.map(k =>
+        `<div class="kpi ${k.cls}"><div class="kpi-val">${k.val}</div><div class="kpi-lbl">${k.lbl}</div></div>`
+      ).join("");
+
+      // 2. Dairy Yield Gap Chart (Real 2024 FAO benchmarks)
+      const peers = isAr
+        ? ["مصر (#66)", "هولندا (#12)", "الدنمارك (#5)", "أمريكا (#4)", "السعودية (#2)"]
+        : ["Egypt (#66)", "Netherlands (#12)", "Denmark (#5)", "USA (#4)", "Saudi Arabia (#2)"];
+      const vals = [2982, 9396, 10483, 10961, 12934];
+      const cols = ["#B91C1C", "#2563EB", "#1D4ED8", "#0F766E", "#047857"];
+      Plotly.newPlot("p8DairyChart", [{
+        type: "bar", orientation: "h", y: peers, x: vals,
+        marker: { color: cols },
+        text: vals.map(v => v.toLocaleString() + (isAr ? " كجم" : " kg")),
+        textposition: "outside",
+        cliponaxis: false,
+        hovertemplate: "%{y}: <b>%{x:,.0f} kg/cow/yr</b><extra></extra>"
+      }], {
+        margin: { t: 16, b: 42, l: isAr ? 110 : 120, r: 78 },
+        xaxis: { title: isAr ? "كجم لبن / بقرة / سنة (2024)" : "kg Milk / Cow / Year (2024)", range: [0, 18200], gridcolor: "#E2E8F0" },
+        yaxis: { automargin: true },
+        shapes: [{ type: "line", x0: 5500, x1: 5500, y0: -0.5, y1: 4.5, line: { color: "#D97706", width: 2, dash: "dash" } }],
+        annotations: [{ x: 5500, y: 4.35, text: isAr ? "هدف 2030 (5,500)" : "2030 Target (5,500)", showarrow: false, font: { size: 11, color: "#92400E" }, bgcolor: "#FFFBEB", bordercolor: "#F59E0B" }],
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", height: 310
+      }, { responsive: true, displayModeBar: false });
+
+      // 3. Sugar Beet vs Sugar Cane Chart (Live from APP_DATA.egypt if loaded, fallback static verified series)
+      let beetX = [], beetY = [], caneX = [], caneY = [];
+      if (APP_DATA && APP_DATA.egypt) {
+        APP_DATA.egypt.forEach(r => {
+          if (r.Element === "Production" && r.Item === "Sugar beet") { beetX.push(r.Year); beetY.push(r.Value / 1e6); }
+          if (r.Element === "Production" && r.Item === "Sugar cane") { caneX.push(r.Year); caneY.push(r.Value / 1e6); }
+        });
+      }
+      if (!beetX.length) {
+        beetX = [1961, 1985, 2000, 2008, 2015, 2021, 2024]; beetY = [0.0005, 0.56, 2.89, 5.13, 11.4, 14.20, 13.88];
+        caneX = [1961, 1985, 2000, 2007, 2015, 2021, 2024]; caneY = [4.19, 9.68, 15.71, 17.01, 15.9, 15.36, 13.31];
+      }
+      Plotly.newPlot("p8SugarChart", [
+        { type: "scatter", mode: "lines", name: isAr ? "بنجر السكر (موفر للمياه: 13.88M)" : "Sugar Beet (Water-Smart: 13.88M t)", x: beetX, y: beetY, line: { color: "#047857", width: 3 }, fill: "tozeroy", fillcolor: "rgba(4,120,87,0.09)" },
+        { type: "scatter", mode: "lines", name: isAr ? "قصب السكر (كثيف المياه: 13.31M)" : "Sugar Cane (Water-Heavy: 13.31M t)", x: caneX, y: caneY, line: { color: "#B45309", width: 2.5 } }
+      ], {
+        margin: { t: 16, b: 42, l: 55, r: 20 },
+        xaxis: { title: isAr ? "السنة (1961–2024)" : "Year (1961–2024)", gridcolor: "#E2E8F0" },
+        yaxis: { title: isAr ? "مليون طن" : "Million Tonnes", gridcolor: "#E2E8F0" },
+        legend: { orientation: "h", y: 1.12, x: 0 },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)", height: 310
+      }, { responsive: true, displayModeBar: false });
+
+      // 4. Filterable Gap -> Actionable Recommendation Cards
+      const filtered = d.gaps.filter(g => {
+        if (p8Filter === "all") return true;
+        if (p8Filter === "other") return g.prio === "other" || g.prio === "gov";
+        return g.prio === p8Filter;
+      });
+      const lblEv = isAr ? "الدليل الرقمي (الفاو):" : "Verified FAO Evidence:";
+      const lblAct = isAr ? "التوصية القابلة للتنفيذ:" : "Actionable Recommendation:";
+      document.getElementById("p8GapGrid").innerHTML = filtered.map(g => {
+        const cls = g.prio === "other" ? "med" : g.prio;
+        return `<div class="p8-gap-card ${cls}">
+          <div class="p8-gap-head">
+            <div class="p8-gap-title">${g.title}</div>
+            <span class="p8-badge ${cls}">${g.badge}</span>
+          </div>
+          <div class="p8-block"><b>${lblEv}</b> ${g.ev}</div>
+          <div class="p8-block"><b>${lblAct}</b> ${g.act}</div>
+          <div class="p8-impact">${g.imp}</div>
+        </div>`;
+      }).join("");
+
+      // 5. Roadmap Table
+      document.getElementById("p8RoadmapBody").innerHTML = d.roadmap.map(r =>
+        `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td><b>${r[3]}</b></td></tr>`
+      ).join("");
+
+      // 6. All-Tools Grid
+      document.getElementById("p8ToolsGrid").innerHTML = d.tools.map(t =>
+        `<div class="p8-tool-card"><h4>${t.name}</h4><ul>${t.pts.map(p => `<li>${p}</li>`).join("")}</ul></div>`
+      ).join("");
+    }
+
     function renderActivePage() {
       if (!APP_DATA) return;
       if (currentPage === "p1") renderP1();
@@ -1620,6 +1961,7 @@
       if (currentPage === "p5") { renderP5Static(); renderP5Egypt(); }
       if (currentPage === "p6") renderP6();
       if (currentPage === "p7") renderP7();
+      if (currentPage === "p8") renderP8();
       requestAnimationFrame(resizeVisiblePlots);
     }
 
@@ -1691,7 +2033,15 @@
           downloadCSV(`FAO_Forecast_2025_2030_${boost}pct.csv`, rows);
         });
 
-        document.getElementById("navList").addEventListener("click", (e) => {
+        document.getElementById("p8FilterPills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".p8-pill");
+      if (!btn) return;
+      p8Filter = btn.dataset.prio;
+      document.querySelectorAll("#p8FilterPills .p8-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderP8();
+    });
+
+    document.getElementById("navList").addEventListener("click", (e) => {
           const btn = e.target.closest(".nav-btn");
           if (btn) switchPage(btn.dataset.page);
         });
@@ -1729,6 +2079,8 @@
         });
 
         applyLanguage();
+        const _urlPage = new URLSearchParams(window.location.search).get("page");
+        if (_urlPage && document.getElementById(_urlPage)) switchPage(_urlPage);
       } catch (err) {
         document.getElementById("loadingBox").style.display = "none";
         const eb = document.getElementById("errorBox");
