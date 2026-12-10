@@ -105,7 +105,7 @@ global-agricultural-production-analysis/
 ├── tableau/              # Packaged Tableau workbook (final_1.twbx)
 ├── docs/                 # Unified Documentation PDF, Description, Data Engineering Report, Technical Stack Defense, Business Glossary (.xlsx) & Defense Guides
 ├── infographic/          # Official DEPI Round 5 Project Infographic (2560×1440 PNG, 16:9 PPTX & PDF)
-├── presentation/         # Official DEPI Final Presentation (13 slides)
+├── presentation/         # Official DEPI Final Presentation (14 slides)
 └── assets/               # Star Schema, ETL, Forecast & Dashboard visuals
 ```
 
