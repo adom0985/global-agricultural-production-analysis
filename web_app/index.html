@@ -2154,7 +2154,33 @@
       requestAnimationFrame(resizeVisiblePlots);
     }
 
-    function switchPage(pageId) {
+    const PAGE_SLUGS = {
+      p1: "overview", p2: "shocks", p3: "yield", p4: "livestock",
+      p5: "egypt-regions", p6: "governance", p7: "forecast-2030",
+      p8: "egypt-performance", p9: "ai-assistant"
+    };
+    const SLUG_TO_PAGE = Object.fromEntries(Object.entries(PAGE_SLUGS).map(([k, v]) => [v, k]));
+
+    function resolvePageParam(raw) {
+      if (!raw) return null;
+      if (document.getElementById(raw)) return raw;
+      const mapped = SLUG_TO_PAGE[raw.toLowerCase()];
+      return (mapped && document.getElementById(mapped)) ? mapped : null;
+    }
+
+    function syncUrlForPage(pageId, push) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set("page", pageId);
+        u.hash = PAGE_SLUGS[pageId] || pageId;
+        if (push) history.pushState({ page: pageId }, "", u.toString());
+        else history.replaceState({ page: pageId }, "", u.toString());
+      } catch (_) {}
+    }
+
+    function switchPage(pageId, opts) {
+      if (!document.getElementById(pageId)) return;
+      const push = !(opts && opts.skipPush);
       currentPage = pageId;
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
       document.querySelectorAll(".q-pill").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
@@ -2164,7 +2190,9 @@
       document.getElementById("pageDesc").textContent = t.pages[pageId][1];
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("backdrop").classList.remove("show");
+      syncUrlForPage(pageId, push);
       renderActivePage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
 
@@ -2483,8 +2511,13 @@
         });
 
         applyLanguage();
-        const _urlPage = new URLSearchParams(window.location.search).get("page");
-        if (_urlPage && document.getElementById(_urlPage)) switchPage(_urlPage);
+        const _params = new URLSearchParams(window.location.search);
+        const _initPage = resolvePageParam(_params.get("page")) || resolvePageParam(window.location.hash.replace(/^#/, "")) || "p1";
+        switchPage(_initPage, { skipPush: true });
+        window.addEventListener("popstate", (ev) => {
+          const p = (ev.state && ev.state.page) || resolvePageParam(new URLSearchParams(window.location.search).get("page")) || resolvePageParam(window.location.hash.replace(/^#/, "")) || "p1";
+          switchPage(p, { skipPush: true });
+        });
       } catch (err) {
         document.getElementById("loadingBox").style.display = "none";
         const eb = document.getElementById("errorBox");
