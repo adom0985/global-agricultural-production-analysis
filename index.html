@@ -1311,7 +1311,7 @@
         p9BadgeTitle: "Strictly Grounded AI Assistant · Team 139 FAO Dataset Only",
         p9BadgeSub: "Answers Business & Technical questions exclusively from our 4.21M-row FAO warehouse, SQL Star Schema, Python OLS forecasts, and Egypt Action Plan. Off-topic questions are automatically declined.",
         p9ModeBoth: "All (Business + Tech)", p9ModeBiz: "Business & Strategy", p9ModeTech: "Technical & Stack",
-        p9BizHead: "📊 Business & Egypt Strategy Questions", p9TechHead: "⚙️ Technical & Architecture Questions",
+        p9BizHead: "Business & Strategic Questions", p9TechHead: "Technical & Engineering Questions",
         p9HeadTitle: "FAO Project AI Analyst (Bilingual AR/EN)", p9Clear: "Clear Chat", p9Send: "Send", p9TabAll: "Both (14)", p9TabBiz: "📊 Business (7)", p9TabTech: "⚙️ Technical (7)", p9BizTag: "Business", p9TechTag: "Technical", mentorLine: "Mentor: Eng. Abdelrahman Ashour",
         p8FAll: "All 6 Strategic Gaps", p8FCrit: "Critical Priority", p8FHigh: "High Priority", p8FOther: "Scale & Governance",
         p8DlPdf: "📄 Download Full Official Report (PDF)",
@@ -1387,7 +1387,7 @@
         p9BadgeTitle: "مساعد ذكي مقيّد حصرياً ببيانات المشروع (فريق 139 · FAO)",
         p9BadgeSub: "يجيب عن أسئلة البيزنس والتيكنيكال فقط من قاعدة بياناتنا الموثّقة (4.21 مليون صف، SQL Star Schema، نموذج التنبؤ Python OLS، وخطة مصر 2030). أي سؤال خارج المشروع يتم رفضه تلقائياً.",
         p9ModeBoth: "الكل (بيزنس + تيكنيكال)", p9ModeBiz: "بيزنس واستراتيجية", p9ModeTech: "تيكنيكال ومعمارية البيانات",
-        p9BizHead: "📊 أسئلة بيزنس واستراتيجية مصر", p9TechHead: "⚙️ أسئلة تيكنيكال وهندسة البيانات",
+        p9BizHead: "أسئلة بيزنس واستراتيجية مصر", p9TechHead: "أسئلة تيكنيكال وهندسة البيانات",
         p9HeadTitle: "المحلل الذكي لمشروع الفاو (عربي / إنجليزي)", p9Clear: "مسح المحادثة", p9Send: "إرسال", p9TabAll: "الكل (14)", p9TabBiz: "📊 بيزنس (7)", p9TabTech: "⚙️ تيكنيكال (7)", p9BizTag: "بيزنس", p9TechTag: "تيكنيكال", mentorLine: "المشرف: م. عبدالرحمن عاشور",
         p8FAll: "كل الفجوات الـ 6", p8FCrit: "أولوية قصوى", p8FHigh: "أولوية عالية", p8FOther: "التوسع والحوكمة",
         p8DlPdf: "📄 تحميل التقرير الرسمي الكامل (PDF)",
@@ -1548,6 +1548,7 @@
       document.getElementById("pageTitle").textContent = t.pages[currentPage][0];
       document.getElementById("pageDesc").textContent = t.pages[currentPage][1];
       populateDropdownsPreserveValues();
+      renderP9();
       renderActivePage();
     }
 
@@ -2270,11 +2271,19 @@
         techBox.innerHTML = chips.tech.map((q, i) => `<button type="button" class="ai-chip tech" data-q="${escapeHtml(q)}" data-m="technical"><span class="ai-chip-num">${i + 1}</span><span>${escapeHtml(q)}</span></button>`).join("");
       }
       const msgBox = document.getElementById("aiMessages");
-      if (msgBox && msgBox.children.length === 0) {
+      if (msgBox) {
         const welcome = currentLang === "ar"
-          ? "أهلاً بك في **المساعد الذكي لمشروع تحليل الإنتاج الزراعي العالمي (1961–2030) — فريق 139**.\n- أنا مقيّد حصرياً ببيانات المشروع الموثّقة (**4,209,110 صف** من الفاو، معمارية SQL Server، نموذج التنبؤ Python OLS، وخطة عمل مصر 2025–2030).\n- اختر سؤالاً جاهزاً من القائمة أو اكتب سؤالك **البيزنس** أو **التيكنيكال** بالعربي أو الإنجليزي."
-          : "Welcome to the **Global Agricultural Production Analysis (1961–2030) AI Assistant — DEPI Team 139**.\n- I am strictly grounded in this project's verified data (**4,209,110 FAO rows**, SQL Server Star Schema, Python OLS forecasts, and Egypt 2025–2030 Action Plan).\n- Pick a quick question or ask any **Business** or **Technical** question in English or Arabic.";
-        appendAiMessage("bot", welcome, currentLang === "ar" ? "نطاق مقيّد · بيانات فريق 139 فقط" : "Grounded Scope · Team 139 Data Only");
+          ? "أهلاً بك في **المساعد الذكي لمشروع تحليل الإنتاج الزراعي العالمي (1961–2030) — فريق 139**.\n- أقرأ جميع **صفحات التطبيق الـ 9** وبيانات المشروع الموثّقة (**4,209,110 صف** من الفاو، SQL Server، نموذج Python OLS، وخطة مصر 2025–2030).\n- اختر سؤالاً من قائمة **البيزنس** (الأخضر) أو **التيكنيكال** (الأزرق) أو اكتب سؤالك مباشرة."
+          : "Welcome to the **Global Agricultural Production Analysis (1961–2030) AI Assistant — DEPI Team 139**.\n- I know all **9 interactive app pages** and our verified data (**4,209,110 FAO rows**, SQL Star Schema, Python OLS forecasts, and Egypt 2025–2030 Action Plan).\n- Pick any **Business** (green) or **Technical** (blue) question beside the chat, or type your own.";
+        const welcomeMeta = currentLang === "ar" ? "نطاق مقيّد · جميع صفحات وبيانات فريق 139" : "Grounded Scope · All 9 Pages & Team 139 Data";
+        const existingWelcome = msgBox.querySelector("[data-welcome='1']");
+        if (existingWelcome) {
+          existingWelcome.dir = currentLang === "ar" ? "rtl" : "ltr";
+          existingWelcome.innerHTML = formatAiMarkdown(welcome) + `<div class="ai-msg-meta">${escapeHtml(welcomeMeta)}</div>`;
+        } else if (msgBox.children.length === 0) {
+          appendAiMessage("bot", welcome, welcomeMeta);
+          if (msgBox.lastElementChild) msgBox.lastElementChild.setAttribute("data-welcome", "1");
+        }
       }
     }
 
