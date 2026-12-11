@@ -504,6 +504,86 @@
     .p8-tool-card h4 { margin: 0 0 6px 0; font-size: 0.92rem; color: #064E3B; }
     .p8-tool-card ul { margin: 0; padding-inline-start: 18px; font-size: 0.82rem; color: #334155; line-height: 1.5; }
     .p8-tool-card li { margin-bottom: 4px; }
+  
+    /* === Page 9: Grounded AI Assistant === */
+    .ai-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #ECFDF5 0%, #EFF6FF 100%);
+      border: 1px solid #A7F3D0; margin-bottom: 16px;
+    }
+    .ai-banner-title { font-weight: 800; color: var(--green-dark); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .ai-banner-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .ai-mode-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ai-mode-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; transition: all .15s ease; min-height: 36px;
+    }
+    .ai-mode-btn:hover { border-color: var(--green); color: var(--green); }
+    .ai-mode-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .ai-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 980px) { .ai-layout { grid-template-columns: 1fr; } }
+    .ai-prompts-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+    .ai-prompt-group { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--green); margin: 12px 0 8px; display: flex; align-items: center; gap: 6px; }
+    .ai-prompt-group:first-child { margin-top: 0; }
+    .ai-prompt-group.tech { color: var(--blue); }
+    .ai-chip {
+      width: 100%; text-align: start; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 7px; font-size: 12.5px;
+      color: var(--ink); cursor: pointer; transition: all .15s ease; line-height: 1.45;
+      font-family: inherit;
+    }
+    .ai-chip:hover { background: var(--tint-green); border-color: var(--green); transform: translateY(-1px); }
+    .ai-chip.tech:hover { background: var(--tint-blue); border-color: var(--blue); }
+    .ai-chat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); display: flex; flex-direction: column; height: 620px; min-height: 480px; overflow: hidden;
+    }
+    .ai-chat-head {
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: #FAFDFB;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ai-status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--teal); display: inline-block; box-shadow: 0 0 0 3px rgba(15,171,125,.2); }
+    .ai-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; background: #F8FBFA; }
+    .ai-msg { max-width: 86%; padding: 12px 15px; border-radius: 14px; font-size: 13.5px; line-height: 1.65; word-wrap: break-word; }
+    .ai-msg.user { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
+    html[dir="rtl"] .ai-msg.user { border-bottom-right-radius: 14px; border-bottom-left-radius: 4px; }
+    .ai-msg.bot { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--border); border-bottom-left-radius: 4px; box-shadow: 0 1px 4px rgba(15,23,42,.04); }
+    html[dir="rtl"] .ai-msg.bot { border-bottom-left-radius: 14px; border-bottom-right-radius: 4px; }
+    .ai-msg.bot ul { margin: 6px 0 6px 18px; padding: 0; }
+    html[dir="rtl"] .ai-msg.bot ul { margin: 6px 18px 6px 0; }
+    .ai-msg.bot li { margin-bottom: 4px; }
+    .ai-msg.bot code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-size: 12px; color: var(--blue); }
+    .ai-msg.bot strong { color: var(--green-dark); }
+    .ai-msg-meta { font-size: 11px; opacity: .7; margin-top: 6px; }
+    .ai-typing { display: inline-flex; gap: 5px; align-items: center; padding: 4px 2px; }
+    .ai-typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: aiPulse 1.1s infinite ease-in-out; }
+    .ai-typing span:nth-child(2) { animation-delay: .18s; }
+    .ai-typing span:nth-child(3) { animation-delay: .36s; }
+    @keyframes aiPulse { 0%,80%,100%{opacity:.25;transform:scale(.85)} 40%{opacity:1;transform:scale(1.1)} }
+    .ai-input-bar {
+      display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border); background: #fff; align-items: flex-end;
+    }
+    .ai-textarea {
+      flex: 1; resize: none; border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 10px 13px; font-family: inherit; font-size: 13.5px; line-height: 1.45;
+      min-height: 44px; max-height: 120px; outline: none; color: var(--ink);
+    }
+    .ai-textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(4,121,84,.12); }
+    .ai-send-btn {
+      background: var(--green); color: #fff; border: none; border-radius: 11px;
+      padding: 0 18px; height: 44px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: background .15s ease; font-family: inherit;
+    }
+    .ai-send-btn:hover:not(:disabled) { background: var(--green-dark); }
+    .ai-send-btn:disabled { opacity: .55; cursor: not-allowed; }
+    .ai-clear-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .ai-clear-btn:hover { border-color: var(--danger); color: var(--danger); }
+
   </style>
 </head>
 <body>
@@ -526,7 +606,7 @@
         </div>
       </div>
 
-      <div class="nav-label" data-i18n="navHeading">8 Interactive Pillars</div>
+      <div class="nav-label" data-i18n="navHeading">9 Interactive Pillars</div>
       <nav class="nav-list" id="navList">
         <button class="nav-btn active" data-page="p1"><span class="nav-num">1</span><span data-i18n="nav1">Global Overview &amp; CR5</span></button>
         <button class="nav-btn" data-page="p2"><span class="nav-num">2</span><span data-i18n="nav2">Historical &amp; Shocks</span></button>
@@ -536,6 +616,7 @@
         <button class="nav-btn" data-page="p6"><span class="nav-num">6</span><span data-i18n="nav6">Data Governance</span></button>
         <button class="nav-btn" data-page="p7"><span class="nav-num">7</span><span data-i18n="nav7">2025–2030 Simulator</span></button>
         <button class="nav-btn" data-page="p8"><span class="nav-num">8</span><span data-i18n="nav8">Egypt Agricultural Performance</span></button>
+        <button class="nav-btn" data-page="p9"><span class="nav-num">9</span><span data-i18n="nav9">AI Data &amp; Tech Assistant</span></button>
       </nav>
 
       <div class="sidebar-meta">
@@ -568,6 +649,7 @@
           <button class="q-pill" data-page="p6" data-i18n="mp6">6. Quality</button>
           <button class="q-pill" data-page="p7" data-i18n="mp7">7. 2030 AI</button>
           <button class="q-pill" data-page="p8" data-i18n="mp8">8. Egypt Perf.</button>
+          <button class="q-pill" data-page="p9" data-i18n="mp9">9. AI Chat</button>
         </div>
 
         <div class="hero-banner">
@@ -876,6 +958,47 @@
             <div class="p8-tool-grid" id="p8ToolsGrid"></div>
           </div>
         </section>
+        <section class="page-section" id="p9">
+          <div class="ai-banner">
+            <div>
+              <div class="ai-banner-title">
+                <span>🔒</span>
+                <span data-i18n="p9BadgeTitle">Strictly Grounded AI Assistant · Team 139 FAO Dataset Only</span>
+              </div>
+              <div class="ai-banner-sub" data-i18n="p9BadgeSub">Answers Business &amp; Technical questions exclusively from our 4.21M-row FAO warehouse, SQL Star Schema, Python OLS forecasts, and Egypt Action Plan. Off-topic questions are automatically declined.</div>
+            </div>
+            <div class="ai-mode-bar" id="aiModeBar">
+              <button class="ai-mode-btn active" data-mode="both" data-i18n="p9ModeBoth">All (Business + Tech)</button>
+              <button class="ai-mode-btn" data-mode="business" data-i18n="p9ModeBiz">Business &amp; Strategy</button>
+              <button class="ai-mode-btn" data-mode="technical" data-i18n="p9ModeTech">Technical &amp; Stack</button>
+            </div>
+          </div>
+
+          <div class="ai-layout">
+            <div class="ai-prompts-card">
+              <div class="ai-prompt-group" data-i18n="p9BizHead">📊 Business &amp; Egypt Strategy Questions</div>
+              <div id="aiBizChips"></div>
+              <div class="ai-prompt-group tech" data-i18n="p9TechHead">⚙️ Technical &amp; Architecture Questions</div>
+              <div id="aiTechChips"></div>
+            </div>
+
+            <div class="ai-chat-card">
+              <div class="ai-chat-head">
+                <div style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;color:var(--ink);">
+                  <span class="ai-status-dot"></span>
+                  <span data-i18n="p9HeadTitle">FAO Project AI Analyst (Bilingual AR/EN)</span>
+                </div>
+                <button class="ai-clear-btn" id="aiClearBtn" data-i18n="p9Clear">Clear Chat</button>
+              </div>
+              <div class="ai-messages" id="aiMessages" aria-live="polite"></div>
+              <form class="ai-input-bar" id="aiForm">
+                <textarea class="ai-textarea" id="aiInput" rows="1" placeholder="Ask a Business or Technical question about this FAO dataset..."></textarea>
+                <button class="ai-send-btn" id="aiSendBtn" type="submit" data-i18n="p9Send">Send</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
   </div>
@@ -1128,10 +1251,15 @@
       en: {
         brandTitle: "Global Agricultural<br/>Production Analysis",
         brandSub: "DEPI Graduation · Team 139",
-        navHeading: "8 Interactive Pillars",
+        navHeading: "9 Interactive Pillars",
         nav1: "Global Overview & CR5", nav2: "Historical & Shocks", nav3: "Land vs. Yield",
-        nav4: "Livestock Paradox", nav5: "Regions & Egypt", nav6: "Data Governance", nav7: "2025–2030 Simulator", nav8: "Egypt Agricultural Performance",
-        mp8: "8. Egypt Perf.", mentorLine: "Mentor: Eng. Abdelrahman Ashour",
+        nav4: "Livestock Paradox", nav5: "Regions & Egypt", nav6: "Data Governance", nav7: "2025–2030 Simulator", nav8: "Egypt Agricultural Performance", nav9: "AI Data & Tech Assistant",
+        mp8: "8. Egypt Perf.", mp9: "9. AI Chat",
+        p9BadgeTitle: "Strictly Grounded AI Assistant · Team 139 FAO Dataset Only",
+        p9BadgeSub: "Answers Business & Technical questions exclusively from our 4.21M-row FAO warehouse, SQL Star Schema, Python OLS forecasts, and Egypt Action Plan. Off-topic questions are automatically declined.",
+        p9ModeBoth: "All (Business + Tech)", p9ModeBiz: "Business & Strategy", p9ModeTech: "Technical & Stack",
+        p9BizHead: "📊 Business & Egypt Strategy Questions", p9TechHead: "⚙️ Technical & Architecture Questions",
+        p9HeadTitle: "FAO Project AI Analyst (Bilingual AR/EN)", p9Clear: "Clear Chat", p9Send: "Send", mentorLine: "Mentor: Eng. Abdelrahman Ashour",
         p8FAll: "All 6 Strategic Gaps", p8FCrit: "Critical Priority", p8FHigh: "High Priority", p8FOther: "Scale & Governance",
         p8DlPdf: "📄 Download Full Official Report (PDF)",
         p8DairyT: "Egypt Cow Milk Yield Gap vs. MENA & Global Peers (2024)",
@@ -1192,16 +1320,22 @@
           p5: ["5. Regional Power Shifts & Complete Egypt Spotlight", "Inspect 64-year continental share shifts, EU-27 vs. LDCs gaps, and download full 1961–2024 Egyptian series."],
           p6: ["6. Data Governance & Quality Reliability Audit (4,209,110 Rows)", "Audit Official (A) vs. Estimated (E) vs. Imputed (I) vs. Missing (M) flags by decade and nation."],
           p7: ["7. 2025–2030 OLS Predictive Analytics & Live What-If Simulator", "Model 2030 trajectories with 95% confidence bands and test live agritech/policy uplift scenarios."],
-          p8: ["8. Egypt Agricultural Performance — Strategic Gaps & 2025–2030 Action Plan", "Complete executive findings across all 5 tools plus dedicated Gap → Actionable Recommendation roadmap for Egypt."]
+          p8: ["8. Egypt Agricultural Performance — Strategic Gaps & 2025–2030 Action Plan", "Complete executive findings across all 5 tools plus dedicated Gap → Actionable Recommendation roadmap for Egypt."],
+          p9: ["9. AI Data & Technical Assistant (Strictly Grounded)", "Ask any Business or Technical question in Arabic or English — strictly bounded to Team 139 verified FAO data (1961–2030)."]
         }
       },
       ar: {
         brandTitle: "تحليل الإنتاج الزراعي<br/>العالمي (1961–2030)",
         brandSub: "مشروع تخرج رواد مصر الرقمية · فريق 139",
-        navHeading: "الصفحات التفاعلية الثماني",
+        navHeading: "الصفحات التفاعلية التسع",
         nav1: "النظرة العالمية والتركّز", nav2: "المسار التاريخي والصدمات", nav3: "المساحة مقابل الإنتاجية",
-        nav4: "مفارقة الثروة الحيوانية", nav5: "القارات وملف مصر", nav6: "حوكمة وجودة البيانات", nav7: "محاكي توقعات 2030", nav8: "أداء الزراعة المصرية والتوصيات",
-        mp8: "8. أداء مصر", mentorLine: "المشرف: م. عبدالرحمن عاشور",
+        nav4: "مفارقة الثروة الحيوانية", nav5: "القارات وملف مصر", nav6: "حوكمة وجودة البيانات", nav7: "محاكي توقعات 2030", nav8: "أداء الزراعة المصرية والتوصيات", nav9: "المساعد الذكي (بيزنس وتيكنيكال)",
+        mp8: "8. أداء مصر", mp9: "9. المساعد الذكي",
+        p9BadgeTitle: "مساعد ذكي مقيّد حصرياً ببيانات المشروع (فريق 139 · FAO)",
+        p9BadgeSub: "يجيب عن أسئلة البيزنس والتيكنيكال فقط من قاعدة بياناتنا الموثّقة (4.21 مليون صف، SQL Star Schema، نموذج التنبؤ Python OLS، وخطة مصر 2030). أي سؤال خارج المشروع يتم رفضه تلقائياً.",
+        p9ModeBoth: "الكل (بيزنس + تيكنيكال)", p9ModeBiz: "بيزنس واستراتيجية", p9ModeTech: "تيكنيكال ومعمارية البيانات",
+        p9BizHead: "📊 أسئلة بيزنس واستراتيجية مصر", p9TechHead: "⚙️ أسئلة تيكنيكال وهندسة البيانات",
+        p9HeadTitle: "المحلل الذكي لمشروع الفاو (عربي / إنجليزي)", p9Clear: "مسح المحادثة", p9Send: "إرسال", mentorLine: "المشرف: م. عبدالرحمن عاشور",
         p8FAll: "كل الفجوات الـ 6", p8FCrit: "أولوية قصوى", p8FHigh: "أولوية عالية", p8FOther: "التوسع والحوكمة",
         p8DlPdf: "📄 تحميل التقرير الرسمي الكامل (PDF)",
         p8DairyT: "فجوة إنتاجية لبن الأبقار في مصر مقارنة بالسعودية والعالم (2024)",
@@ -1962,6 +2096,7 @@
       if (currentPage === "p6") renderP6();
       if (currentPage === "p7") renderP7();
       if (currentPage === "p8") renderP8();
+      if (currentPage === "p9") renderP9();
       requestAnimationFrame(resizeVisiblePlots);
     }
 
@@ -1976,6 +2111,154 @@
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("backdrop").classList.remove("show");
       renderActivePage();
+    }
+
+
+    /* === Page 9: Strictly Grounded AI Chatbot === */
+    const AI_API_URL = "https://fao-chatbot-api.vercel.app/api/chat";
+    let aiMode = "both";
+    let aiHistory = [];
+    let aiBusy = false;
+
+    const AI_CHIPS = {
+      en: {
+        biz: [
+          "What is Egypt's Dairy Paradox compared to Saudi Arabia in 2024?",
+          "Which crops have the highest CR5 global supply concentration risk?",
+          "What are the 2025–2030 wheat forecasts and strategic recommendations for Egypt?",
+          "How did sugar beet overtake sugar cane in Egypt, and why does it matter for water?"
+        ],
+        tech: [
+          "Explain the SQL Server Star Schema architecture and how 545 MB was pruned.",
+          "How does the Python OLS forecasting model work and what is its R² accuracy?",
+          "Explain FAO Data Governance flags (A, E, I, M, X) and reliability trends.",
+          "What are the 5 integrated analytical tools used by Team 139?"
+        ]
+      },
+      ar: {
+        biz: [
+          "ما هي مفارقة الألبان في مصر مقارنة بالسعودية في 2024؟",
+          "ما هي المحاصيل الأعلى خطورة في تركّز السوق العالمي (CR5)؟",
+          "ما هي توقعات القمح لمصر 2025–2030 وأهم التوصيات الاستراتيجية؟",
+          "كيف تفوّق بنجر السكر على قصب السكر في مصر وما أثره المائي؟"
+        ],
+        tech: [
+          "اشرح معمارية Star Schema في SQL Server وكيف تم تقليص البيانات من 545 ميجا؟",
+          "كيف يعمل نموذج التنبؤ Python OLS وما هي دقته (R²)؟",
+          "اشرح أعلام حوكمة وجودة بيانات الفاو (A, E, I, M, X) ونسب الموثوقية.",
+          "ما هي الأدوات الخمس المتكاملة المستخدمة في مشروع فريق 139؟"
+        ]
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatAiMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+      const lines = safe.split(/\r?\n/);
+      let out = [], inUl = false;
+      for (const line of lines) {
+        const m = line.match(/^\s*[-*•]\s+(.*)$/);
+        if (m) {
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push("<li>" + m[1] + "</li>");
+        } else {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (line.trim()) out.push("<p style='margin:0 0 6px;'>" + line + "</p>");
+        }
+      }
+      if (inUl) out.push("</ul>");
+      return out.join("");
+    }
+
+    function appendAiMessage(role, text, metaText) {
+      const box = document.getElementById("aiMessages");
+      if (!box) return;
+      const div = document.createElement("div");
+      div.className = "ai-msg " + (role === "user" ? "user" : "bot");
+      const hasArabic = /[\u0600-\u06FF]/.test(text);
+      div.dir = hasArabic ? "rtl" : "ltr";
+      div.innerHTML = (role === "user" ? escapeHtml(text).replace(/\n/g, "<br/>") : formatAiMarkdown(text))
+        + (metaText ? `<div class="ai-msg-meta">${escapeHtml(metaText)}</div>` : "");
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderP9() {
+      const chips = AI_CHIPS[currentLang] || AI_CHIPS.en;
+      const bizBox = document.getElementById("aiBizChips");
+      const techBox = document.getElementById("aiTechChips");
+      const input = document.getElementById("aiInput");
+      if (input) {
+        input.placeholder = currentLang === "ar"
+          ? "اكتب سؤالك (بيزنس أو تيكنيكال) حول بيانات المشروع فقط..."
+          : "Ask a Business or Technical question about this FAO dataset...";
+      }
+      if (bizBox) {
+        bizBox.innerHTML = chips.biz.map(q => `<button type="button" class="ai-chip" data-q="${escapeHtml(q)}" data-m="business">${escapeHtml(q)}</button>`).join("");
+      }
+      if (techBox) {
+        techBox.innerHTML = chips.tech.map(q => `<button type="button" class="ai-chip tech" data-q="${escapeHtml(q)}" data-m="technical">${escapeHtml(q)}</button>`).join("");
+      }
+      const msgBox = document.getElementById("aiMessages");
+      if (msgBox && msgBox.children.length === 0) {
+        const welcome = currentLang === "ar"
+          ? "أهلاً بك في **المساعد الذكي لمشروع تحليل الإنتاج الزراعي العالمي (1961–2030) — فريق 139**.\n- أنا مقيّد حصرياً ببيانات المشروع الموثّقة (**4,209,110 صف** من الفاو، معمارية SQL Server، نموذج التنبؤ Python OLS، وخطة عمل مصر 2025–2030).\n- اختر سؤالاً جاهزاً من القائمة أو اكتب سؤالك **البيزنس** أو **التيكنيكال** بالعربي أو الإنجليزي."
+          : "Welcome to the **Global Agricultural Production Analysis (1961–2030) AI Assistant — DEPI Team 139**.\n- I am strictly grounded in this project's verified data (**4,209,110 FAO rows**, SQL Server Star Schema, Python OLS forecasts, and Egypt 2025–2030 Action Plan).\n- Pick a quick question or ask any **Business** or **Technical** question in English or Arabic.";
+        appendAiMessage("bot", welcome, currentLang === "ar" ? "نطاق مقيّد · بيانات فريق 139 فقط" : "Grounded Scope · Team 139 Data Only");
+      }
+    }
+
+    async function sendAiQuestion(questionText) {
+      const q = (questionText || "").trim();
+      if (!q || aiBusy) return;
+      aiBusy = true;
+      const sendBtn = document.getElementById("aiSendBtn");
+      const input = document.getElementById("aiInput");
+      if (sendBtn) sendBtn.disabled = true;
+      if (input) input.value = "";
+
+      appendAiMessage("user", q);
+
+      const box = document.getElementById("aiMessages");
+      const loader = document.createElement("div");
+      loader.className = "ai-msg bot";
+      loader.innerHTML = '<div class="ai-typing"><span></span><span></span><span></span></div>';
+      box.appendChild(loader);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const res = await fetch(AI_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q, mode: aiMode, history: aiHistory.slice(-8) })
+        });
+        const data = await res.json().catch(() => ({}));
+        loader.remove();
+        if (!res.ok || !data.reply) {
+          throw new Error(data.error || ("HTTP " + res.status));
+        }
+        aiHistory.push({ role: "user", text: q }, { role: "model", text: data.reply });
+        if (aiHistory.length > 12) aiHistory = aiHistory.slice(-12);
+        const modeTag = currentLang === "ar"
+          ? (aiMode === "technical" ? "وضع تيكنيكال · موثّق بالبيانات" : aiMode === "business" ? "وضع بيزنس · موثّق بالبيانات" : "موثّق ببيانات مشروع فريق 139")
+          : (aiMode === "technical" ? "Technical Focus · Verified Project Data" : aiMode === "business" ? "Business Focus · Verified Project Data" : "Verified Team 139 Project Data");
+        appendAiMessage("bot", data.reply, modeTag);
+      } catch (err) {
+        loader.remove();
+        const errMsg = currentLang === "ar"
+          ? "تعذر الاتصال بخدمة المساعد الذكي حالياً (" + err.message + "). حاول مرة أخرى بعد لحظة."
+          : "Could not reach the AI assistant right now (" + err.message + "). Please try again in a moment.";
+        appendAiMessage("bot", errMsg);
+      } finally {
+        aiBusy = false;
+        if (sendBtn) sendBtn.disabled = false;
+        if (input) input.focus();
+      }
     }
 
     async function init() {
@@ -2041,7 +2324,39 @@
       renderP8();
     });
 
-    document.getElementById("navList").addEventListener("click", (e) => {
+    
+        document.getElementById("aiModeBar").addEventListener("click", (e) => {
+          const btn = e.target.closest(".ai-mode-btn");
+          if (!btn) return;
+          aiMode = btn.dataset.mode;
+          document.querySelectorAll("#aiModeBar .ai-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+        });
+        document.getElementById("p9").addEventListener("click", (e) => {
+          const chip = e.target.closest(".ai-chip");
+          if (!chip) return;
+          if (chip.dataset.m) {
+            aiMode = chip.dataset.m;
+            document.querySelectorAll("#aiModeBar .ai-mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === aiMode));
+          }
+          sendAiQuestion(chip.dataset.q);
+        });
+        document.getElementById("aiForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          sendAiQuestion(document.getElementById("aiInput").value);
+        });
+        document.getElementById("aiInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            sendAiQuestion(e.target.value);
+          }
+        });
+        document.getElementById("aiClearBtn").addEventListener("click", () => {
+          aiHistory = [];
+          document.getElementById("aiMessages").innerHTML = "";
+          renderP9();
+        });
+
+        document.getElementById("navList").addEventListener("click", (e) => {
           const btn = e.target.closest(".nav-btn");
           if (btn) switchPage(btn.dataset.page);
         });
