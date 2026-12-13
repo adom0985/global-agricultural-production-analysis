@@ -5,7 +5,8 @@
 > **Mentor & Supervisor:** **Eng. Abdelrahman Ashour**  
 > **Team Members:** Adham Hagag (Team Leader) · Fares Alaa Wageeh · Yahya Reda Yahya · Omar Mohamed Ramadan  
 > **Live Web App (includes Page 8: Egypt Agricultural Performance):** https://adom0985.github.io/global-agricultural-production-analysis/  
-> **GitHub Repository:** https://github.com/adom0985/global-agricultural-production-analysis
+> **GitHub Repository:** https://github.com/adom0985/global-agricultural-production-analysis  
+> **Full Demo Video (`final.mp4` — 10:00):** https://github.com/adom0985/global-agricultural-production-analysis/releases/download/v1.0-final/final.mp4 ([Release Page](https://github.com/adom0985/global-agricultural-production-analysis/releases/tag/v1.0-final))
 
 ---
 

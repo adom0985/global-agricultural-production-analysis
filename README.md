@@ -4,15 +4,19 @@
 [![Data Scale](https://img.shields.io/badge/FAO%20Records-4.21M%2B%20Rows-336EA8?style=for-the-badge)](#data-architecture)
 [![Live Web App](https://img.shields.io/badge/Live%20Application-Open%20Interactive%20App-0FAB7D?style=for-the-badge)](https://adom0985.github.io/global-agricultural-production-analysis/)
 [![Forecast Horizon](https://img.shields.io/badge/Forecast-2025--2030%20(R%C2%B2%200.972)-D7B119?style=for-the-badge)](#2025-2030-predictive-analytics)
+[![Full Demo Video](https://img.shields.io/badge/Demo%20Video-Watch%20final.mp4%20(10%3A00)-E11D48?style=for-the-badge)](https://github.com/adom0985/global-agricultural-production-analysis/releases/tag/v1.0-final)
 
 > **🎓 Program:** Digital Egypt Pioneers Initiative (**DEPI Round 5**) — Data Analytics & Business Intelligence (**Team 139**)  
 > **👨‍🏫 Mentor & Supervisor:** **Eng. Abdelrahman Ashour**  
 > **👥 Team Members:** Adham Hagag (Team Leader) · Fares Alaa Wageeh · Yahya Reda Yahya · Omar Mohamed Ramadan
 
-> **🚀 Live Interactive Application (Open Instantly — No Login Required):**  
-> **https://adom0985.github.io/global-agricultural-production-analysis/**
+> **🚀 Live Interactive Application (9 Pages — Open Instantly, No Login Required):**  
+> **https://adom0985.github.io/global-agricultural-production-analysis/**  
+> **🎬 Full System Demo Video (`final.mp4` — 10:00 End-to-End Walkthrough):**  
+> **Direct Download / Watch:** https://github.com/adom0985/global-agricultural-production-analysis/releases/download/v1.0-final/final.mp4  
+> **GitHub Release Page:** https://github.com/adom0985/global-agricultural-production-analysis/releases/tag/v1.0-final · **In-Repo Copy:** [`video/final.mp4`](video/final.mp4) *(also embedded offline in Slide 10 of [`presentation/DEPI_Final_Presentation_Team139.pptx`](presentation/DEPI_Final_Presentation_Team139.pptx))*
 
-An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **8-page interactive Web & Streamlit Application (including a dedicated **Egypt Agricultural Performance & 2025–2030 Action Plan** page)**.
+An end-to-end governed Business Intelligence, Data Engineering, and Predictive Analytics platform analyzing **64 years (1961–2024)** of United Nations **FAO Crops & Livestock** statistics (**4,209,110 records**, **244 areas**, **312 commodities**), featuring a dedicated **Egypt Strategic Spotlight**, **2025–2030 OLS Forecasting**, and a **9-page interactive Web & Streamlit Application (including **Egypt Agricultural Performance** & **Grounded AI Data & Tech Assistant**) (including a dedicated **Egypt Agricultural Performance & 2025–2030 Action Plan** page)**.
 
 ---
 
@@ -108,7 +112,7 @@ streamlit run streamlit_app/app.py
 
 ```text
 global-agricultural-production-analysis/
-├── web_app/              # Deployed 8-page live interactive Web App (incl. Page 8: Egypt Agricultural Performance) (GitHub Pages + Plotly.js)
+├── web_app/              # Deployed 9-page live interactive Web App (incl. Egypt Performance & AI Assistant) (incl. Page 8: Egypt Agricultural Performance) (GitHub Pages + Plotly.js)
 ├── streamlit_app/        # 8-page Streamlit Python web app + 2.11 MB governed FAO datasets
 ├── sql/                  # 23 analytical SQL queries (FAO_Insights_Queries.sql) on SQL Server Star Schema
 ├── python_eda/           # Comprehensive Jupyter EDA notebook
@@ -117,7 +121,8 @@ global-agricultural-production-analysis/
 ├── tableau/              # Packaged Tableau workbook (final_1.twbx)
 ├── docs/                 # Unified Documentation PDF, Description, Data Engineering Report, Technical Stack Defense, Business Glossary (.xlsx) & Defense Guides
 ├── infographic/          # Official DEPI Round 5 Project Infographic (2560×1440 PNG, 16:9 PPTX & PDF)
-├── presentation/         # Official DEPI Final Presentation (14 slides)
+├── presentation/         # Official DEPI Final Presentation (14 slides with embedded final.mp4 on Slide 10)
+├── video/                # Full end-to-end project demo video (final.mp4 — 10:00 HD)
 └── assets/               # Star Schema, ETL, Forecast & Dashboard visuals
 ```
 
